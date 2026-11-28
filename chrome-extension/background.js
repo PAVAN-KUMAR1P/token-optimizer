@@ -1,0 +1,77 @@
+// Service worker: the only part of the extension that talks to the FastAPI backend from
+// ChatGPT. Content scripts cannot fetch http://127.0.0.1 from an https page (CORS and
+// private-network rules); the extension's own origin can, thanks to host_permissions.
+
+const DEFAULT_BACKEND = "http://127.0.0.1:8000";
+const REQUEST_TIMEOUT_MS = 120000;
+
+// request id -> AbortController, so a newer keystroke can cancel an in-flight request
+const inflight = new Map();
+
+async function getBackendUrl() {
+  const stored = await chrome.storage.local.get("backendUrl");
+  return (stored.backendUrl || DEFAULT_BACKEND).replace(/\/+$/, "");
+}
+
+function errorDetail(body, status) {
+  if (body && typeof body.detail === "string") return body.detail;
+  if (body && Array.isArray(body.detail)) return body.detail.map((d) => d.msg).join("; ");
+  return `Backend returned ${status}`;
+}
+
+async function optimize(id, prompt) {
+  const controller = new AbortController();
+  inflight.set(id, controller);
+  const timeout = setTimeout(() => controller.abort("timeout"), REQUEST_TIMEOUT_MS);
+  try {
+    const base = await getBackendUrl();
+    const res = await fetch(`${base}/api/optimize`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt }),
+      signal: controller.signal,
+    });
+    const body = await res.json().catch(() => null);
+    if (!res.ok) return { ok: false, error: errorDetail(body, res.status), status: res.status };
+    return { ok: true, data: body };
+  } catch (err) {
+    if (controller.signal.aborted) {
+      return controller.signal.reason === "timeout"
+        ? { ok: false, error: "The backend took too long to answer." }
+        : { ok: false, aborted: true };
+    }
+    return { ok: false, error: "Cannot reach the optimizer backend. Is it running on port 8000?" };
+  } finally {
+    clearTimeout(timeout);
+    inflight.delete(id);
+  }
+}
+
+async function health() {
+  try {
+    const base = await getBackendUrl();
+    const res = await fetch(`${base}/api/health`, { signal: AbortSignal.timeout(5000) });
+    return { ok: res.ok, data: await res.json() };
+  } catch {
+    return { ok: false, error: "offline" };
+  }
+}
+
+chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+  if (!msg || typeof msg.type !== "string" || !msg.type.startsWith("tepo:")) return false;
+  if (msg.type === "tepo:optimize") {
+    optimize(String(msg.id), String(msg.prompt ?? "")).then(sendResponse);
+    return true; // keep the channel open for the async response
+  }
+  if (msg.type === "tepo:cancel") {
+    const c = inflight.get(String(msg.id));
+    if (c) c.abort("cancelled");
+    sendResponse({ ok: true, cancelled: !!c });
+    return false;
+  }
+  if (msg.type === "tepo:health") {
+    health().then(sendResponse);
+    return true;
+  }
+  return false;
+});

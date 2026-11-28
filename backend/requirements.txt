@@ -1,0 +1,15 @@
+# Backend dependencies. Versions are the ones the tests and evaluation were run with
+# (Python 3.14.2, Windows 11). Install PyTorch first for your hardware; see README.md.
+torch>=2.6
+transformers==5.24.1
+sentencepiece==0.2.3
+safetensors==0.8.0
+sentence-transformers==6.3.0
+tiktoken==0.14.0
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+pydantic==2.14.4
+
+# testing
+pytest==9.2.0
+httpx==0.29.0

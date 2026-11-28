@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Prompt Optimizer</title>
+</head>
+<body>
+  <header>
+    <h1>Prompt Optimizer</h1>
+    <span id="health" class="health">checking…</span>
+  </header>
+
+  <div id="panelState" class="panel-state"></div>
+
+  <label for="prompt" class="label">Prompt <span id="origin" class="muted"></span></label>
+  <textarea id="prompt" rows="6" placeholder="Select text or click in a prompt box on the page, then reopen this popup — or type here."></textarea>
+
+  <div class="row">
+    <button id="grab" class="secondary" title="Read the selected text or the focused input on the page">Use page text</button>
+    <button id="optimize" class="primary">Optimize</button>
+  </div>
+
+  <div id="error" class="error" hidden></div>
+
+  <section id="result" hidden>
+    <div id="status" class="status"></div>
+    <div class="stats">
+      <div><span id="origTokens">–</span><small>original</small></div>
+      <div><span id="optTokens">–</span><small>optimized</small></div>
+      <div><span id="saved">–</span><small>saved</small></div>
+      <div><span id="similarity">–</span><small>similarity</small></div>
+    </div>
+    <label for="output" class="label">Result</label>
+    <textarea id="output" rows="5" readonly></textarea>
+    <ul id="reasons" class="reasons"></ul>
+    <div class="row">
+      <button id="copy" class="secondary">Copy</button>
+      <button id="replace" class="primary" disabled title="Replace the text on the page">Replace on page</button>
+    </div>
+  </section>
+
+  <details class="settings">
+    <summary>Settings</summary>
+    <label for="backend" class="label">Backend URL</label>
+    <input id="backend" type="url" />
+    <button id="saveBackend" class="secondary small">Save</button>
+  </details>
+
+  <script src="popup.js"></script>
+</body>
+</html>

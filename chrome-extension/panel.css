@@ -1,0 +1,86 @@
+/* Styles for the floating ChatGPT panel. Loaded inside a Shadow DOM, so neither these
+   rules nor ChatGPT's own CSS can leak across. */
+:host { all: initial; }
+
+.panel {
+  --bg: #ffffff; --surface: #f5f6f8; --border: #dcdfe5; --text: #1b1f24; --muted: #5e6672;
+  --primary: #3756d4; --good: #1d7a46; --good-bg: #e7f5ec; --bad: #b3261e; --bad-bg: #fdecea;
+  --warn: #8a5a00; --warn-bg: #fff4d6;
+  /* width comes from the host element, which is sized inline in chatgpt.js */
+  width: 100%; max-height: calc(100vh - 40px); display: flex; flex-direction: column;
+  font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text);
+  background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); overflow: hidden;
+}
+@media (prefers-color-scheme: dark) {
+  .panel { --bg: #1d2127; --surface: #262b33; --border: #39404b; --text: #e6e9ee; --muted: #9aa3af;
+    --primary: #6d8bff; --good: #5bd08c; --good-bg: #16301f; --bad: #ff8a80; --bad-bg: #3a1c1a;
+    --warn: #f0c060; --warn-bg: #3a3014; }
+}
+.panel.dragging { opacity: 0.9; user-select: none; }
+
+.bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; cursor: grab;
+  background: var(--surface); border-bottom: 1px solid var(--border); user-select: none; touch-action: none; }
+.panel.dragging .bar { cursor: grabbing; }
+.title { font-weight: 700; flex: 1; white-space: nowrap; }
+.mini { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.chip { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
+  padding: 2px 7px; border-radius: 999px; white-space: nowrap; background: var(--border); color: var(--muted); }
+.chip:empty { display: none; }
+.icon { border: none; background: transparent; color: var(--muted); font-size: 15px; width: 26px; height: 24px;
+  border-radius: 6px; cursor: pointer; padding: 0; }
+.icon:hover { background: var(--border); color: var(--text); }
+
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+.dot.accepted, .dot.applied { background: var(--good); }
+.dot.rejected, .dot.error { background: var(--bad); }
+.dot.optimizing, .dot.waiting, .dot.typing { background: var(--primary); animation: pulse 1s ease-in-out infinite; }
+.dot.stale, .dot.short, .dot.nocomposer { background: var(--warn); }
+.dot.ready { background: var(--primary); }
+@keyframes pulse { 50% { opacity: 0.35; } }
+
+.panel.minimized { min-width: 220px; }
+.panel.minimized .body { display: none; }
+.panel.minimized .bar { border-bottom: none; }
+
+.body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
+
+.modes { display: flex; align-items: center; gap: 4px; }
+.seg { font: inherit; font-size: 12px; padding: 3px 10px; border: 1px solid var(--border); background: transparent;
+  color: var(--text); cursor: pointer; }
+.seg:first-child { border-radius: 6px 0 0 6px; }
+.seg:nth-child(2) { border-radius: 0 6px 6px 0; border-left: none; }
+.seg.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.hint { font-size: 11px; color: var(--muted); margin-left: 6px; }
+
+.status { font-size: 12px; padding: 5px 8px; border-radius: 6px; background: var(--surface); min-height: 1em; }
+.status:empty { display: none; }
+.status.accepted, .status.applied { background: var(--good-bg); color: var(--good); }
+.status.rejected, .status.error { background: var(--bad-bg); color: var(--bad); }
+.status.stale, .status.short { background: var(--warn-bg); color: var(--warn); }
+
+.label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-top: 2px; }
+.meta { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.text { white-space: pre-wrap; word-break: break-word; max-height: 110px; overflow-y: auto; padding: 7px 8px;
+  border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+.text.optimized { border-color: var(--good); }
+.text.optimized.rejected { border-color: var(--border); }
+.text.outdated { opacity: 0.55; text-decoration: line-through; text-decoration-color: var(--warn); }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; text-align: center; }
+.stats div { background: var(--surface); border-radius: 6px; padding: 5px 2px; }
+.stats b { display: block; font-size: 13px; font-variant-numeric: tabular-nums; }
+.stats small { font-size: 10px; color: var(--muted); }
+
+.reasons { margin: 0; padding-left: 18px; color: var(--bad); font-size: 12px; }
+.reasons:empty { display: none; }
+.checks-box summary { cursor: pointer; font-size: 12px; color: var(--muted); }
+.checks { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; font-size: 12px; }
+.checks .ok { color: var(--good); }
+.checks .fail { color: var(--bad); cursor: help; }
+
+.actions { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; margin-top: 4px; }
+.actions button { font: inherit; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--border); background: transparent; color: var(--text); }
+.actions button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.actions button:disabled { opacity: 0.45; cursor: not-allowed; }
