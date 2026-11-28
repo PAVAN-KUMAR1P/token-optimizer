@@ -10,3 +10,11 @@ __pycache__/
 custom_pairs.csv
 alpaca_to_label.csv
 .env
+.pytest_cache/
+
+# frontend build output and packages
+node_modules/
+frontend/dist/
+
+# raw dataset copy (131 MB, above GitHub file limit); recreate with data/export_training_data.py
+data/raw/
