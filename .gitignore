@@ -1,0 +1,12 @@
+# model files are too large for GitHub; the notebook recreates them
+trained_prompt_optimizer/
+trained_prompt_optimizer.zip
+checkpoints/
+
+# local environment and data
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+custom_pairs.csv
+alpaca_to_label.csv
+.env
