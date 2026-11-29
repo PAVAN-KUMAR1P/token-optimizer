@@ -159,7 +159,7 @@ npm install
 ## Run
 
 **Quick start (Windows):** double-click `start.bat` in the project folder.
-- It opens a "TEPO Backend" window and a "TEPO Frontend" window, waits until the models are loaded, then opens the dashboard.
+- It opens a "TEPO Backend" window and a "TEPO Frontend" window, waits until the models are loaded (up to 10 minutes, showing progress), then opens the dashboard.
 - On the first run it also installs the frontend packages.
 - `start.bat nobrowser` skips opening the browser.
 - If a server is already running, it is reused rather than started twice.
@@ -175,14 +175,14 @@ To start the servers by hand instead:
 cd backend
 uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
-Startup takes about 10–20 s while both models load. Check that it is ready at http://127.0.0.1:8000/api/health, and see the interactive API docs at http://127.0.0.1:8000/docs.
+The backend answers only after both models have loaded. This usually takes 10–20 s, but a cold start (for example, after a reboot) can take much longer. Check that it is ready at http://127.0.0.1:8000/api/health, and see the interactive API docs at http://127.0.0.1:8000/docs.
 
 **Frontend** (terminal 2):
 ```powershell
 cd frontend
 npm run dev
 ```
-Open http://localhost:5173. Vite forwards `/api` requests to the backend.
+Open http://localhost:5173. Vite forwards `/api` requests to the backend. If the backend is not answering yet, the dashboard shows "Backend starting…" and checks again every 3 seconds, so no refresh is needed. A `502` during this time means nothing is listening on port 8000 yet.
 
 **Chrome extension:**
 1. Open `chrome://extensions` and switch on **Developer mode**.
@@ -269,7 +269,7 @@ python -m eval.run_eval          # full evaluation; writes backend/eval/results/
 
 Frontend: `npm run build` in `frontend/` type-checks and builds it.
 
-Extension (69 tests, about 35 s):
+Extension (73 tests, about 65 s):
 ```powershell
 cd extension-tests
 npm install
@@ -283,6 +283,7 @@ npm test
 | `startup.test.cjs` | The panel appears even when `chrome.storage`, `panel.css` or the background worker fail, and reports the problem on screen |
 | `composer-choice.test.cjs` | Picks the composer that is actually on screen when ChatGPT ships both a desktop and a hidden mobile one |
 | `scenarios.test.cjs` | Typing, pasting, deleting, editing; conversation switches and returns; URL-only navigation; re-render; reload; watchdog recovery; duplicate prevention; textarea composers; line breaks; the state labels; never submitting |
+| `ping.test.cjs` | The panel's reply to the popup's status check |
 | `content.test.cjs` | The popup's read/replace on any page |
 | `background.test.cjs` | The service worker, with a fake backend |
 | `integration.test.cjs` | 3 real requests through the worker to the running backend (FLAN-T5, MiniLM, rules, tiktoken); skipped when the backend is off |
