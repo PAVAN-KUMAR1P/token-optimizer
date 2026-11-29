@@ -53,16 +53,25 @@ if not errorlevel 1 (
 )
 
 rem ---- wait for the models to load (up to about 2 minutes)
-echo Waiting for the models to load...
+rem The backend only binds port 8000 after both models are loaded. A cold start
+rem (first run, or after a reboot clears the disk cache) can take several minutes.
+echo Waiting for the models to load. The first start takes a few minutes...
 set /a TRIES=0
 :wait
 curl -s -f http://127.0.0.1:8000/api/health >nul 2>nul
 if not errorlevel 1 goto ready
 set /a TRIES+=1
-if %TRIES% geq 60 (
-    echo [ERROR] Backend did not become ready. Check the "TEPO Backend" window for errors.
+if %TRIES% geq 300 (
+    echo.
+    echo [ERROR] Backend still not ready after 10 minutes.
+    echo         Check the "TEPO Backend" window for errors.
     pause
     exit /b 1
+)
+set /a SHOW=TRIES %% 15
+if %SHOW%==0 (
+    set /a SECS=TRIES*2
+    call echo   still loading... %%SECS%%s
 )
 ping -n 3 127.0.0.1 >nul
 goto wait

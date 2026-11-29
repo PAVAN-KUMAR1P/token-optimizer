@@ -40,7 +40,7 @@ async function optimize(id, prompt) {
         ? { ok: false, error: "The backend took too long to answer." }
         : { ok: false, aborted: true };
     }
-    return { ok: false, error: "Cannot reach the optimizer backend. Is it running on port 8000?" };
+    return { ok: false, error: "Cannot reach the optimizer backend on port 8000. If you just started it, it loads its models first (a few minutes) — try again shortly." };
   } finally {
     clearTimeout(timeout);
     inflight.delete(id);

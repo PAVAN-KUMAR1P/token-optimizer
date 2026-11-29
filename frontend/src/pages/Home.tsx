@@ -13,8 +13,33 @@ export default function Home() {
   const [health, setHealth] = useState<Health | null>(null);
   const [healthError, setHealthError] = useState<string | null>(null);
 
+  // The backend only binds its port after both models are loaded, which takes a few
+  // minutes on a cold start. Poll until it answers so the banner clears itself instead
+  // of leaving a stale "offline" message that only a manual refresh would fix.
   useEffect(() => {
-    getHealth().then(setHealth).catch((e: unknown) => setHealthError(e instanceof Error ? e.message : String(e)));
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout>;
+
+    const poll = async () => {
+      try {
+        const h = await getHealth();
+        if (cancelled) return;
+        setHealth(h);
+        setHealthError(null);
+        if (h.status !== "ok") timer = setTimeout(poll, 3000);
+      } catch (e: unknown) {
+        if (cancelled) return;
+        setHealth(null);
+        setHealthError(e instanceof Error ? e.message : String(e));
+        timer = setTimeout(poll, 3000);
+      }
+    };
+
+    void poll();
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, []);
 
   async function handleOptimize() {
@@ -51,13 +76,15 @@ export default function Home() {
         </div>
         <div className={`health ${ready ? "ok" : "fail"}`} title={health?.errors.join("\n") || healthError || ""}>
           <span className="dot" />
-          {health ? (ready ? `Backend ready · ${health.device.toUpperCase()}` : "Backend degraded") : healthError ? "Backend offline" : "Checking backend…"}
+          {health ? (ready ? `Backend ready · ${health.device.toUpperCase()}` : "Backend degraded") : healthError ? "Backend starting…" : "Checking backend…"}
         </div>
       </header>
 
       {(healthError || (health && !ready)) && (
         <div className="alert">
-          {healthError ?? `Models not loaded: ${health?.errors.join("; ")}`}. Start the backend with
+          {healthError
+            ? "Waiting for the backend on port 8000. On a cold start it loads both models before it answers, which takes a few minutes — this clears itself. If it never does, start it with "
+            : `Models not loaded: ${health?.errors.join("; ")}. Start the backend with `}
           <code>uvicorn app.main:app --port 8000</code> in the <code>backend</code> folder.
         </div>
       )}
