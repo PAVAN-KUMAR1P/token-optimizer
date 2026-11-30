@@ -247,6 +247,25 @@ class PromptCompressor:
         return result.candidates[0] if result.candidates else ""
 
 
+# ---------------------------------------------------------------------- Model B
+# Model B (train 2) was trained on this exact template around the context text.
+MODEL_B_PREFIX = (
+    "Compress this agent working-memory context.\n\nTarget tokens: 400\n"
+    "Protected fact ledger: copy these exact spans if they are relevant and not private.\n- none\n\n"
+    "Return only compressed memory. Use compact labels: task, constraints, latest, decisions, evidence, "
+    "errors, next, refs, warnings.\nIf protected facts cannot fit, include: warnings: "
+    "required_facts_exceed_budget target_tokens=400\n\nInput context:\n"
+)
+
+
+def load_model_b(model_dir: str | Path, device: str = "cpu", num_beams: int = 4,
+                 num_candidates: int = 4) -> PromptCompressor:
+    """Load Model B with the input format and generation settings it was trained and checked with."""
+    model_b = PromptCompressor(model_dir, device, num_beams, num_candidates, repetition_penalty=1.0)
+    model_b.prefix = MODEL_B_PREFIX          # its folder has no training_config.json to override this
+    return model_b.load()
+
+
 # ---------------------------------------------------------------------- module-level singleton
 _compressor: PromptCompressor | None = None
 _singleton_lock = threading.Lock()

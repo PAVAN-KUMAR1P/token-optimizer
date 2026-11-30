@@ -1,10 +1,10 @@
 # Token-Efficient Prompt Optimizer
 
-Shortens long prompts with a fine-tuned `google/flan-t5-small` model, then checks each shortened version for lost meaning. A result is kept only if it passes every check and uses fewer tokens. Otherwise the original prompt is returned with the reasons.
+Shortens long prompts using fine-tuned `google/flan-t5-small` models (supporting **dual-model** parallel inference with **Model A** and **Model B**), then checks each shortened version for lost meaning. A result is kept only if it passes every check and uses fewer tokens. Otherwise the original prompt is returned with the reasons.
 
-The project has four parts: the trained model, a FastAPI backend, a React dashboard and a Chrome extension. It runs locally on a CPU and needs no Ollama, Qwen or external API.
+The project has four parts: the trained models, a FastAPI backend, a React dashboard and a Chrome extension. It runs locally on a CPU and needs no Ollama, Qwen or external API.
 
-> **Status:** working application, small-scale evaluation. On its own the model often weakens or drops requirements. The validation layer catches most of these losses but not all; see [Known limitations](#known-limitations).
+> **Status:** working dual-model application, small-scale evaluation. On their own, seq2seq models often weaken or drop requirements. The validation layer catches most of these losses but not all; see [Known limitations](#known-limitations). For detailed model training metrics, loss curves, and 10-prompt dual-model sample runs, see [report.md](report.md) and [training_results/](training_results/).
 
 ## How it works
 
@@ -25,7 +25,9 @@ flowchart LR
 ```
 
 1. **Pre-clean** removes greetings, "Please", "Can you", "I want you to", duplicate sentences and wordy phrases ([rules.py](backend/app/services/rules.py)).
-2. **FLAN-T5** generates 4 beam-search candidates from the cleaned text ([generator.py](backend/app/models/generator.py)). Prompts over 512 T5 tokens are split at sentence boundaries. The model is skipped for text containing characters its tokenizer deletes (`{ } < \ ^ ~` and backtick).
+2. **FLAN-T5 (Model A & Model B)** runs both loaded models in parallel (`ThreadPoolExecutor`), each generating up to 4 beam-search candidates from the cleaned text ([generator.py](backend/app/models/generator.py)). Prompts over 512 T5 tokens are split at sentence boundaries. A model is skipped for text containing characters its tokenizer deletes (`{ } < \ ^ ~` and backtick).
+   - **Model A** (`trained_prompt_optimizer/`): trained on `MeetingBank-LLMCompressed` + instruction seed pairs with prefix `"compress: "`.
+   - **Model B** (`TEPO_MODEL_B_DIR`, default `~/train2_work/train2_outputs/final_model`): trained on `pavan11112233/token_dataset` (`train 2/`) for structured agent working-memory compression (`MODEL_B_PREFIX`). If only one model is loaded, the backend uses that model alone.
 3. **Each candidate is checked** against the *original* prompt ([rule_validator.py](backend/app/services/rule_validator.py)):
 
    | Check | Catches |
@@ -40,7 +42,7 @@ flowchart LR
    | Tone and style | simple, detailed, polite, neutral, beginner-friendly, … |
    | Missing information | Summary of everything above |
 
-4. **Acceptance** ([acceptance_engine.py](backend/app/services/acceptance_engine.py)): a candidate is accepted only if every check passes and it saves at least 1 tiktoken token. The accepted candidate that saves the most tokens is returned.
+4. **Acceptance & Quality Ranking** ([acceptance_engine.py](backend/app/services/acceptance_engine.py), [quality.py](backend/app/services/quality.py)): a candidate is accepted only if every check passes and it saves at least 1 tiktoken token. Each candidate is scored (`0–100`) across meaning, completeness, instructions, clarity, and conciseness to select the winning model (`winner`: `"A"` or `"B"`) and the best accepted candidate.
 
 The semantic score alone is not enough. In testing, MiniLM rated "Write Python code **using** recursion" at 0.925 similarity to "… **without** using recursion", the same score as a faithful paraphrase. This is why the explicit rule checks exist.
 
@@ -98,22 +100,27 @@ The base model removes more tokens because it discards most of the content. Thes
 
 ```
 aiml/
-├── trained_prompt_optimizer/        fine-tuned model (not in git; created by the notebook)
-├── Token_Efficient_Prompt_Optimizer_VSCode*.ipynb   training notebooks
+├── trained_prompt_optimizer/        fine-tuned Model A (not in git; created by the notebook)
+├── Token_Efficient_Prompt_Optimizer_VSCode*.ipynb   Model A training notebooks
+├── train 2/                         Model B training notebooks (train2.ipynb, train2_tuning.ipynb)
+├── training_results/                organized training logs, loss curves, evals (m1/, m2/) & 10-prompt runs
+├── report.md                        Model 1 & Model 2 training/evaluation report
+├── FLAN_T5_COMPLETE_PROJECT_KNOWLEDGE.md   complete technical & chapter-wise project knowledge base
 ├── prompt_review.md                 manual review of 12 model outputs
 ├── requirements.txt                 notebook / training packages
 ├── backend/
 │   ├── app/
-│   │   ├── main.py                  FastAPI app; loads both models once at startup
+│   │   ├── main.py                  FastAPI app; loads Model A, Model B & MiniLM at startup
 │   │   ├── api/routes.py            /api/optimize and /api/health
 │   │   ├── core/config.py           all settings (env vars with TEPO_ prefix)
-│   │   ├── models/generator.py      FLAN-T5 loading, chunking, candidate generation
+│   │   ├── models/generator.py      FLAN-T5 loading (Model A & B), chunking, candidate generation
 │   │   ├── models/semantic_evaluator.py   MiniLM cosine similarity
 │   │   ├── services/rules.py        optimization rules (extract / missing_* functions)
 │   │   ├── services/token_counter.py      tiktoken counts and savings
 │   │   ├── services/rule_validator.py     the 9 checks
 │   │   ├── services/acceptance_engine.py  accept / reject with reasons
-│   │   ├── services/prompt_optimizer.py   the pipeline
+│   │   ├── services/quality.py      0–100 candidate quality scoring for Model A vs Model B
+│   │   ├── services/prompt_optimizer.py   dual-model parallel pipeline
 │   │   └── schemas/                 Pydantic request and response models
 │   ├── tests/                       pytest suite (144 tests)
 │   ├── eval/                        evaluation set, script and results
@@ -126,7 +133,7 @@ aiml/
 │   ├── popup.html/js, styles.css    toolbar popup for any page
 │   └── content.js                   reads/replaces text on any page (injected on demand)
 ├── extension-tests/                 Node tests for the extension (jsdom + live backend)
-└── data/                            copy of the training dataset (see data/README.md)
+└── data/                            copy of Model A training dataset (see data/README.md)
 ```
 
 ## Setup
@@ -226,6 +233,7 @@ The response fields (all values come from the real pipeline):
 | `accepted`, `reason`, `source` | `source` is `model`, `rule_based_cleanup` or `original` |
 | `validation` | `intent_preserved`, `constraints_preserved`, `requirements_preserved`, `missing_information`, and `checks` (all 9) |
 | `rejection_reasons`, `best_candidate`, `candidates` | Every candidate tried, with its savings, score and reasons |
+| `winner`, `model_outputs` | Winning model (`A` or `B`) and per-model best output, quality score and error |
 | `notes`, `timings_ms` | Skipped model, chunking, token-estimate note; timings |
 
 | Status | When |
@@ -237,11 +245,14 @@ The response fields (all values come from the real pipeline):
 
 ### `GET /api/health`
 
-Returns `status` (`ok` or `degraded`), `model_loaded`, `semantic_model_loaded`, `device`, `model_dir`, `token_encoding`, `semantic_threshold` and any load `errors`.
+Returns `status` (`ok` or `degraded`), `model_loaded`, `model_a_loaded`, `model_b_loaded`, `semantic_model_loaded`, `device`, `model_dir`, `model_b_dir`, `token_encoding`, `semantic_threshold` and any load `errors`.
 
 ## Configuration
 
 Every setting can be changed with an environment variable or a `backend/.env` file; see [backend/.env.example](backend/.env.example). The most important are:
+
+- `TEPO_MODEL_DIR` (`trained_prompt_optimizer`): Folder of Model A's fine-tuned FLAN-T5 checkpoint.
+- `TEPO_MODEL_B_DIR` (`~/train2_work/train2_outputs/final_model`): Folder of Model B's fine-tuned FLAN-T5 checkpoint. Set to empty (`TEPO_MODEL_B_DIR=`) to disable Model B.
 
 - `TEPO_TOKEN_ENCODING`: `cl100k_base` (GPT-4, GPT-3.5) or `o200k_base` (GPT-4o). Counts are exact only for models that use that tokenizer and are estimates for others, such as Claude, Gemini and Llama.
 - `TEPO_SEMANTIC_THRESHOLD` (0.85): calibrated on the 40-prompt set only. Re-run the sweep on your own prompts before relying on it.

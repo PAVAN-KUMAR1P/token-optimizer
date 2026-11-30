@@ -47,9 +47,18 @@ export default function OptimizationResult({ result }: { result: OptimizeRespons
         <div>
           <h3>
             {r.accepted ? "Optimized prompt" : "Returned prompt (original)"}
-            <span className="source">via {SOURCE_LABEL[r.source]}</span>
+            <span className="source">
+              via {SOURCE_LABEL[r.source]}{r.source === "model" && r.best_candidate?.model ? ` ${r.best_candidate.model}` : ""}
+            </span>
           </h3>
           <p className="prompt-text highlight">{r.optimized_prompt}</p>
+          {(r.model_outputs?.length ?? 0) > 1 && (
+            <p className="muted small">
+              <strong>{r.winner ? `Winner: Model ${r.winner}` : "No model produced an output"}</strong>
+              {r.model_outputs.map((m) =>
+                ` · Model ${m.model}: ${m.quality_score === null ? m.error ?? "no output" : `score ${m.quality_score.toFixed(1)}`}`)}
+            </p>
+          )}
           <button className="btn primary small" onClick={handleCopy}>
             {copied === "ok" ? "Copied ✓" : copied === "fail" ? "Copy failed" : "Copy prompt"}
           </button>
@@ -76,7 +85,7 @@ export default function OptimizationResult({ result }: { result: OptimizeRespons
               {r.candidates.map((c, i) => (
                 <tr key={i}>
                   <td>{c.text}</td>
-                  <td>{SOURCE_LABEL[c.source]}</td>
+                  <td>{SOURCE_LABEL[c.source]}{c.model ? ` ${c.model}` : ""}</td>
                   <td className="num">{c.tokens_saved} ({c.reduction_percentage.toFixed(1)}%)</td>
                   <td className="num">{c.semantic_score?.toFixed(3) ?? "—"}</td>
                   <td>{c.accepted ? <span className="ok">accepted</span> : <span className="fail" title={c.reasons.join("\n")}>rejected: {c.reasons[0]}</span>}</td>

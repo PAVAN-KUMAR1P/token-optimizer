@@ -25,6 +25,16 @@ export interface Candidate {
   reduction_percentage: number;
   semantic_score: number | null;
   reasons: string[];
+  model: "A" | "B" | null;
+  quality_score: number | null;
+}
+
+export interface ModelOutput {
+  model: "A" | "B";
+  output: string | null;
+  quality_score: number | null;
+  accepted: boolean;
+  error: string | null;
 }
 
 export interface OptimizeResponse {
@@ -45,6 +55,8 @@ export interface OptimizeResponse {
   candidates: Candidate[];
   notes: string[];
   timings_ms: Record<string, number>;
+  winner: "A" | "B" | null;
+  model_outputs: ModelOutput[];
 }
 
 export interface Health {

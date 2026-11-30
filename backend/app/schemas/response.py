@@ -40,13 +40,23 @@ class CandidateOut(BaseModel):
     reduction_percentage: float
     semantic_score: float | None
     reasons: list[str]
+    model: str | None = None
+    quality_score: float | None = None
 
     @classmethod
     def from_eval(cls, e: CandidateEvaluation) -> "CandidateOut":
         return cls(text=e.text, source=e.source, accepted=e.decision.accepted,
                    optimized_tokens=e.tokens.optimized_tokens, tokens_saved=e.tokens.tokens_saved,
                    reduction_percentage=e.tokens.reduction_percentage, semantic_score=e.semantic_score,
-                   reasons=e.decision.reasons)
+                   reasons=e.decision.reasons, model=e.model, quality_score=e.quality)
+
+
+class ModelOutputOut(BaseModel):
+    model: str = Field(description="A | B")
+    output: str | None
+    quality_score: float | None
+    accepted: bool
+    error: str | None
 
 
 class OptimizeResponse(BaseModel):
@@ -68,6 +78,8 @@ class OptimizeResponse(BaseModel):
     candidates: list[CandidateOut]
     notes: list[str]
     timings_ms: dict[str, float]
+    winner: str | None = Field(default=None, description="Model with the higher quality score: A | B")
+    model_outputs: list[ModelOutputOut] = []
 
     @classmethod
     def from_outcome(cls, o: OptimizationOutcome) -> "OptimizeResponse":
@@ -80,7 +92,9 @@ class OptimizeResponse(BaseModel):
             rejection_reasons=[] if o.accepted else o.rejection_reasons,
             best_candidate=CandidateOut.from_eval(o.best_candidate) if o.best_candidate else None,
             candidates=[CandidateOut.from_eval(e) for e in o.evaluations],
-            notes=o.notes, timings_ms=o.timings_ms)
+            notes=o.notes, timings_ms=o.timings_ms, winner=o.winner,
+            model_outputs=[ModelOutputOut(model=m.model, output=m.text, quality_score=m.quality,
+                                          accepted=m.accepted, error=m.error) for m in o.model_outputs])
 
 
 class HealthResponse(BaseModel):
@@ -90,6 +104,9 @@ class HealthResponse(BaseModel):
     device: str
     semantic_device: str
     model_dir: str
+    model_a_loaded: bool = False
+    model_b_loaded: bool = False
+    model_b_dir: str = ""
     token_encoding: str
     semantic_threshold: float
     errors: list[str]

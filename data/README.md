@@ -1,6 +1,8 @@
-# Dataset used in this project
+# Dataset used in this project (Model A)
 
-This folder holds a copy of the data used to train `trained_prompt_optimizer/`, exported by [export_training_data.py](export_training_data.py). The script re-runs the data-preparation cells of the training notebook with the training run's settings.
+This folder holds a copy of the data used to train **Model A** (`trained_prompt_optimizer/`), exported by [export_training_data.py](export_training_data.py). The script re-runs the data-preparation cells of the training notebook with the training run's settings.
+
+> For **Model B** (`train 2/`), the model was trained separately on [`pavan11112233/token_dataset`](https://huggingface.co/datasets/pavan11112233/token_dataset); see [report.md](../report.md) and [FLAN_T5_COMPLETE_PROJECT_KNOWLEDGE.md](../FLAN_T5_COMPLETE_PROJECT_KNOWLEDGE.md) for details.
 
 **Verified exact copy:**
 - Every row count matches the outputs recorded in `Token_Efficient_Prompt_Optimizer_VSCode.executed.ipynb`.

@@ -1,0 +1,11 @@
+id,category,original_prompt,original_tokens,model_b_output,model_b_score,model_b_accepted,winner
+1,Technical,"Hello, please can you explain how DNS works in simple terms? Keep it under 150 words and include 3 bullet points.",26,evidence: DNS,49.1,False,A
+2,Programming,Explain binary search in Python. Give me a detailed step-by-step explanation with an example. Do not use recursion. Keep the explanation beginner-friendly.,30,evidence: binary search,47.7,False,A
+3,Email / Constraints,"I want you to write a polite email to my manager requesting leave on 15 March and 16 March. Keep it brief, add a subject line, and do not mention the reason.",38,evidence: email - manager,35.1,False,A
+4,Repetitive / Rules,Please give me useful tips for exam preparation. I want tips that are useful for studying. List exactly 6 tips and keep each tip to one sentence.,31,keep: useful tips for exam,65.7,False,A
+5,Databases / Format,Compare SQL and NoSQL databases in a table with at least 4 rows. Mention scalability and schema flexibility. Do not include pricing details.,28,evidence: SQL,36.0,False,A
+6,AI / ML,Can you please explain gradient descent to a beginner? Mention the learning rate and what happens if it is too high or too low. Keep it under 200 words and do not use formulas.,38,refs: gradient descent,43.7,False,A
+7,Data / CSV,"Please extract the name, date, and amount from the invoice text below. Return the result as a CSV row with columns name, date, and amount. Do not write any explanation.",37,task: preserve compression-relevant context evidence: CSV,57.1,False,A
+8,Debugging / Constraints,"Write a Python function that checks whether a number is prime. Please make sure the code is efficient, add comments, and do not use any external libraries. Include 2 test cases.",37,task: preserve compression-relevant context evidence: Python - checks,42.5,False,A
+9,Product Copy,I would like you to write a product description for a 750 ml steel water bottle. It must be between 50 and 70 words. Mention that it is leak proof and use a friendly tone.,41,evidence: product description,47.1,False,A
+10,Architecture / Comparison,"Could you compare REST and GraphQL APIs for a mobile app? Provide 5 bullet points covering caching, over-fetching, and versioning. Keep the tone neutral.",33,task: preserve compression-relevant context evidence: REST,36.4,False,A
