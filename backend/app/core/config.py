@@ -45,6 +45,8 @@ class Settings:
     repetition_penalty: float = 1.2     # chosen in Phase 3 from a 15-prompt comparison
     no_repeat_ngram_size: int = 0       # 0 disables
     max_input_chars: int = 20_000       # request size limit, before tokenization
+    # Second model. None = single-model mode. from_env() points it at the train 2 checkpoint.
+    model_b_dir: Path | None = None
 
     # Token counting (tiktoken). cl100k_base = GPT-4 / GPT-3.5; o200k_base = GPT-4o.
     token_encoding: str = "cl100k_base"
@@ -72,9 +74,15 @@ class Settings:
         model_dir = Path(_env("MODEL_DIR", str(d.model_dir)))
         if not model_dir.is_absolute():
             model_dir = (PROJECT_ROOT / model_dir).resolve()
+        default_b = Path.home() / "train2_work" / "train2_outputs" / "final_model"
+        raw_b = _env("MODEL_B_DIR", str(default_b)).strip()      # set to empty to disable Model B
+        model_b_dir = Path(raw_b) if raw_b else None
+        if model_b_dir and not model_b_dir.is_absolute():
+            model_b_dir = (PROJECT_ROOT / model_b_dir).resolve()
         origins = tuple(o.strip() for o in _env("CORS_ORIGINS", ",".join(d.cors_origins)).split(",") if o.strip())
         return cls(
             model_dir=model_dir,
+            model_b_dir=model_b_dir,
             device=_env("DEVICE", d.device).lower(),
             num_beams=int(_env("NUM_BEAMS", str(d.num_beams))),
             num_candidates=int(_env("NUM_CANDIDATES", str(d.num_candidates))),

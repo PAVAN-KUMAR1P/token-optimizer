@@ -3,9 +3,9 @@
 Run from the backend folder:
     uvicorn app.main:app --host 127.0.0.1 --port 8000
 
-Both models are loaded once at startup (lifespan) and shared by all requests. If a
-model fails to load, the API still starts, /api/health reports the error and
-/api/optimize returns 503.
+Model A, Model B and the semantic model are loaded once at startup (lifespan) and shared
+by all requests. If one of A or B fails to load, the other is used. If neither loads, or
+the semantic model fails, /api/health reports it and /api/optimize returns 503.
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ logger = logging.getLogger("tepo")
 
 
 def _load_models(app: FastAPI) -> None:
-    from app.models.generator import ModelLoadError, PromptCompressor
+    from app.models.generator import ModelLoadError, PromptCompressor, load_model_b
     from app.models.semantic_evaluator import SemanticEvaluator, SemanticModelError
 
     s: Settings = app.state.settings
@@ -34,8 +34,14 @@ def _load_models(app: FastAPI) -> None:
             app.state.compressor = PromptCompressor(s.model_dir, s.device, s.num_beams, s.num_candidates,
                                                     s.repetition_penalty, s.no_repeat_ngram_size).load()
         except ModelLoadError as exc:
-            logger.error("Compression model not loaded: %s", exc)
+            logger.error("Model A not loaded: %s", exc)
             app.state.load_errors.append(str(exc))
+    if app.state.compressor_b is None and s.model_b_dir:
+        try:
+            app.state.compressor_b = load_model_b(s.model_b_dir, s.device, s.num_beams, s.num_candidates)
+        except ModelLoadError as exc:
+            logger.error("Model B not loaded: %s", exc)
+            app.state.load_errors.append(f"Model B: {exc}")
     if app.state.evaluator is None:
         try:
             app.state.evaluator = SemanticEvaluator(s.semantic_model, s.device).load()
@@ -44,7 +50,8 @@ def _load_models(app: FastAPI) -> None:
             app.state.load_errors.append(str(exc))
 
 
-def create_app(settings: Settings | None = None, compressor=None, evaluator=None) -> FastAPI:
+def create_app(settings: Settings | None = None, compressor=None, evaluator=None,
+               compressor_b=None) -> FastAPI:
     """Build the app. Tests pass fake compressor/evaluator objects instead of real models."""
     settings = settings or get_settings()
     logging.basicConfig(level=settings.log_level, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -58,6 +65,7 @@ def create_app(settings: Settings | None = None, compressor=None, evaluator=None
     app = FastAPI(title="Token-Efficient Prompt Optimizer", version="1.0.0", lifespan=lifespan)
     app.state.settings = settings
     app.state.compressor = compressor
+    app.state.compressor_b = compressor_b
     app.state.evaluator = evaluator
     app.state.load_errors = []
 

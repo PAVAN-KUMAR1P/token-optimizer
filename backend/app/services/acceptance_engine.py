@@ -47,6 +47,8 @@ class CandidateEvaluation:
     tokens: TokenStats
     validation: ValidationResult
     decision: Decision
+    model: str | None = None         # "A" | "B" for model candidates
+    quality: float | None = None     # 0-100, see services/quality.py
 
     @property
     def semantic_score(self) -> float | None:
