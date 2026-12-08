@@ -84,3 +84,20 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   }
   return false;
 });
+
+// Toolbar icon: toggle the floating panel in the current tab. On sites outside the
+// manifest list the panel is injected on the first click (activeTab + scripting).
+if (chrome.action && chrome.action.onClicked) chrome.action.onClicked.addListener(async (tab) => {
+  if (!tab || !tab.id) return;
+  try {
+    await chrome.tabs.sendMessage(tab.id, { type: "tepo:toggle" });
+  } catch {
+    try {
+      await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["panel.js"] });
+    } catch {
+      // chrome:// pages, the Web Store and PDF viewers do not allow extensions.
+      chrome.action.setBadgeText({ tabId: tab.id, text: "✕" });
+      chrome.action.setTitle({ tabId: tab.id, title: "This page does not allow extensions" });
+    }
+  }
+});

@@ -23,8 +23,8 @@
 // latest complete prompt is sent.
 (() => {
   if (window.top !== window) return;              // top frame only, never in an iframe
-  if (window.__tepoChatGPTLoaded) return;         // never two panels in one page
-  window.__tepoChatGPTLoaded = true;
+  if (window.__tepoPanelLoaded) return;           // never two panels in one page
+  window.__tepoPanelLoaded = true;
 
   const T = (name, fallback) => (typeof window[name] === "number" ? window[name] : fallback);
   const DEBOUNCE_MS = T("__TEPO_TEST_DEBOUNCE_MS", 2000);    // typing pause before optimizing
@@ -52,7 +52,9 @@
     [/(^|\.)huggingface\.co$/, "HuggingChat"],
     [/(^|\.)meta\.ai$/, "Meta AI"],
   ];
-  const SITE = (SITE_NAMES.find(([re]) => re.test(location.hostname)) || [null, "the chat"])[1];
+  const KNOWN = SITE_NAMES.find(([re]) => re.test(location.hostname));
+  const KNOWN_SITE = !!KNOWN;
+  const SITE = KNOWN ? KNOWN[1] : "the page";
   const MARGIN = 24;
   const STORAGE_KEY = "tepoPanel";
   // Optimization goal and role, shared with the toolbar popup (same storage keys).
@@ -163,10 +165,17 @@
     }
   }
 
+  // Last text field the user typed in, for sites without a known composer.
+  let lastField = null;
+
   function findComposer() {
     // What the user is typing in wins, but only if it looks like the composer and not like
     // a search box somewhere else on the page.
     const active = document.activeElement;
+    if (!KNOWN_SITE) {
+      if (isUsable(active) && !host.contains(active)) return (lastField = active);
+      if (lastField && isUsable(lastField)) return lastField;
+    }
     if (isUsable(active) &&
         (active.id === "prompt-textarea" || active.closest("form") ||
          COMPOSER_SELECTORS.some((s) => active.matches(s)))) {
@@ -957,6 +966,13 @@
   // user can tell "the script is not running" from "the panel is running but hidden"
   // without opening DevTools.
   chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+    if (msg && msg.type === "tepo:toggle") {     // toolbar icon: show or hide the panel
+      if (!host.isConnected) mount();
+      state.userMinimized = !state.minimized;
+      setMinimized(!state.minimized);
+      sendResponse({ ok: true, minimized: state.minimized });
+      return false;
+    }
     if (!msg || msg.type !== "tepo:ping") return false;
     sendResponse({
       alive: true,

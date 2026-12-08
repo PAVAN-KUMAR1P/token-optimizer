@@ -1,11 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Token-Efficient Prompt Optimizer",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Shortens or enhances prompts with your local TEPO models. Floating, resizable panel on ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek, Grok and more.",
   "action": {
-    "default_title": "Optimize prompt",
-    "default_popup": "popup.html",
+    "default_title": "Show / hide the floating Prompt Optimizer",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",
@@ -48,21 +47,7 @@
         "panel.css"
       ],
       "matches": [
-        "https://chatgpt.com/*",
-        "https://*.chatgpt.com/*",
-        "https://chat.openai.com/*",
-        "https://claude.ai/*",
-        "https://gemini.google.com/*",
-        "https://aistudio.google.com/*",
-        "https://copilot.microsoft.com/*",
-        "https://www.perplexity.ai/*",
-        "https://perplexity.ai/*",
-        "https://chat.deepseek.com/*",
-        "https://grok.com/*",
-        "https://chat.mistral.ai/*",
-        "https://poe.com/*",
-        "https://huggingface.co/*",
-        "https://www.meta.ai/*"
+        "<all_urls>"
       ]
     }
   ],
@@ -80,5 +65,9 @@
     "32": "icons/icon32.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "popup.html",
+    "open_in_tab": false
   }
 }

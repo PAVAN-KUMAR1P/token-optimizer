@@ -12,12 +12,14 @@ Shortens or enhances the prompt you are typing, using the local TEPO backend
 Runs on ChatGPT, Claude, Gemini, AI Studio, Copilot, Perplexity, DeepSeek, Grok, Le Chat,
 Poe, HuggingChat and Meta AI (list: `manifest.json` → `content_scripts.matches`).
 
-- Click into the site's prompt box and the panel opens (unless you minimized it yourself).
+- Click the toolbar icon to show or hide the floating panel. It works on any web page; on other sites it reads the text box you type in.
+- On the chat sites it also opens by itself when you click into the prompt box (unless you minimized it).
+- It reads your prompt live as you type; **Replace in …** writes the result back into the prompt bar.
 - Drag the header to move it; drag the bottom-right grip to resize; double-click the grip to reset the size; ↺ resets the position.
 - Goal: ⚡ Shortest, ⚖️ Balanced, 🚀 Enhance. Role: auto-detect or fixed. Auto runs 2 s after you stop typing; Manual waits for the button.
 - **Replace** writes the result into the prompt box; **Undo** brings your text back.
 
-The toolbar popup works on any page (selected text or the focused box) and shares the goal and role settings.
+Settings (backend URL, goal, role) are on the extension's Options page: right-click the toolbar icon → Options.
 
 ## Files
 | File | Purpose |
@@ -25,7 +27,7 @@ The toolbar popup works on any page (selected text or the focused box) and share
 | `manifest.json` | MV3 manifest, site list, icons |
 | `background.js` | Talks to the backend (the panel and popup go through it) |
 | `panel.js`, `panel.css` | Floating panel (Shadow DOM) on chat sites |
-| `popup.html`, `popup.js`, `styles.css` | Toolbar popup |
+| `popup.html`, `popup.js`, `styles.css` | Options page |
 | `content.js` | Injected by the popup to read/replace text on any page |
 | `icons/` | Extension icons |
 
