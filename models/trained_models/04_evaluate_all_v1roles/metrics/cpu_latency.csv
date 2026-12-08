@@ -1,0 +1,4 @@
+mode,median_ms,p90_ms
+Token-efficient,505.0,1546.0
+Balanced,619.0,1748.0
+Performance,2213.0,4138.0

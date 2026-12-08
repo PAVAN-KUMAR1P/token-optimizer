@@ -28,9 +28,11 @@ class FakeCompressor:
     def __init__(self, outputs: dict[str, list[str]] | None = None):
         self.outputs = outputs or {}
         self.calls: list[str] = []
+        self.args: list[tuple] = []
 
-    def generate(self, prompt):
+    def generate(self, prompt, *args):
         self.calls.append(prompt)
+        self.args.append(args)
         return FakeGeneration(self.outputs.get(prompt, [prompt]))
 
     def unsupported_characters(self, text):
@@ -49,6 +51,17 @@ class FakeEvaluator:
 
     def similarities(self, original, candidates):
         return [1.0 if c == original else self.overrides.get(c, self.score) for c in candidates]
+
+
+class FakeClassifier:
+    is_loaded = True
+    version = 2
+
+    def __init__(self, role="developer", confidence=0.8):
+        self.role, self.confidence = role, confidence
+
+    def predict(self, text):
+        return self.role, self.confidence
 
 
 @pytest.fixture

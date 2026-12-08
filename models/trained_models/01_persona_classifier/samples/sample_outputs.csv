@@ -1,0 +1,26 @@
+text,label,pred,confidence
+"Find the optimal solution for the 0/1 knapsack problem using LC based branch and bound approach.
+Consider the number of items n = 4, Maximum capacity of knapsack M = 5 kg, and weight of items (w1, w2, 
+w3, w4) = (2, 3, 4, 5), and benefits are (b1, b2, b3, b4) = (3, 4, 5, 6).",student,developer,0.877
+"correct grammar: ""Hi Jonathan, this is Jimmy from Insights Lab. I am helping Herbert to prepare Symphony message. Just want to confirm with you whether you want to completely remove AIG hashtag and your team or replace it with just a name or email under key contacts. Thanks!""",writer,developer,0.61
+"Write a story about a girl who drinks a potion labelled ""Do not Drink"", She turns into rubber",writer,writer,0.449
+Write a joke about a guitarist,writer,writer,0.38
+"Assume we store a one-time key on a CD-ROM with a capacity of 1 Gbyte.
+Discuss the real-life implications of a One-Time-Pad (OTP) system. Address issues
+such as life cycle of the key, storage of the key during the life cycle/after the life
+cycle, key distribution, generation of the key, etc.",developer,developer,0.565
+hi i'm planning a dinner for 4 people. i want it to be inspired by american thanksgiving meals but without the turkey. one od the mains is chili. can you give me ideas for the menu?,business,writer,0.458
+What are some strengths and weaknesses of the dodge charger.,researcher,business,0.465
+disadvantages of hub motor in electrical vechicle,student,researcher,0.495
+Best app to convert pdf to epub,student,writer,0.541
+Which factors should managers consider when going global? Discuss these factors under the global task and general environments.,student,business,0.886
+who is biden,student,business,0.359
+"Can you please write an unique 2500 word article on topic of ""A Guide to deal with exam related stress in School Children""",writer,writer,0.757
+What is tax burden? Give some examples from real life,student,student,0.525
+"make a thanks letter for Local purchase order,  kindly find the attached tax invoice",writer,general,0.33
+The role of project management in Bio informatics,student,business,0.711
+"Help write a story, give options as to how to start story where Chun-Li and Blair Dame are pitted against each other in a cage, both women wearing leotards only, and to which both women are to fight to a knockout.",writer,writer,0.891
+"Write lines of Alyx’s where she’s telling Gordon how she feels, casually, without saying.",writer,writer,0.935
+"Write a story titled ""It"". You decide everything else about it.",writer,writer,0.997
+"can i use the word ""compose"" with the word ""plan"". If so, give me ten example sentences.",general,general,0.321
+What is a squad?  End response with a `~`,student,researcher,0.449

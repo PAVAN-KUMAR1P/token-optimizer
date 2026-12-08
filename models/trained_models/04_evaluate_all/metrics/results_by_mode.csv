@@ -1,0 +1,5 @@
+,prompts,accepted_rate,mean_token_change_accepted,mean_reduction_accepted,mean_reduction_all,top1_pass_rate,ms_per_prompt_gpu
+Balanced,391.0,0.8133,-3.4969,0.1425,0.1159,0.9003,1286.0549
+Model A (current),391.0,0.4834,-6.381,0.2632,0.1272,0.8568,542.7537
+Performance,391.0,0.6215,22.9095,-0.8513,-0.5291,0.9335,1890.882
+Token-efficient,391.0,0.6522,-7.0157,0.3161,0.2062,0.8312,738.2979

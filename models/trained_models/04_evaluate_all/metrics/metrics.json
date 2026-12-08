@@ -1,0 +1,418 @@
+{
+  "settings": {
+    "n_bpo": 200,
+    "n_wildchat": 200,
+    "mode_rules": {
+      "Token-efficient": {
+        "min_reduction": 0.15,
+        "sem": 0.85
+      },
+      "Balanced": {
+        "min_saved_tokens": 1,
+        "sem": 0.9
+      },
+      "Performance": {
+        "max_growth": 3.0,
+        "sem": 0.7
+      }
+    },
+    "judge": false
+  },
+  "by_mode": {
+    "Balanced": {
+      "prompts": 391.0,
+      "accepted_rate": 0.8133,
+      "mean_token_change_accepted": -3.4969,
+      "mean_reduction_accepted": 0.1425,
+      "mean_reduction_all": 0.1159,
+      "top1_pass_rate": 0.9003,
+      "ms_per_prompt_gpu": 1286.0549
+    },
+    "Model A (current)": {
+      "prompts": 391.0,
+      "accepted_rate": 0.4834,
+      "mean_token_change_accepted": -6.381,
+      "mean_reduction_accepted": 0.2632,
+      "mean_reduction_all": 0.1272,
+      "top1_pass_rate": 0.8568,
+      "ms_per_prompt_gpu": 542.7537
+    },
+    "Performance": {
+      "prompts": 391.0,
+      "accepted_rate": 0.6215,
+      "mean_token_change_accepted": 22.9095,
+      "mean_reduction_accepted": -0.8513,
+      "mean_reduction_all": -0.5291,
+      "top1_pass_rate": 0.9335,
+      "ms_per_prompt_gpu": 1890.882
+    },
+    "Token-efficient": {
+      "prompts": 391.0,
+      "accepted_rate": 0.6522,
+      "mean_token_change_accepted": -7.0157,
+      "mean_reduction_accepted": 0.3161,
+      "mean_reduction_all": 0.2062,
+      "top1_pass_rate": 0.8312,
+      "ms_per_prompt_gpu": 738.2979
+    }
+  },
+  "by_mode_set": {
+    "Balanced | bpo_test": {
+      "prompts": 151.0,
+      "accepted_rate": 0.8344,
+      "mean_token_change_accepted": -2.7619,
+      "mean_reduction_accepted": 0.1599,
+      "mean_reduction_all": 0.1335,
+      "top1_pass_rate": 0.9272,
+      "ms_per_prompt_gpu": 1286.0549
+    },
+    "Balanced | phase11_40": {
+      "prompts": 40.0,
+      "accepted_rate": 0.875,
+      "mean_token_change_accepted": -5.4,
+      "mean_reduction_accepted": 0.1133,
+      "mean_reduction_all": 0.0991,
+      "top1_pass_rate": 0.9,
+      "ms_per_prompt_gpu": 1286.0549
+    },
+    "Balanced | wildchat2k": {
+      "prompts": 200.0,
+      "accepted_rate": 0.785,
+      "mean_token_change_accepted": -3.6624,
+      "mean_reduction_accepted": 0.1351,
+      "mean_reduction_all": 0.106,
+      "top1_pass_rate": 0.88,
+      "ms_per_prompt_gpu": 1286.0549
+    },
+    "Model A (current) | bpo_test": {
+      "prompts": 151.0,
+      "accepted_rate": 0.5364,
+      "mean_token_change_accepted": -4.7531,
+      "mean_reduction_accepted": 0.2776,
+      "mean_reduction_all": 0.1489,
+      "top1_pass_rate": 0.9073,
+      "ms_per_prompt_gpu": 542.7537
+    },
+    "Model A (current) | phase11_40": {
+      "prompts": 40.0,
+      "accepted_rate": 0.25,
+      "mean_token_change_accepted": -9.2,
+      "mean_reduction_accepted": 0.2305,
+      "mean_reduction_all": 0.0576,
+      "top1_pass_rate": 0.7,
+      "ms_per_prompt_gpu": 542.7537
+    },
+    "Model A (current) | wildchat2k": {
+      "prompts": 200.0,
+      "accepted_rate": 0.49,
+      "mean_token_change_accepted": -7.4388,
+      "mean_reduction_accepted": 0.2545,
+      "mean_reduction_all": 0.1247,
+      "top1_pass_rate": 0.85,
+      "ms_per_prompt_gpu": 542.7537
+    },
+    "Performance | bpo_test": {
+      "prompts": 151.0,
+      "accepted_rate": 0.4636,
+      "mean_token_change_accepted": 21.6143,
+      "mean_reduction_accepted": -0.946,
+      "mean_reduction_all": -0.4385,
+      "top1_pass_rate": 0.9536,
+      "ms_per_prompt_gpu": 1890.882
+    },
+    "Performance | phase11_40": {
+      "prompts": 40.0,
+      "accepted_rate": 0.95,
+      "mean_token_change_accepted": 20.8421,
+      "mean_reduction_accepted": -0.51,
+      "mean_reduction_all": -0.4845,
+      "top1_pass_rate": 0.95,
+      "ms_per_prompt_gpu": 1890.882
+    },
+    "Performance | wildchat2k": {
+      "prompts": 200.0,
+      "accepted_rate": 0.675,
+      "mean_token_change_accepted": 24.163,
+      "mean_reduction_accepted": -0.8983,
+      "mean_reduction_all": -0.6064,
+      "top1_pass_rate": 0.915,
+      "ms_per_prompt_gpu": 1890.882
+    },
+    "Token-efficient | bpo_test": {
+      "prompts": 151.0,
+      "accepted_rate": 0.7417,
+      "mean_token_change_accepted": -5.375,
+      "mean_reduction_accepted": 0.3283,
+      "mean_reduction_all": 0.2435,
+      "top1_pass_rate": 0.8411,
+      "ms_per_prompt_gpu": 738.2979
+    },
+    "Token-efficient | phase11_40": {
+      "prompts": 40.0,
+      "accepted_rate": 0.575,
+      "mean_token_change_accepted": -13.5217,
+      "mean_reduction_accepted": 0.2663,
+      "mean_reduction_all": 0.1531,
+      "top1_pass_rate": 0.875,
+      "ms_per_prompt_gpu": 738.2979
+    },
+    "Token-efficient | wildchat2k": {
+      "prompts": 200.0,
+      "accepted_rate": 0.6,
+      "mean_token_change_accepted": -7.3,
+      "mean_reduction_accepted": 0.3143,
+      "mean_reduction_all": 0.1886,
+      "top1_pass_rate": 0.815,
+      "ms_per_prompt_gpu": 738.2979
+    }
+  },
+  "by_mode_role": {
+    "Balanced | business": {
+      "prompts": 27.0,
+      "accepted_rate": 0.7407,
+      "mean_token_change_accepted": -5.5,
+      "mean_reduction_accepted": 0.1527,
+      "mean_reduction_all": 0.1131,
+      "top1_pass_rate": 0.8148,
+      "ms_per_prompt_gpu": 1286.0549
+    },
+    "Balanced | developer": {
+      "prompts": 69.0,
+      "accepted_rate": 0.8406,
+      "mean_token_change_accepted": -3.5862,
+      "mean_reduction_accepted": 0.1629,
+      "mean_reduction_all": 0.1369,
+      "top1_pass_rate": 0.9275,
+      "ms_per_prompt_gpu": 1286.0549
+    },
+    "Balanced | general": {
+      "prompts": 95.0,
+      "accepted_rate": 0.7789,
+      "mean_token_change_accepted": -2.3514,
+      "mean_reduction_accepted": 0.1608,
+      "mean_reduction_all": 0.1253,
+      "top1_pass_rate": 0.9158,
+      "ms_per_prompt_gpu": 1286.0549
+    },
+    "Balanced | researcher": {
+      "prompts": 31.0,
+      "accepted_rate": 0.7742,
+      "mean_token_change_accepted": -2.9583,
+      "mean_reduction_accepted": 0.1396,
+      "mean_reduction_all": 0.1081,
+      "top1_pass_rate": 0.8065,
+      "ms_per_prompt_gpu": 1286.0549
+    },
+    "Balanced | student": {
+      "prompts": 71.0,
+      "accepted_rate": 0.8732,
+      "mean_token_change_accepted": -3.7742,
+      "mean_reduction_accepted": 0.1242,
+      "mean_reduction_all": 0.1084,
+      "top1_pass_rate": 0.9437,
+      "ms_per_prompt_gpu": 1286.0549
+    },
+    "Balanced | writer": {
+      "prompts": 98.0,
+      "accepted_rate": 0.8163,
+      "mean_token_change_accepted": -3.9375,
+      "mean_reduction_accepted": 0.1234,
+      "mean_reduction_all": 0.1008,
+      "top1_pass_rate": 0.8878,
+      "ms_per_prompt_gpu": 1286.0549
+    },
+    "Model A (current) | business": {
+      "prompts": 27.0,
+      "accepted_rate": 0.4444,
+      "mean_token_change_accepted": -7.8333,
+      "mean_reduction_accepted": 0.2867,
+      "mean_reduction_all": 0.1274,
+      "top1_pass_rate": 0.8148,
+      "ms_per_prompt_gpu": 542.7537
+    },
+    "Model A (current) | developer": {
+      "prompts": 69.0,
+      "accepted_rate": 0.5362,
+      "mean_token_change_accepted": -5.8649,
+      "mean_reduction_accepted": 0.2606,
+      "mean_reduction_all": 0.1397,
+      "top1_pass_rate": 0.8696,
+      "ms_per_prompt_gpu": 542.7537
+    },
+    "Model A (current) | general": {
+      "prompts": 95.0,
+      "accepted_rate": 0.5263,
+      "mean_token_change_accepted": -3.62,
+      "mean_reduction_accepted": 0.2706,
+      "mean_reduction_all": 0.1424,
+      "top1_pass_rate": 0.8737,
+      "ms_per_prompt_gpu": 542.7537
+    },
+    "Model A (current) | researcher": {
+      "prompts": 31.0,
+      "accepted_rate": 0.4839,
+      "mean_token_change_accepted": -7.6,
+      "mean_reduction_accepted": 0.2497,
+      "mean_reduction_all": 0.1208,
+      "top1_pass_rate": 0.7419,
+      "ms_per_prompt_gpu": 542.7537
+    },
+    "Model A (current) | student": {
+      "prompts": 71.0,
+      "accepted_rate": 0.4225,
+      "mean_token_change_accepted": -8.3333,
+      "mean_reduction_accepted": 0.2629,
+      "mean_reduction_all": 0.1111,
+      "top1_pass_rate": 0.9014,
+      "ms_per_prompt_gpu": 542.7537
+    },
+    "Model A (current) | writer": {
+      "prompts": 98.0,
+      "accepted_rate": 0.4592,
+      "mean_token_change_accepted": -7.7778,
+      "mean_reduction_accepted": 0.2555,
+      "mean_reduction_all": 0.1173,
+      "top1_pass_rate": 0.8469,
+      "ms_per_prompt_gpu": 542.7537
+    },
+    "Performance | business": {
+      "prompts": 27.0,
+      "accepted_rate": 0.7407,
+      "mean_token_change_accepted": 23.75,
+      "mean_reduction_accepted": -0.7605,
+      "mean_reduction_all": -0.5634,
+      "top1_pass_rate": 0.9259,
+      "ms_per_prompt_gpu": 1890.882
+    },
+    "Performance | developer": {
+      "prompts": 69.0,
+      "accepted_rate": 0.8841,
+      "mean_token_change_accepted": 9.6066,
+      "mean_reduction_accepted": -0.438,
+      "mean_reduction_all": -0.3872,
+      "top1_pass_rate": 0.942,
+      "ms_per_prompt_gpu": 1890.882
+    },
+    "Performance | general": {
+      "prompts": 95.0,
+      "accepted_rate": 0.2947,
+      "mean_token_change_accepted": 33.5357,
+      "mean_reduction_accepted": -1.337,
+      "mean_reduction_all": -0.3941,
+      "top1_pass_rate": 0.9579,
+      "ms_per_prompt_gpu": 1890.882
+    },
+    "Performance | researcher": {
+      "prompts": 31.0,
+      "accepted_rate": 0.5484,
+      "mean_token_change_accepted": 26.4118,
+      "mean_reduction_accepted": -0.9454,
+      "mean_reduction_all": -0.5185,
+      "top1_pass_rate": 0.871,
+      "ms_per_prompt_gpu": 1890.882
+    },
+    "Performance | student": {
+      "prompts": 71.0,
+      "accepted_rate": 0.7465,
+      "mean_token_change_accepted": 22.8868,
+      "mean_reduction_accepted": -0.9535,
+      "mean_reduction_all": -0.7117,
+      "top1_pass_rate": 0.9296,
+      "ms_per_prompt_gpu": 1890.882
+    },
+    "Performance | writer": {
+      "prompts": 98.0,
+      "accepted_rate": 0.6531,
+      "mean_token_change_accepted": 29.7656,
+      "mean_reduction_accepted": -0.9515,
+      "mean_reduction_all": -0.6214,
+      "top1_pass_rate": 0.9286,
+      "ms_per_prompt_gpu": 1890.882
+    },
+    "Token-efficient | business": {
+      "prompts": 27.0,
+      "accepted_rate": 0.5185,
+      "mean_token_change_accepted": -10.6429,
+      "mean_reduction_accepted": 0.3548,
+      "mean_reduction_all": 0.184,
+      "top1_pass_rate": 0.8148,
+      "ms_per_prompt_gpu": 738.2979
+    },
+    "Token-efficient | developer": {
+      "prompts": 69.0,
+      "accepted_rate": 0.7246,
+      "mean_token_change_accepted": -6.26,
+      "mean_reduction_accepted": 0.3299,
+      "mean_reduction_all": 0.2391,
+      "top1_pass_rate": 0.8406,
+      "ms_per_prompt_gpu": 738.2979
+    },
+    "Token-efficient | general": {
+      "prompts": 95.0,
+      "accepted_rate": 0.7053,
+      "mean_token_change_accepted": -4.7164,
+      "mean_reduction_accepted": 0.3353,
+      "mean_reduction_all": 0.2365,
+      "top1_pass_rate": 0.8737,
+      "ms_per_prompt_gpu": 738.2979
+    },
+    "Token-efficient | researcher": {
+      "prompts": 31.0,
+      "accepted_rate": 0.5806,
+      "mean_token_change_accepted": -4.8889,
+      "mean_reduction_accepted": 0.3073,
+      "mean_reduction_all": 0.1784,
+      "top1_pass_rate": 0.6774,
+      "ms_per_prompt_gpu": 738.2979
+    },
+    "Token-efficient | student": {
+      "prompts": 71.0,
+      "accepted_rate": 0.7042,
+      "mean_token_change_accepted": -9.12,
+      "mean_reduction_accepted": 0.2904,
+      "mean_reduction_all": 0.2045,
+      "top1_pass_rate": 0.9296,
+      "ms_per_prompt_gpu": 738.2979
+    },
+    "Token-efficient | writer": {
+      "prompts": 98.0,
+      "accepted_rate": 0.5714,
+      "mean_token_change_accepted": -8.3393,
+      "mean_reduction_accepted": 0.297,
+      "mean_reduction_all": 0.1697,
+      "top1_pass_rate": 0.7653,
+      "ms_per_prompt_gpu": 738.2979
+    }
+  },
+  "vs_model_a": {
+    "Token-efficient": {
+      "accepted_rate": 0.6522,
+      "mean_reduction_accepted": 0.3161,
+      "mean_reduction_all": 0.2062,
+      "top1_pass_rate": 0.8312
+    },
+    "Model A (current)": {
+      "accepted_rate": 0.4834,
+      "mean_reduction_accepted": 0.2632,
+      "mean_reduction_all": 0.1272,
+      "top1_pass_rate": 0.8568
+    }
+  },
+  "auto_role_accuracy_wildchat": 0.51,
+  "cpu_latency_ms": {
+    "Token-efficient": {
+      "median_ms": 1600.0,
+      "p90_ms": 4417.0
+    },
+    "Balanced": {
+      "median_ms": 1400.0,
+      "p90_ms": 3717.0
+    },
+    "Performance": {
+      "median_ms": 4762.0,
+      "p90_ms": 7231.0
+    }
+  },
+  "targets_met": 3,
+  "targets_total": 6
+}

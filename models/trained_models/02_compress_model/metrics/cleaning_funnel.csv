@@ -1,0 +1,11 @@
+step,rows,change,note
+gravitee loaded,15000,0,
+drop empty,15000,0,
+drop duplicate originals,14779,-221,
+set aside unchanged pairs (no-op pool),12433,-2346,2346 kept for no-op rows
+cosine ≥ 0.85,9631,-2802,
+compressed is shorter (target-LLM tokens),9464,-167,
+fits 384 T5 tokens,9457,-7,
+passes your 9-check validator,7729,-1728,7s
+"+ Model A data (fits length, shorter, seeds validated)",8270,541,541 rows
+final dataset (balanced train + val + test),9274,1004,

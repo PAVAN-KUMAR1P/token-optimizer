@@ -1,0 +1,261 @@
+{
+  "settings": {
+    "SMOKE_TEST": false,
+    "BASE_MODEL": "google/flan-t5-base",
+    "EMBED_MODEL": "sentence-transformers/all-MiniLM-L6-v2",
+    "MAX_IN": 384,
+    "MAX_OUT": 256,
+    "LEVEL_CUTS": {
+      "light": 0.85,
+      "medium": 0.7
+    },
+    "LEVEL_BANDS": {
+      "light": [
+        0.8,
+        1.0
+      ],
+      "medium": [
+        0.6,
+        0.92
+      ],
+      "strong": [
+        0.0,
+        0.8
+      ]
+    },
+    "MIN_SAVE": {
+      "strong": 0.15,
+      "medium": 0.08
+    },
+    "SEM_THRESHOLD": 0.85,
+    "MIN_COSINE": 0.85,
+    "MAX_PER_LEVEL": 4000,
+    "MEETINGBANK_MAX": 1500,
+    "AUG_FRAC": 0.1,
+    "NOOP_FRAC": 0.05,
+    "EPOCHS": 3,
+    "LR": 0.001,
+    "BATCH": 4,
+    "GRAD_ACC": 4,
+    "NUM_BEAMS": 4,
+    "EVAL_SUBSET": 200,
+    "TEST_MAX": 1500
+  },
+  "data": {
+    "rows": {
+      "train": 7548,
+      "test": 864,
+      "validation": 862
+    },
+    "levels_train": {
+      "medium": 3069,
+      "light": 2465,
+      "strong": 2014
+    },
+    "roles_train": {
+      "student": 2032,
+      "researcher": 2007,
+      "general": 2001,
+      "writer": 937,
+      "business": 302,
+      "developer": 269
+    },
+    "role_source": "classifier",
+    "gravitee_after_cleaning": 7729
+  },
+  "training": {
+    "seconds": 6103.9,
+    "steps": 1416,
+    "epochs": 3,
+    "sec_per_step": 4.311,
+    "peak_gpu_gb": NaN,
+    "train_rows": 7548,
+    "val_rows": 862,
+    "params_m": 247.6,
+    "smoke_test": false,
+    "gpu": "Intel(R) Arc(TM) Graphics"
+  },
+  "best_epoch": {
+    "epoch": 2.0,
+    "checkpoint": "checkpoint-944",
+    "pass_rate": 0.885,
+    "level_compliance": 0.9,
+    "rougeL": 0.8021377733113221,
+    "mean_reduction": 0.22173532707135338,
+    "score": 0.8714275546622645
+  },
+  "test": {
+    "rows": 864.0,
+    "accepted_rate": 0.8715277777777778,
+    "mean_reduction_accepted": 0.2659018580736485,
+    "mean_reduction_all": 0.231740855473909,
+    "top1_pass_rate": 0.8958333333333334,
+    "top1_rougeL": 0.8184812774183453,
+    "top1_in_level_band": 0.8993055555555556,
+    "ms_per_prompt_generation": 825.2
+  },
+  "test_by_mode": {
+    "Balanced": {
+      "rows": 278.0,
+      "accepted_rate": 0.8849,
+      "mean_reduction_accepted": 0.1577,
+      "mean_reduction_all": 0.1395,
+      "top1_pass_rate": 0.9712,
+      "top1_rougeL": 0.836,
+      "top1_in_level_band": 0.9173
+    },
+    "Token-efficient": {
+      "rows": 586.0,
+      "accepted_rate": 0.8652,
+      "mean_reduction_accepted": 0.3184,
+      "mean_reduction_all": 0.2755,
+      "top1_pass_rate": 0.8601,
+      "top1_rougeL": 0.8102,
+      "top1_in_level_band": 0.8908
+    }
+  },
+  "test_by_level": {
+    "light": {
+      "rows": 278.0,
+      "accepted_rate": 0.8849,
+      "mean_reduction_accepted": 0.1577,
+      "mean_reduction_all": 0.1395,
+      "top1_pass_rate": 0.9712,
+      "top1_rougeL": 0.836,
+      "top1_in_level_band": 0.9173
+    },
+    "medium": {
+      "rows": 360.0,
+      "accepted_rate": 0.9278,
+      "mean_reduction_accepted": 0.2761,
+      "mean_reduction_all": 0.2561,
+      "top1_pass_rate": 0.9361,
+      "top1_rougeL": 0.8211,
+      "top1_in_level_band": 0.8667
+    },
+    "strong": {
+      "rows": 226.0,
+      "accepted_rate": 0.7655,
+      "mean_reduction_accepted": 0.4002,
+      "mean_reduction_all": 0.3063,
+      "top1_pass_rate": 0.7389,
+      "top1_rougeL": 0.7928,
+      "top1_in_level_band": 0.9292
+    }
+  },
+  "test_by_role": {
+    "business": {
+      "rows": 30.0,
+      "accepted_rate": 0.7667,
+      "mean_reduction_accepted": 0.2596,
+      "mean_reduction_all": 0.199,
+      "top1_pass_rate": 0.8,
+      "top1_rougeL": 0.8098,
+      "top1_in_level_band": 0.8
+    },
+    "developer": {
+      "rows": 36.0,
+      "accepted_rate": 0.7222,
+      "mean_reduction_accepted": 0.2354,
+      "mean_reduction_all": 0.17,
+      "top1_pass_rate": 0.75,
+      "top1_rougeL": 0.7963,
+      "top1_in_level_band": 0.8056
+    },
+    "general": {
+      "rows": 223.0,
+      "accepted_rate": 0.9507,
+      "mean_reduction_accepted": 0.2566,
+      "mean_reduction_all": 0.244,
+      "top1_pass_rate": 0.9641,
+      "top1_rougeL": 0.8327,
+      "top1_in_level_band": 0.9327
+    },
+    "researcher": {
+      "rows": 224.0,
+      "accepted_rate": 0.9152,
+      "mean_reduction_accepted": 0.2397,
+      "mean_reduction_all": 0.2194,
+      "top1_pass_rate": 0.9241,
+      "top1_rougeL": 0.8061,
+      "top1_in_level_band": 0.9018
+    },
+    "student": {
+      "rows": 231.0,
+      "accepted_rate": 0.9264,
+      "mean_reduction_accepted": 0.3079,
+      "mean_reduction_all": 0.2853,
+      "top1_pass_rate": 0.9567,
+      "top1_rougeL": 0.8201,
+      "top1_in_level_band": 0.9004
+    },
+    "writer": {
+      "rows": 120.0,
+      "accepted_rate": 0.6083,
+      "mean_reduction_accepted": 0.2562,
+      "mean_reduction_all": 0.1558,
+      "top1_pass_rate": 0.6667,
+      "top1_rougeL": 0.8208,
+      "top1_in_level_band": 0.8833
+    }
+  },
+  "test_by_source": {
+    "gravitee": {
+      "rows": 772.0,
+      "accepted_rate": 0.9326,
+      "mean_reduction_accepted": 0.2694,
+      "mean_reduction_all": 0.2513,
+      "top1_pass_rate": 0.9521,
+      "top1_rougeL": 0.8149,
+      "top1_in_level_band": 0.8964
+    },
+    "manual_seed": {
+      "rows": 1.0,
+      "accepted_rate": 1.0,
+      "mean_reduction_accepted": 0.1951,
+      "mean_reduction_all": 0.1951,
+      "top1_pass_rate": 1.0,
+      "top1_rougeL": 0.766,
+      "top1_in_level_band": 0.0
+    },
+    "meetingbank": {
+      "rows": 53.0,
+      "accepted_rate": 0.1132,
+      "mean_reduction_accepted": 0.2857,
+      "mean_reduction_all": 0.0323,
+      "top1_pass_rate": 0.0755,
+      "top1_rougeL": 0.8193,
+      "top1_in_level_band": 0.9811
+    },
+    "noop": {
+      "rows": 38.0,
+      "accepted_rate": 0.6842,
+      "mean_reduction_accepted": 0.167,
+      "mean_reduction_all": 0.1143,
+      "top1_pass_rate": 0.8947,
+      "top1_rougeL": 0.8921,
+      "top1_in_level_band": 0.8684
+    }
+  },
+  "controllability_mean_ratio": {
+    "light": 0.8800000000000001,
+    "medium": 0.818,
+    "strong": 0.75
+  },
+  "comparison": [
+    {
+      "model": "new compress model",
+      "accepted_rate": 0.9625,
+      "mean_reduction_all": 0.2778,
+      "top1_pass_rate": 0.9208,
+      "ms_per_prompt": 475.8478
+    },
+    {
+      "model": "Model A (current)",
+      "accepted_rate": 0.8042,
+      "mean_reduction_all": 0.1751,
+      "top1_pass_rate": 0.8708,
+      "ms_per_prompt": 234.4543
+    }
+  ]
+}

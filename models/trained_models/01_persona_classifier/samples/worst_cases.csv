@@ -1,0 +1,57 @@
+text,type,topic,label,pred,confidence
+"write a summary putting this tpgether and make sound good:2 trades out both supposed to be a 1.5bn. Nomura was out overnight. Tomorrow we may have a trade or two. We have employment number Friday. It will be a quieter week.
+
+This morning we are seeing better selling. 
+
+
+1-3 wider from Monday levels. See hf selling they taking advantage of being opportunistic  ex. CVS 53s now its 3 wider on the day. More selling on the long end of the curve. In general, hf selling asset manager are net buyers.
+
+Estimates are 5-10bn this week from MS and skewed towards fins.",summarization,politics_events,researcher,business,1.0
+"please rewrite. Except project, I am involved ""healthcare Business operator regulatory council"" hosted by Korea consumer agency and Korea medical devices industry association. In the council, it improve safety factors for consumers and to continuously collaborate with the private sector to jointly respond to consumer safety issues, such as Improvement of home healthcare product labeling for the prevention of low-temperature burn accidents. 
+And I am checking the Medical device assessment with all market Ras.
+For starting project, I set up the product introduction session gathering alignment with PD team and affiliate market Ras. 
+As Device Ras, I am involved at the beginning stage for ITM project.",rewriting,medicine_fitness,writer,business,0.999
+"Write a prompt to be used in AI text to image website using stable diffusion website, to describe the picture of Colorful blue curlew standing on a wooden shelf
+the image should be creative and in portrait mode",creative,ai,writer,developer,0.999
+write an email in turkish to Ankara Üniversitesi AB Eğitim Programları Koordinatörlüğü that am applying now to the eresmus and I reach to the page I should add the english langusge score but an error showing I will put an screan shot of the error and say in the email that I need thir help,messaging,personal_assistance,writer,developer,0.999
+"What are the strategic, financial and management issues that have affected Lego since 2012?",analysis,popular_culture,researcher,business,0.998
+"whats a good simple database thats scalabale, can search for info fast and that is decently future proofed?
+I might just use plain sql but what do you think?",decision_making,technology_other,business,developer,0.998
+"please write a literature review about sports marketing include the following: Introduction:
+
+What is Sports Marketing:
+
+Distinguishing characteristics of Sports Marketing:  
+
+Evolution of Sports Marketing:
+
+Significance and Growth of Sports Marketing:  
+
+The 5Ps Framework of Sports Marketing: 
+
+Strategies for Marketing through Sports:
+please  include credible in text citations and reference list",explanation,sports,student,business,0.998
+What is the difference between Product Managers and Consultants?,explanation,personal_assistance,student,business,0.998
+"He told me that their inks are not authentic ink or brand but they have offer quality and good prices.
+They should use better quality images for the ad and update their website as it looks old. Despite, his use of interests in the campaigns CTR remains really low. As that is a new account I advised to focus on campaigns for traffic or sales with vc/atc in order to have more data. 
+
+Next time speak about black friday. 
+can you write this in formal english?",rewriting,personal_assistance,writer,business,0.997
+what is important for a designer and sports brand collaboration to succees,analysis,sports,researcher,business,0.997
+"Write me an essay about ""Developing an Observation Scheme in a Social Psychological Experiment""",explanation,science_other,student,writer,0.997
+How does an E-Sports company build brand awareness?,explanation,gaming,student,business,0.997
+"Now you are expert in the field and you are mentoring me, I need free resources for Isode x.400 client api for research and development, please guide me",knowledge_recall,technology_other,student,developer,0.997
+Write me a 1000-word blog post on lasooni palak paneer,explanation,household,student,writer,0.997
+"rewrite ""My taste in setting TS is to write a minimum number of items just to cover the main items requested by the national partner. By doing this, the probability of having at least three acceptable offers for the tender will increase. However, it is better to have these files reviewed by an upstream FAO expert before release""",rewriting,personal_assistance,writer,business,0.995
+Write a tutorial on how to make a wheel rorate in sync with a phys_pulleyconstraintsystem in the Valve Hammer Editor for the Source Engine.,explanation,gaming,student,developer,0.994
+You are an expert book writer. Write me a 1000 characters book summary on Parenting: Nurturing Strong Bonds and Meaningful Communications. This is not a novel. Summary should be unique and original. Do not copy paste similar content in the internet. Rephrase and paraphrase to make it original.,summarization,personal_assistance,researcher,writer,0.993
+"Prove the following using the original definitions of O, Ω, 𝜃, o, 𝑎𝑛𝑑 𝜔.
+20n^3 + 3n^2 ∈ ω(n^2). ω(f(n)) is the set of functions g(n) which satisfy the following condition:
+• g(n) is ω(f(n)): For every positive real constant c, there exists a positive integer N, for which
+g(n)>=cf(n) for all n>=N",problem_solving,math,student,developer,0.993
+"There is this girl at the gym that I really like. We haven't met yet, and I want to start a conversation with her in a way that is natural.
+
+I think approaching her given a certain situation might seem more natural. Maybe she is nodding her head to the music, so I say ""Hey, looks like you like this song too!"" Maybe I see her just talk to a trainer, so I ask ""Hi, do they have personal trainers here at this gym?""
+
+Can you provide at least 10 approaches that in a similar manner as the above examples, are only appropriate in certain situations? Make sure they are approaches that would be attractive to this girl and would engage her in the conversation.",problem_solving,personal_assistance,general,business,0.991
+"I wake up unwantedly during the night 2-3 times. I get thoughts about coding and bug fixes in dreams as I am a software developer. This is unusual, shows bad quality sleep and makes me worry. Why this happens and how to avoid this?",explanation,medicine_fitness,student,developer,0.991

@@ -1,0 +1,146 @@
+C:\Users\Pavan Kumar P\.venvs\aiml\Lib\site-packages\nbformat\validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+C:\Users\Pavan Kumar P\.venvs\aiml\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[22:54:22] cell 3: # Packages not always present on Kaggle. torch and transformers are al
+   Note: you may need to restart the kernel to use updated packages.
+   
+[22:54:25] cell 4: NOTEBOOK = "04_evaluate_all"
+   Repo:     C:\Users\Pavan Kumar P\OneDrive\Desktop\aiml
+   GPU mem:  8.5 GB | precision bf16 | micro-batch 4 x accum 4
+   Notebook: 04_evaluate_all
+   Output:   C:\Users\Pavan Kumar P\tepo_work\04_evaluate_all
+   Device:   xpu (Intel(R) Arc(TM) Graphics)
+   Inputs:   ['C:\\Users\\Pavan Kumar P\\OneDrive\\Desktop\\aiml\\backend\\app\\services', 'C:\\Users\\Pavan Kumar P\\OneDrive\\Desktop\\aiml\\backend\\eval', 'C:\\Users\\Pavan Kumar P\\OneDrive\\Desktop\\aiml\\data\\processed', 'C:\\Users\\Pavan Kumar P\\OneDrive\\Desktop\\aiml\\trained_prompt_optimizer', 'C:\\Users\\Pavan Kumar P\\tepo_work']
+   
+[22:54:36] cell 5: # ---------- finding inputs ----------
+   Token counter: tiktoken cl100k_base
+   
+[22:54:36] cell 6: # Your own 9-check validator, from the private 'tepo-assets' Kaggle da
+   Validator ready: (True, [])
+   
+[22:54:36] cell 7: # ---------- roles ----------
+[22:54:36] cell 9: EMBED_MODEL = os.environ.get("TEPO_EMBED_MODEL", "sentence-transformer
+[22:54:36] cell 11: import joblib
+   Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]
+   [transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+   
+   Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]
+   [transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+   
+   Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+   Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+   
+   Loading weights:   0%|          | 0/190 [00:00<?, ?it/s]
+   [transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+   
+   compress: C:\Users\Pavan Kumar P\tepo_work\02_compress_model\model 
+   enhance: C:\Users\Pavan Kumar P\tepo_work\03_enhance_model\model 
+   Model A: C:\Users\Pavan Kumar P\OneDrive\Desktop\aiml\trained_prompt_optimizer
+   
+[22:54:47] cell 13: from rouge_score import rouge_scorer
+   pipeline ready
+   
+[22:54:47] cell 15: def wildchat_role(ttype, topic):     # same mapping as notebook 01
+   [downloaded] THUDM/BPO/test.json
+   
+   [downloaded] dpaleka/WildChat-2k-TypeTopic/wildchat1880.jsonl
+   
+   <IPython.core.display.Markdown object>
+   role        business  developer  general  researcher  student  writer  All
+   set                                                                       
+   bpo_test           9         26       57           8       22      29  151
+   phase11_40         5         16        3           0       10       6   40
+   wildchat2k        13         27       35          23       39      63  200
+   All               27         69       95          31       71      98  391
+[22:54:54] cell 17: md("## Pipeline results")
+   <IPython.core.display.Markdown object>
+   Token-efficient done 738 ms/prompt
+   
+   Balanced done 1286 ms/prompt
+   
+   Performance done 1891 ms/prompt
+   
+   <IPython.core.display.Markdown object>
+                 mean_reduction_accepted  mean_reduction_all  \
+   Balanced                            0.1425              0.1159   
+   Model A (current)                   0.2632              0.1272   
+   Performance                        -0.8513             -0.5291   
+   Token-efficient                     0.3161              0.2062   
+   
+                      top1_pass_rate  ms_per_prompt_gpu  
+   Balanced                   0.9003          1286.0549  
+   Model A (current)          0.8568           542.7537  
+   Performance                0.9335          1890.8820  
+   Token-efficient            0.8312           738.2979  
+   <IPython.core.display.Markdown object>
+   0549  
+   Model A (current) bpo_test            0.9073           542.7537  
+                     phase11_40          0.7000           542.7537  
+                     wildchat2k          0.8500           542.7537  
+   Performance       bpo_test            0.9536          1890.8820  
+                     phase11_40          0.9500          1890.8820  
+                     wildchat2k          0.9150          1890.8820  
+   Token-efficient   bpo_test            0.8411           738.2979  
+                     phase11_40          0.8750           738.2979  
+                     wildchat2k          0.8150           738.2979  
+   <IPython.core.display.Markdown object>
+   8820  
+                     researcher          0.8710          1890.8820  
+                     student             0.9296          1890.8820  
+                     writer              0.9286          1890.8820  
+   Token-efficient   business            0.8148           738.2979  
+                     developer           0.8406           738.2979  
+                     general             0.8737           738.2979  
+                     researcher          0.6774           738.2979  
+                     student             0.9296           738.2979  
+                     writer              0.7653           738.2979  
+[23:24:33] cell 18: modes = list(by_mode.index)
+   <Figure size 1870x462 with 3 Axes>
+   <Figure size 770x440 with 2 Axes>
+[23:24:38] cell 20: if a_cfg:
+   <IPython.core.display.Markdown object>
+                      prompts  accepted_rate  mean_token_change_accepted  \
+   Token-efficient       40.0          0.575                    -13.5217   
+   Model A (current)     40.0          0.250                     -9.2000   
+   
+                      mean_reduction_accepted  mean_reduction_all  \
+   Token-efficient                     0.2663              0.1531   
+   Model A (current)                   0.2305              0.0576   
+   
+                      top1_pass_rate  ms_per_prompt_gpu  
+   Token-efficient             0.875           738.2979  
+   Model A (current)           0.700           542.7537  
+   <Figure size 880x440 with 1 Axes>
+[23:24:39] cell 22: from sklearn.metrics import accuracy_score, confusion_matrix
+   <Figure size 660x550 with 1 Axes>
+[23:24:40] cell 24: import copy
+   <IPython.core.display.Markdown object>
+                 mode  median_ms  p90_ms
+   0  Token-efficient     1600.0  4417.0
+   1         Balanced     1400.0  3717.0
+   2      Performance     4762.0  7231.0
+[23:27:09] cell 26: ex_prompts = tests[tests.set == ("phase11_40" if (tests.set == "phase1
+   <IPython.core.display.Markdown object>
+   l order of elements is preserved. Do not use external libraries like lodash. Add a short co...  
+   3     Explain difference between process and thread in operating systems. Use a simple real-world analogy to help understand. Keep the whole answer under 150 word...  
+   4     SQL query: all employees after January 1, 2020 earn more than 50000; table called employees, columns name, join_date, and salary. Only return name, salary, ...  
+   5     Java class BankAccount: deposit, withdraw, check balance. If withdraw more money than balance, throw an exception. Include a main method demonstrates all th...  
+[23:27:09] cell 28: if JUDGE_ENABLED:
+   <IPython.core.display.Markdown object>
+[23:27:09] cell 30: bm = METRICS["by_mode"]
+   <IPython.core.display.Markdown object>
+                                                     target  measured  needed met
+   0  ⚡ Token-efficient: mean reduction when accepted ≥ 25%    0.3161  0.2500   ✅
+   1          ⚡ Token-efficient: top-1 validator pass ≥ 95%    0.8312  0.9500   ❌
+   2         ⚖️ Balanced: mean reduction when accepted ≥ 5%    0.1425  0.0500   ✅
+   3              🚀 Performance: top-1 validator pass ≥ 95%    0.9335  0.9500   ❌
+   4                Auto role accuracy on WildChat-2k ≥ 85%    0.5100  0.8500   ❌
+   5        ⚡ Beats Model A on mean reduction (all prompts)    0.2062  0.1272   ✅
+   Wrote C:\Users\Pavan Kumar P\tepo_work\04_evaluate_all\report.md
+   
+   Wrote C:\Users\Pavan Kumar P\tepo_work\04_evaluate_all.zip (0.4 MB). Download it from the Output tab.
+   
+   'C:\\Users\\Pavan Kumar P\\tepo_work\\04_evaluate_all.zip'
+DONE in 32.9 min -> C:\Users\Pavan Kumar P\tepo_work\runs\04_evaluate_all_laptop.executed.ipynb

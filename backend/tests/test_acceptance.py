@@ -6,7 +6,7 @@ from app.services.acceptance_engine import decide
 from app.services.prompt_optimizer import InvalidPromptError, PromptOptimizer
 from app.services.rule_validator import validate
 from app.services.token_counter import compute_token_stats
-from tests.conftest import FakeCompressor, FakeEvaluator
+from tests.conftest import FakeClassifier, FakeCompressor, FakeEvaluator
 
 LONG = ("Explain binary search in Python. Give me a detailed step-by-step explanation with an example. "
         "Do not use recursion. Keep the explanation beginner-friendly.")
@@ -115,3 +115,83 @@ def test_pipeline_too_long_raises():
     from app.core.config import Settings
     with pytest.raises(InvalidPromptError):
         make(settings=Settings(max_input_chars=10)).optimize("x" * 11)
+
+
+# ---------------------------------------------------------------- modes and roles
+
+def test_role_auto_uses_classifier_and_reaches_model(settings):
+    fake = FakeCompressor({LONG: [GOOD]})
+    out = PromptOptimizer(fake, FakeEvaluator(), settings, classifier=FakeClassifier("developer", 0.7)).optimize(LONG)
+    assert out.role == "developer" and out.role_source == "classifier" and out.role_confidence == 0.7
+    assert fake.args == [("light", "developer")]
+
+
+def test_role_from_user_and_token_efficient_level(settings):
+    fake = FakeCompressor({LONG: [GOOD]})
+    out = PromptOptimizer(fake, FakeEvaluator(), settings, classifier=FakeClassifier()).optimize(
+        LONG, "token_efficient", "student")
+    assert out.role == "student" and out.role_source == "user" and fake.args == [("strong", "student")]
+
+
+def test_role_auto_without_classifier_defaults_to_general(settings):
+    out = PromptOptimizer(FakeCompressor({LONG: [GOOD]}), FakeEvaluator(), settings).optimize(LONG)
+    assert out.role == "general" and out.role_source == "default"
+
+
+def test_token_efficient_needs_15_percent(settings):
+    small = LONG.replace("Keep the explanation beginner-friendly.", "Keep it beginner-friendly.")
+    out = PromptOptimizer(FakeCompressor({LONG: [small]}), FakeEvaluator(), settings).optimize(LONG, "token_efficient", "general")
+    assert not out.accepted and any("Token-efficient needs" in r for r in out.rejection_reasons)
+    out = PromptOptimizer(FakeCompressor({LONG: [small]}), FakeEvaluator(), settings).optimize(LONG, "balanced", "general")
+    assert out.accepted
+
+
+def test_balanced_semantic_threshold_is_090(settings):
+    out = PromptOptimizer(FakeCompressor({LONG: [GOOD]}), FakeEvaluator(0.88), settings).optimize(LONG, "balanced", "general")
+    assert not out.accepted
+    out = PromptOptimizer(FakeCompressor({LONG: [GOOD]}), FakeEvaluator(0.88), settings).optimize(LONG, "token_efficient", "general")
+    assert out.mode == "token_efficient" and out.semantic_score == 0.88
+
+
+ENHANCED = LONG + "\nGuidelines:\n- Show the iterative version step by step."
+
+
+def test_performance_accepts_longer_rewrite(settings):
+    enh = FakeCompressor({rules_clean(LONG): [ENHANCED]})
+    out = PromptOptimizer(None, FakeEvaluator(), settings, enhancer=enh).optimize(LONG, "performance", "student")
+    assert out.accepted and out.optimized_prompt == ENHANCED and out.tokens.tokens_saved < 0
+    assert enh.args == [("student",)]
+
+
+def test_performance_rejects_too_much_growth(settings):
+    huge = LONG + "\nGuidelines:\n" + "- Add more detail about every step. " * 40
+    enh = FakeCompressor({rules_clean(LONG): [huge]})
+    out = PromptOptimizer(None, FakeEvaluator(), settings, enhancer=enh).optimize(LONG, "performance", "student")
+    assert not out.accepted and any("at most 3x" in r for r in out.rejection_reasons)
+
+
+def test_performance_keeps_multiline_prompts(settings):
+    prompt = "Do these steps:\n1. Load data\n2. Train"
+    enh = FakeCompressor()
+    PromptOptimizer(None, FakeEvaluator(), settings, enhancer=enh).optimize(prompt, "performance", "developer")
+    assert enh.calls == [prompt]
+
+
+def test_missing_model_for_mode_raises(settings):
+    from app.services.prompt_optimizer import ModelUnavailableError
+    with pytest.raises(ModelUnavailableError):
+        PromptOptimizer(FakeCompressor(), FakeEvaluator(), settings).optimize(LONG, "performance")
+    with pytest.raises(ModelUnavailableError):
+        PromptOptimizer(None, FakeEvaluator(), settings).optimize(LONG, "balanced")
+
+
+@pytest.mark.parametrize("mode,role", [("fast", "auto"), ("balanced", "chef")])
+def test_unknown_mode_or_role_raises(mode, role):
+    with pytest.raises(InvalidPromptError):
+        make().optimize(LONG, mode, role)
+
+
+def rules_clean(text):
+    from app.services import rules
+    t = rules.normalize_text(text)
+    return rules.pre_clean(t).text or t

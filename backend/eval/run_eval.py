@@ -25,6 +25,7 @@ from pathlib import Path
 
 from app.core.config import get_settings
 from app.models.generator import PromptCompressor
+from app.models.role_classifier import RoleClassifier
 from app.models.semantic_evaluator import SemanticEvaluator
 from app.services import rules
 from app.services.acceptance_engine import decide
@@ -165,10 +166,10 @@ def main():
     OUT.mkdir(exist_ok=True)
 
     print("Loading models...", flush=True)
-    compressor = PromptCompressor(s.model_dir, s.device, s.num_beams, s.num_candidates,
-                                  s.repetition_penalty, s.no_repeat_ngram_size).load()
+    compressor = PromptCompressor(s.compress_dir, s.device, s.num_beams, s.num_candidates).load()
     evaluator = SemanticEvaluator(s.semantic_model, s.device).load()
-    optimizer = PromptOptimizer(compressor, evaluator, s)
+    classifier = RoleClassifier(s.classifier_path, evaluator).load()
+    optimizer = PromptOptimizer(compressor, evaluator, s, classifier=classifier)
     optimizer.optimize("Warm up the models with a short prompt please.")  # exclude first-call overhead
 
     # ---- 1. real pipeline
@@ -262,7 +263,7 @@ def summarize(s, model_rows, ref_rows, cor_rows, sweep) -> str:
     L = [f"# Phase 11 evaluation results",
          "",
          f"Settings: semantic threshold {s.semantic_threshold}, requirement coverage {s.requirement_min_coverage}, "
-         f"strict negation {s.strict_negation}, {s.num_candidates} candidates, repetition penalty {s.repetition_penalty}, "
+         f"strict negation {s.strict_negation}, {s.num_candidates} candidates, Balanced mode, role auto, "
          f"device {s.device}, tiktoken `{s.token_encoding}`.",
          "",
          "## 1. Real pipeline on 40 new prompts",

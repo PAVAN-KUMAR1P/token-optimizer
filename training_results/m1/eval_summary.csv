@@ -1,4 +1,0 @@
-model,word_red_pct,ref_word_red_pct,tok_red_pct,rouge1,rouge2,rougeL,sem_in_out,sem_ref_out,number_retention,constraint_retention,term_retention,frac_not_shorter,empty
-base (compress: prefix),91.184,59.154,91.05,0.142,0.067,0.129,0.36,0.358,0.154,0.071,0.144,0.0,0.0
-base (instruction prompt),92.997,59.154,92.797,0.136,0.066,0.124,0.383,0.406,0.128,0.028,0.142,0.0,0.0
-fine_tuned,47.415,59.154,39.326,0.743,0.536,0.719,0.814,0.894,0.95,0.699,0.616,0.016,0.0

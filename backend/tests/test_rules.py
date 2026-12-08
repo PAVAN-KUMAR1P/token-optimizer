@@ -1,6 +1,6 @@
 """Tests for the Phase 1 optimization rules.
 
-The REVIEW_* fixtures are real FLAN-T5 outputs copied from prompt_review.md, so these
+The REVIEW_* fixtures are real FLAN-T5 outputs copied from docs/prompt_review.md, so these
 tests check that the rules detect the failures a human reviewer found.
 """
 

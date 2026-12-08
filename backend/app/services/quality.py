@@ -1,4 +1,4 @@
-"""Quality score (0-100) used to pick between the outputs of Model A and Model B.
+"""Quality score (0-100) shown for each candidate.
 
 Built from signals the pipeline already computes. It is a heuristic for ranking two
 candidates, not a measurement of true quality. Whether a candidate may replace the

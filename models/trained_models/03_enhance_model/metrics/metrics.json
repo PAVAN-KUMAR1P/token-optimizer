@@ -1,0 +1,141 @@
+{
+  "settings": {
+    "base_model": "google/flan-t5-base",
+    "max_in": 256,
+    "max_out": 384,
+    "max_guides": 3,
+    "n_xrole": 1500,
+    "aug_frac": 0.1,
+    "use_alpaca52k": false,
+    "epochs": 3,
+    "lr": 0.001,
+    "batch": 4,
+    "grad_acc": 4,
+    "smoke_test": false
+  },
+  "data": {
+    "rows": {
+      "train": 12074,
+      "validation": 203,
+      "test": 140
+    },
+    "roles_train": {
+      "writer": 2842,
+      "developer": 2443,
+      "student": 2129,
+      "general": 2007,
+      "researcher": 1623,
+      "business": 1030
+    },
+    "role_source": "classifier",
+    "newline_marker": "||",
+    "bpo_after_cleaning": 9961
+  },
+  "training": {
+    "seconds": 7719.8,
+    "steps": 2265,
+    "epochs": 3,
+    "sec_per_step": 3.408,
+    "peak_gpu_gb": NaN,
+    "train_rows": 12074,
+    "val_rows": 203,
+    "params_m": 247.6,
+    "smoke_test": false,
+    "gpu": "Intel(R) Arc(TM) Graphics"
+  },
+  "best_epoch": {
+    "epoch": 2.0,
+    "checkpoint": "checkpoint-1510",
+    "pass_rate": 0.965,
+    "role_compliance": 1.0,
+    "rougeL": 0.525034986401412,
+    "mean_tokens_added": 26.285,
+    "score": 0.9077552479602118
+  },
+  "test": {
+    "rows": 140.0,
+    "accepted_rate": 0.5428571428571428,
+    "validator_pass": 0.9714285714285714,
+    "role_compliance": 1.0,
+    "mean_tokens_added": 26.007142857142856,
+    "median_growth": 2.6923076923076925,
+    "rougeL": 0.5369594971963579,
+    "similarity": 0.9689475676843098,
+    "ms_per_prompt_generation": 626.3
+  },
+  "test_by_role": {
+    "business": {
+      "rows": 15.0,
+      "accepted_rate": 0.7333,
+      "validator_pass": 1.0,
+      "role_compliance": 1.0,
+      "mean_tokens_added": 27.8,
+      "median_growth": 2.4211,
+      "rougeL": 0.5465,
+      "similarity": 0.9637
+    },
+    "developer": {
+      "rows": 27.0,
+      "accepted_rate": 0.8519,
+      "validator_pass": 1.0,
+      "role_compliance": 1.0,
+      "mean_tokens_added": 7.8148,
+      "median_growth": 1.0294,
+      "rougeL": 0.5979,
+      "similarity": 0.9864
+    },
+    "general": {
+      "rows": 22.0,
+      "accepted_rate": 0.2727,
+      "validator_pass": 0.9545,
+      "role_compliance": 1.0,
+      "mean_tokens_added": 37.2273,
+      "median_growth": 3.7088,
+      "rougeL": 0.5119,
+      "similarity": 0.9609
+    },
+    "researcher": {
+      "rows": 24.0,
+      "accepted_rate": 0.5833,
+      "validator_pass": 0.9583,
+      "role_compliance": 1.0,
+      "mean_tokens_added": 28.7083,
+      "median_growth": 2.5667,
+      "rougeL": 0.5012,
+      "similarity": 0.9606
+    },
+    "student": {
+      "rows": 16.0,
+      "accepted_rate": 0.4375,
+      "validator_pass": 0.9375,
+      "role_compliance": 1.0,
+      "mean_tokens_added": 22.875,
+      "median_growth": 3.0583,
+      "rougeL": 0.5116,
+      "similarity": 0.969
+    },
+    "writer": {
+      "rows": 36.0,
+      "accepted_rate": 0.4167,
+      "validator_pass": 0.9722,
+      "role_compliance": 1.0,
+      "mean_tokens_added": 31.6389,
+      "median_growth": 3.3205,
+      "rougeL": 0.5378,
+      "similarity": 0.9685
+    }
+  },
+  "test_by_source": {
+    "bpo": {
+      "rows": 140.0,
+      "accepted_rate": 0.5429,
+      "validator_pass": 0.9714,
+      "role_compliance": 1.0,
+      "mean_tokens_added": 26.0071,
+      "median_growth": 2.6923,
+      "rougeL": 0.537,
+      "similarity": 0.9689
+    }
+  },
+  "controllability_own_role_rate": 0.8888888888888888
+}

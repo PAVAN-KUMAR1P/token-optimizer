@@ -1,0 +1,7 @@
+role,train (hand-labelled),"test (WildChat, held out)",Dolly/BPO pool (v1 labels)
+developer,87,27,1509
+student,149,43,2953
+writer,208,63,617
+researcher,89,14,2915
+business,51,14,249
+general,320,39,2945

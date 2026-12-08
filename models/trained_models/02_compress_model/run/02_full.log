@@ -1,0 +1,306 @@
+C:\Users\Pavan Kumar P\.venvs\aiml\Lib\site-packages\nbformat\validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+C:\Users\Pavan Kumar P\.venvs\aiml\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[16:44:19] cell 3: # Packages not always present on Kaggle. torch and transformers are al
+   Note: you may need to restart the kernel to use updated packages.
+   
+[16:44:22] cell 4: NOTEBOOK = "02_compress_model"
+   Repo:     C:\Users\Pavan Kumar P\OneDrive\Desktop\aiml
+   GPU mem:  8.5 GB | precision bf16 | micro-batch 4 x accum 4
+   Notebook: 02_compress_model
+   Output:   C:\Users\Pavan Kumar P\tepo_work\02_compress_model
+   Device:   xpu (Intel(R) Arc(TM) Graphics)
+   Inputs:   ['C:\\Users\\Pavan Kumar P\\OneDrive\\Desktop\\aiml\\backend\\app\\services', 'C:\\Users\\Pavan Kumar P\\OneDrive\\Desktop\\aiml\\backend\\eval', 'C:\\Users\\Pavan Kumar P\\OneDrive\\Desktop\\aiml\\data\\processed', 'C:\\Users\\Pavan Kumar P\\OneDrive\\Desktop\\aiml\\trained_prompt_optimizer', 'C:\\Users\\Pavan Kumar P\\tepo_work']
+   
+[16:44:37] cell 5: # ---------- finding inputs ----------
+   Token counter:
+    tiktoken cl100k_base
+   
+[16:44:37] cell 6: # Your own 9-check validator, from the private 'tepo-assets' Kaggle da
+   Validator ready: (True, [])
+   
+[16:44:37] cell 7: # ---------- roles ----------
+[16:44:37] cell 8: # Role tags come from the persona classifier trained in notebook 01
+   Role source: classifier
+   
+[16:44:37] cell 10: SMOKE_TEST = False          # True = quick 500-row check (~5 min)
+[16:44:39] cell 12: funnel = cleaning_funnel()
+   Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+   
+   columns: ['original', 'compressed', 'original_token_count', 'compressed_token_count', 'compression_ratio', 'rouge_1', 'rouge_2', 'rouge_l', 'cosine_similarity', 'context']
+   gravitee loaded                                15,000 rows  (+0)
+   drop empty                                     15,000 rows  (+0)
+   drop duplicate originals                       14,779 rows  (-221)
+   set aside unchanged pairs (no-op pool)         12,433 rows  (-2,346)
+   cosine ≥ 0.85                                   9,631 rows  (-2,802)
+   
+   compressed is shorter (target-LLM tokens)       9,464 rows  (-167)
+   
+   [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (831 > 512). Running this sequence through the model will result in indexing errors
+   
+   fits 384 T5 tokens                              9,457 rows  (-7)
+   
+   passes your 9-check validator                   7,729 rows  (-1,728)
+   {'medium': 3422, 'light': 2310, 'strong': 1997}
+   
+[16:44:52] cell 14: parts = []
+   [attached] data/processed: {('test', 'manual_seed'): 3, ('test', 'meetingbank'): 123, ('train', 'manual_seed'): 19, ('train', 'meetingbank'): 986, ('validation', 'manual_seed'): 2, ('validation', 'meetingbank'): 119}
+   
+   + Model A data (fits length, shorter, seeds validated)   8,270 rows  (+541)
+   source       level 
+   manual_seed  medium      2
+                strong      4
+   meetingbank  light       1
+                medium     55
+                strong    479
+   dtype: int64
+   
+[16:44:55] cell 16: texts = pd.concat([grav.text, own.text, unchanged.original]).drop_dupl
+   Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+   Batches:   0%|          | 0/42 [00:00<?, ?it/s]
+   {'student': 3033, 'researcher': 2912, 'general': 2546, 'writer': 1327, 'business': 419, 'developer': 379}
+   
+[16:45:13] cell 18: rng = np.random.RandomState(SEED)
+   no-op rows 386 · constraint-augmented rows 618
+   
+   final dataset (balanced train + val + test)     9,274 rows  (+1,004)
+   
+[16:45:15] cell 20: md("## Data report")
+   <IPython.core.display.Markdown object>
+   <IPython.core.display.Markdown object>
+        fits 384 T5 tokens   9457      -7   
+   7                           passes your 9-check validator   7729   -1728   
+   8  + Model A data (fits length, shorter, seeds validated)   8270     541   
+   9             final dataset (balanced train + val + test)   9274    1004   
+   
+                          note  
+   0                            
+   1                            
+   2                            
+   3  2346 kept for no-op rows  
+   4                            
+   5                            
+   6                            
+   7                        7s  
+   8                  541 rows  
+   9                            
+   <IPython.core.display.Markdown object>
+                                  check  pairs dropped
+   0        technical_term_preservation            888
+   1           requirement_preservation            397
+   2                intent_preservation            314
+   3         output_format_preservation            256
+   4            constraint_preservation            248
+   5  negative_instruction_preservation            120
+   6                number_preservation             94
+   7        tone_and_style_preservation             36
+   <IPython.core.display.Markdown object>
+   split           test  train  validation   All
+   source                                       
+   constraint_aug     0    618           0   618
+   gravitee         772   6184         773  7729
+   manual_seed        1      5           0     6
+   meetingbank       53    431          51   535
+   noop              38    310          38   386
+   All              864   7548         862  9274
+   <IPython.core.display.Markdown object>
+   role    business  developer  general  researcher  student  writer
+   level                                                            
+   light         90         82      691         739      625     238
+   medium       130         93      823         883      846     294
+   strong        82         94      487         385      561     405
+   <IPython.core.display.Markdown object>
+   <Figure size 1430x880 with 4 Axes>
+   <IPython.core.display.Markdown object>
+                         Definition of recession?  
+   23                                                                     What is Foreverly?  
+   1144                                         Bulleted list of some programming languages.  
+   6622                                                      2024 Summer Olympics host city?  
+   1287                           Classify as string or percussion: Metallophone, Doshpuluur  
+   6342                                                            Belize independence date?  
+   4643  Key elements to consider when assembling a team to execute your AI operating model?  
+[16:45:20] cell 22: from transformers import (AutoTokenizer, AutoModelForSeq2SeqLM, DataCo
+   Map:   0%|          | 0/7548 [00:00<?, ? examples/s]
+   Map:   0%|          | 0/862 [00:00<?, ? examples/s]
+   train 7,548 rows · validation 862 rows · epochs 3
+   
+   Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]
+   [transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+   
+   google/flan-t5-base: 247.6M parameters
+   Not supported by this transformers version (skipped): ['group_by_length']
+   
+   [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+   
+   <IPython.core.display.HTML object>
+   Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+   Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+   Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+   {'seconds': 6103.9, 'steps': 1416, 'epochs': 3, 'sec_per_step': 4.311, 'peak_gpu_gb': nan, 'train_rows': 7548, 'val_rows': 862, 'params_m': 247.6, 'smoke_test': False, 'gpu': 'Intel(R) Arc(TM) Graphics'}
+   
+[18:27:11] cell 23: hist = pd.DataFrame(trainer.state.log_history)
+   <IPython.core.display.Markdown object>
+   <Figure size 1320x440 with 2 Axes>
+   <IPython.core.display.Markdown object>
+      epoch  step  eval_loss
+   0    1.0   472   0.577005
+   1    2.0   944   0.531090
+   2    3.0  1416   0.556219
+   <IPython.core.display.Markdown object>
+      seconds  steps  epochs  sec_per_step  peak_gpu_gb  train_rows  val_rows  \
+   0   6103.9   1416       3         4.311          NaN        7548       862   
+   
+      params_m  smoke_test                        gpu  
+   0     247.6       False  Intel(R) Arc(TM) Graphics  
+[18:27:12] cell 25: from rouge_score import rouge_scorer
+[18:27:13] cell 26: from sentence_transformers import SentenceTransformer
+   Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+[18:27:15] cell 27: from transformers import AutoModelForSeq2SeqLM
+   Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]
+   [transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+   
+   {'epoch': 1, 'checkpoint': 'checkpoint-472', 'pass_rate': np.float64(0.79), 'level_compliance': np.float64(0.85), 'rougeL': np.float64(0.7825817649629374), 'mean_reduction': np.float64(0.26684487598425316), 'score': np.float64(0.8005163529925875)}
+   
+   Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]
+   [transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+   
+   {'epoch': 2, 'checkpoint': 'checkpoint-944', 'pass_rate': np.float64(0.885), 'level_compliance': np.float64(0.9), 'rougeL': np.float64(0.8021377733113221), 'mean_reduction': np.float64(0.22173532707135338), 'score': np.float64(0.8714275546622645)}
+   
+   Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]
+   [transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+   
+   {'epoch': 3, 'checkpoint': 'checkpoint-1416', 'pass_rate': np.float64(0.865), 'level_compliance': np.float64(0.9), 'rougeL': np.float64(0.8200678341231208), 'mean_reduction': np.float64(0.24274493503133734), 'score': np.float64(0.8630135668246243)}
+   
+   <IPython.core.display.Markdown object>
+      epoch       checkpoint  pass_rate  level_compliance  rougeL  \
+   0      1   checkpoint-472      0.790              0.85  0.7826   
+   1      2   checkpoint-944      0.885              0.90  0.8021   
+   2      3  checkpoint-1416      0.865              0.90  0.8201   
+   
+      mean_reduction   score  
+   0          0.2668  0.8005  
+   1          0.2217  0.8714  
+   2          0.2427  0.8630  
+   <Figure size 880x440 with 1 Axes>
+   Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]
+   [transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+   
+   Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+   best: checkpoint-944
+   
+[18:35:52] cell 29: md("## Evaluation report")
+   <IPython.core.display.Markdown object>
+   <IPython.core.display.Markdown object>
+   <IPython.core.display.Markdown object>
+                     rows  accepted_rate  mean_reduction_accepted  \
+   Balanced         278.0         0.8849                   0.1577   
+   Token-efficient  586.0         0.8652                   0.3184   
+   
+                    mean_reduction_all  top1_pass_rate  top1_rougeL  \
+   Balanced                     0.1395          0.9712       0.8360   
+   Token-efficient              0.2755          0.8601       0.8102   
+   
+                    top1_in_level_band  
+   Balanced                     0.9173  
+   Token-efficient              0.8908  
+   <IPython.core.display.Markdown object>
+            rows  accepted_rate  mean_reduction_accepted  mean_reduction_all  \
+   light   278.0         0.8849                   0.1577              0.1395   
+   medium  360.0         0.9278                   0.2761              0.2561   
+   strong  226.0         0.7655                   0.4002              0.3063   
+   
+           top1_pass_rate  top1_rougeL  top1_in_level_band  
+   light           0.9712       0.8360              0.9173  
+   medium          0.9361       0.8211              0.8667  
+   strong          0.7389       0.7928              0.9292  
+   <IPython.core.display.Markdown object>
+      
+   student     231.0         0.9264                   0.3079              0.2853   
+   writer      120.0         0.6083                   0.2562              0.1558   
+   
+               top1_pass_rate  top1_rougeL  top1_in_level_band  
+   business            0.8000       0.8098              0.8000  
+   developer           0.7500       0.7963              0.8056  
+   general             0.9641       0.8327              0.9327  
+   researcher          0.9241       0.8061              0.9018  
+   student             0.9567       0.8201              0.9004  
+   writer              0.6667       0.8208              0.8833  
+   <IPython.core.display.Markdown object>
+   3.0         0.1132                   0.2857   
+   noop          38.0         0.6842                   0.1670   
+   
+                mean_reduction_all  top1_pass_rate  top1_rougeL  \
+   gravitee                 0.2513          0.9521       0.8149   
+   manual_seed              0.1951          1.0000       0.7660   
+   meetingbank              0.0323          0.0755       0.8193   
+   noop                     0.1143          0.8947       0.8921   
+   
+                top1_in_level_band  
+   gravitee                 0.8964  
+   manual_seed              0.0000  
+   meetingbank              0.9811  
+   noop                     0.8684  
+[18:47:56] cell 30: fails = pd.Series([f for fs in res.top1_fails for f in fs]).value_coun
+   <Figure size 1760x440 with 3 Axes>
+   <Figure size 990x418 with 1 Axes>
+[18:47:57] cell 32: demo = res[res.source == "gravitee"].sort_values("tokens_in", ascendin
+   <IPython.core.display.Markdown object>
+    Halen: vn heln/van HAY-len: American rock band formed in Pasadena, California, 1973. Credited with restoring hard rock to the forefront of the music sce...   
+   3  Reregistering for wedding gifts; include household items useful in my new home: blender, coffee maker, bus fare, towels, sheets, skateboard, cell phone, car...   
+   4  Which animals live in snow: Dog, Bonobos, Cat, Polar bear, Whale shark, Arctic fox, Orangutans, Snow leopard, Lion, Ocean sunfish, Koala, Cheetah, Beluga st...   
+   
+      strong_ratio  
+   0          0.55  
+   1          0.72  
+   2          0.79  
+   3          0.75  
+   4          0.94  
+[18:48:39] cell 34: modelA_cfg = find_input("config.json", hint="trained_prompt_optimizer"
+   Loading weights:   0%|          | 0/190 [00:00<?, ?it/s]
+   [transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+   
+   <IPython.core.display.Markdown object>
+                   model  accepted_rate  mean_reduction_all  top1_pass_rate  \
+   0  new compress model         0.9625              0.2778          0.9208   
+   1   Model A (current)         0.8042              0.1751          0.8708   
+   
+      ms_per_prompt  
+   0       475.8478  
+   1       234.4543  
+   <Figure size 880x418 with 1 Axes>
+[18:51:53] cell 36: show = ["input", "target", "final", "accepted", "final_reduction", "to
+   <IPython.core.display.Markdown object>
+   7143  
+   635      True         0.333333  
+   309     False         0.000000  
+   23       True         0.363636  
+   299      True         0.277778  
+   593      True         0.500000  
+   298      True         0.200000  
+   485      True         0.333333  
+   625      True         0.428571  
+   393      True         0.421053  
+   778      True         0.230769  
+   631      True         0.500000  
+   464      True         0.222222  
+   682      True         0.200000  
+   745      True         0.416667  
+   67       True         0.150000  
+   849      True         0.400000  
+   716     False         0.000000  
+   96       True         0.142857  
+   <IPython.core.display.Markdown object>
+                    [requirement_preservation, constraint_preservation, negative_instruction_preservation]  
+   297                                                                         [requirement_preservation, constraint_preservation, negative_instruction_preservation]  
+   688                                                                                       [intent_preservation, requirement_preservation, constraint_preservation]  
+   794                                                                                   [requirement_preservation, technical_term_preservation, number_preservation]  
+   <IPython.core.display.Markdown object>
+[18:51:53] cell 38: tepo_config = {"task": "compress", "input_format": "compress [level=<l
+   Wrote C:\Users\Pavan Kumar P\tepo_work\02_compress_model\report.md
+   
+   Wrote C:\Users\Pavan Kumar P\tepo_work\02_compress_model.zip (919.7 MB). Download it from the Output tab.
+   
+   'C:\\Users\\Pavan Kumar P\\tepo_work\\02_compress_model.zip'
+DONE in 128.3 min -> C:\Users\Pavan Kumar P\tepo_work\runs\02_compress_model_laptop.executed.ipynb

@@ -47,7 +47,7 @@ class CandidateEvaluation:
     tokens: TokenStats
     validation: ValidationResult
     decision: Decision
-    model: str | None = None         # "A" | "B" for model candidates
+    model: str | None = None         # "model" for model candidates, None for the rule-based cleanup
     quality: float | None = None     # 0-100, see services/quality.py
 
     @property

@@ -1,0 +1,5 @@
+,rows,accepted_rate,mean_reduction_accepted,mean_reduction_all,top1_pass_rate,top1_rougeL,top1_in_level_band
+gravitee,772.0,0.9326,0.2694,0.2513,0.9521,0.8149,0.8964
+manual_seed,1.0,1.0,0.1951,0.1951,1.0,0.766,0.0
+meetingbank,53.0,0.1132,0.2857,0.0323,0.0755,0.8193,0.9811
+noop,38.0,0.6842,0.167,0.1143,0.8947,0.8921,0.8684

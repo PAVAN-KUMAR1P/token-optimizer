@@ -1,0 +1,7 @@
+source,test,train,validation,All
+constraint_aug,0,618,0,618
+gravitee,772,6184,773,7729
+manual_seed,1,5,0,6
+meetingbank,53,431,51,535
+noop,38,310,38,386
+All,864,7548,862,9274

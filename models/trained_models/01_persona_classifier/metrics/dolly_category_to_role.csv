@@ -1,0 +1,9 @@
+category,business,developer,general,researcher,student,writer
+brainstorming,37,13,1707,0,0,0
+classification,28,33,2071,0,0,0
+closed_qa,33,25,0,1698,0,0
+creative_writing,39,8,0,0,0,650
+general_qa,36,43,0,0,2017,0
+information_extraction,11,23,0,1438,0,0
+open_qa,52,62,0,0,3575,0
+summarization,22,10,0,1148,0,0

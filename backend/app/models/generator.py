@@ -1,7 +1,7 @@
-"""FLAN-T5 prompt compressor.
+"""FLAN-T5 prompt models: compress (Token-efficient, Balanced) and enhance (Performance).
 
-Loads the fine-tuned model in trained_prompt_optimizer/ once and generates compressed
-candidates. This module knows nothing about validation or acceptance: it only turns
+Loads the fine-tuned Plan 2 models once (models/trained_models/02_compress_model/model and
+03_enhance_model/model) and generates candidates. This module knows nothing about validation or acceptance: it only turns
 text into model output. Model output is NOT guaranteed to preserve meaning; the rule
 validator and acceptance engine decide whether it can be used.
 
@@ -21,7 +21,7 @@ from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
-REQUIRED_FILES = ("config.json", "tokenizer.json")
+REQUIRED_FILES = ("config.json", "tokenizer.json", "tepo_config.json")
 WEIGHT_FILES = ("model.safetensors", "pytorch_model.bin")
 
 
@@ -92,20 +92,21 @@ def _patch_xpu_padding_mask() -> None:
     mu._tepo_patched = True
 
 
-class PromptCompressor:
-    """Wraps the fine-tuned FLAN-T5 model. Call load() once, then generate() many times."""
+class Seq2SeqModel:
+    """One fine-tuned FLAN-T5 model with its tepo_config.json. Call load() once, then generate()."""
 
-    def __init__(self, model_dir: str | Path, device: str = "cpu", num_beams: int = 4,
-                 num_candidates: int = 4, repetition_penalty: float = 1.2,
-                 no_repeat_ngram_size: int = 0):
+    task = ""
+    default_max_in = 384
+    default_max_out = 256
+
+    def __init__(self, model_dir: str | Path, device: str = "cpu", num_beams: int = 4, num_candidates: int = 4):
         self.model_dir = Path(model_dir)
         self.requested_device = device
         self.num_beams = max(1, num_beams)
         self.num_candidates = max(1, min(num_candidates, self.num_beams))
-        self.repetition_penalty = repetition_penalty
-        self.no_repeat_ngram_size = no_repeat_ngram_size
-        self.prefix = "compress: "
-        self.max_input_len = 512
+        self.max_input_len = self.default_max_in
+        self.max_output_len = self.default_max_out
+        self.config: dict = {}
         self.device = "not loaded"
         self._model = None
         self._tokenizer = None
@@ -119,23 +120,26 @@ class PromptCompressor:
 
     def check_files(self) -> None:
         if not self.model_dir.is_dir():
-            raise ModelLoadError(f"Model folder not found: {self.model_dir}. Run the training notebook "
-                                 "or set TEPO_MODEL_DIR to the folder that holds the trained model.")
+            raise ModelLoadError(f"Model folder not found: {self.model_dir}. Run the training notebooks "
+                                 "or set the TEPO_*_DIR variable to the folder that holds the trained model.")
         missing = [f for f in REQUIRED_FILES if not (self.model_dir / f).is_file()]
         if not any((self.model_dir / f).is_file() for f in WEIGHT_FILES):
             missing.append(" or ".join(WEIGHT_FILES))
         if missing:
             raise ModelLoadError(f"Model folder {self.model_dir} is incomplete; missing: {', '.join(missing)}")
 
-    def load(self) -> "PromptCompressor":
+    def load(self):
         if self.is_loaded:
             return self
         self.check_files()
-        cfg_path = self.model_dir / "training_config.json"
-        if cfg_path.is_file():
-            cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
-            self.prefix = cfg.get("prefix", self.prefix)
-            self.max_input_len = int(cfg.get("max_input_len", self.max_input_len))
+        try:
+            self.config = json.loads((self.model_dir / "tepo_config.json").read_text(encoding="utf-8"))
+        except ValueError as exc:
+            raise ModelLoadError(f"Bad tepo_config.json in {self.model_dir}: {exc}") from exc
+        if self.task and self.config.get("task") != self.task:
+            raise ModelLoadError(f"{self.model_dir} holds a {self.config.get('task')!r} model, expected {self.task!r}.")
+        self.max_input_len = int(self.config.get("max_in", self.max_input_len))
+        self.max_output_len = int(self.config.get("max_out", self.max_output_len))
         try:
             import torch
             from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
@@ -145,18 +149,13 @@ class PromptCompressor:
                 _patch_xpu_padding_mask()
             start = time.perf_counter()
             tokenizer = AutoTokenizer.from_pretrained(self.model_dir)
-            # Default loading. transformers warns that shared.weight and lm_head.weight differ and
-            # keeps both, which is correct. Do NOT pass tie_word_embeddings=False: that also
-            # unties the encoder/decoder embeddings and leaves them randomly initialised.
             model = AutoModelForSeq2SeqLM.from_pretrained(self.model_dir)
             model.to(device).eval()
             torch.set_grad_enabled(False)
-        except ModelLoadError:
-            raise
         except Exception as exc:  # corrupt weights, incompatible transformers version, ...
             raise ModelLoadError(f"Could not load model from {self.model_dir}: {exc}") from exc
         self._tokenizer, self._model, self.device = tokenizer, model, device
-        logger.info("Loaded FLAN-T5 compressor from %s on %s in %.1fs", self.model_dir, device,
+        logger.info("Loaded %s model from %s on %s in %.1fs", self.task, self.model_dir, device,
                     time.perf_counter() - start)
         return self
 
@@ -165,16 +164,16 @@ class PromptCompressor:
             raise ModelLoadError("Model is not loaded; call load() first.")
 
     # ------------------------------------------------------------------ tokenizer helpers
-    def count_t5_tokens(self, text: str, with_prefix: bool = True) -> int:
+    def count_t5_tokens(self, text: str) -> int:
         self._require_loaded()
-        return len(self._tokenizer((self.prefix if with_prefix else "") + text)["input_ids"])
+        return len(self._tokenizer(text)["input_ids"])
 
     def unsupported_characters(self, text: str) -> set[str]:
         """Characters that the T5 tokenizer deletes or changes (checked live, cached per char)."""
         self._require_loaded()
         bad = set()
         for ch in set(text):
-            if ch.isalnum() or ch == " ":
+            if ch.isalnum() or ch in " \n":
                 continue
             if ch not in self._char_cache:
                 probe = f"a{ch}b"
@@ -184,16 +183,33 @@ class PromptCompressor:
                 bad.add(ch)
         return bad
 
-    def _chunks(self, text: str) -> tuple[list[str], bool]:
+    def _generate_raw(self, text: str) -> list[str]:
+        enc = self._tokenizer(text, return_tensors="pt", truncation=True,
+                              max_length=self.max_input_len).to(self.device)
+        out = self._model.generate(**enc, max_new_tokens=self.max_output_len, num_beams=self.num_beams,
+                                   num_return_sequences=self.num_candidates, early_stopping=self.num_beams > 1)
+        return self._tokenizer.batch_decode(out, skip_special_tokens=True)
+
+
+class PromptCompressor(Seq2SeqModel):
+    """02_compress_model. Input: "compress [level=<light|strong>] [role=<role>]: <prompt>"."""
+
+    task = "compress"
+
+    @staticmethod
+    def prefix(level: str, role: str) -> str:
+        return f"compress [level={level}] [role={role}]: "
+
+    def _chunks(self, text: str, prefix: str) -> tuple[list[str], bool]:
         """Split text into sentence groups that fit the model input. Returns (chunks, truncated)."""
-        if self.count_t5_tokens(text) <= self.max_input_len:
+        if self.count_t5_tokens(prefix + text) <= self.max_input_len:
             return [text], False
         chunks, current = [], ""
         for sentence in _split_sentences(text):
-            if self.count_t5_tokens(sentence) > self.max_input_len:
+            if self.count_t5_tokens(prefix + sentence) > self.max_input_len:
                 return [], True  # one sentence alone is too long; refuse rather than cut it
             trial = f"{current} {sentence}".strip()
-            if current and self.count_t5_tokens(trial) > self.max_input_len:
+            if current and self.count_t5_tokens(prefix + trial) > self.max_input_len:
                 chunks.append(current)
                 current = sentence
             else:
@@ -202,88 +218,62 @@ class PromptCompressor:
             chunks.append(current)
         return chunks, False
 
-    # ------------------------------------------------------------------ generation
-    def _generate_one(self, text: str) -> list[str]:
-        enc = self._tokenizer(self.prefix + text, return_tensors="pt", truncation=True,
-                              max_length=self.max_input_len).to(self.device)
-        n = enc["input_ids"].shape[1]
-        kwargs = dict(max_new_tokens=max(8, n), num_beams=self.num_beams,
-                      num_return_sequences=self.num_candidates, early_stopping=self.num_beams > 1,
-                      repetition_penalty=self.repetition_penalty)
-        if self.no_repeat_ngram_size:
-            kwargs["no_repeat_ngram_size"] = self.no_repeat_ngram_size
-        out = self._model.generate(**enc, **kwargs)
-        return [_norm(t) for t in self._tokenizer.batch_decode(out, skip_special_tokens=True)]
-
-    def generate(self, prompt: str) -> GenerationResult:
-        """Generate up to num_candidates distinct compressions of prompt."""
+    def generate(self, prompt: str, level: str = "light", role: str = "general") -> GenerationResult:
+        """Up to num_candidates distinct compressions of prompt."""
         self._require_loaded()
         if not isinstance(prompt, str) or not prompt.strip():
             raise ValueError("Prompt must be a non-empty string.")
-        text = _norm(prompt)
+        text, prefix = _norm(prompt), self.prefix(level, role)
         start = time.perf_counter()
-        n_tokens = self.count_t5_tokens(text)
-        chunks, truncated = self._chunks(text)
+        n_tokens = self.count_t5_tokens(prefix + text)
+        chunks, truncated = self._chunks(text, prefix)
         if truncated:
             return GenerationResult([], n_tokens, 0, True, (time.perf_counter() - start) * 1000,
                                     [f"A single sentence exceeds the model limit of {self.max_input_len} T5 tokens."])
         with self._lock:
-            per_chunk = [self._generate_one(c) for c in chunks]
-        # candidate i = i-th beam of every chunk joined together
-        candidates = []
+            per_chunk = [[_norm(t) for t in self._generate_raw(prefix + c)] for c in chunks]
+        candidates = []          # candidate i = i-th beam of every chunk joined together
         for i in range(self.num_candidates):
             joined = _norm(" ".join(beams[min(i, len(beams) - 1)] for beams in per_chunk))
             if joined and joined not in candidates:
                 candidates.append(joined)
         notes = [f"Prompt split into {len(chunks)} chunks for the {self.max_input_len}-token model limit."] if len(chunks) > 1 else []
-        return GenerationResult(candidates, n_tokens, len(chunks), False,
-                                (time.perf_counter() - start) * 1000, notes)
+        return GenerationResult(candidates, n_tokens, len(chunks), False, (time.perf_counter() - start) * 1000, notes)
 
-    def compress_prompt(self, prompt: str) -> str:
-        """Best single compression (top beam). Empty input returns ""."""
+
+class PromptEnhancer(Seq2SeqModel):
+    """03_enhance_model. Input: "enhance [role=<role>]: <prompt>", line breaks written as the marker."""
+
+    task = "enhance"
+    default_max_in = 256
+    default_max_out = 384
+
+    @property
+    def marker(self) -> str:
+        return self.config.get("newline_marker", "||")
+
+    def to_model(self, text: str) -> str:
+        return re.sub(r"\s*\n\s*", f" {self.marker} ", str(text).strip())
+
+    def from_model(self, text: str) -> str:
+        return re.sub(rf"\s*{re.escape(self.marker)}\s*", "\n", str(text)).strip()
+
+    def generate(self, prompt: str, role: str = "general") -> GenerationResult:
+        self._require_loaded()
         if not isinstance(prompt, str) or not prompt.strip():
-            return ""
-        result = self.generate(prompt)
-        return result.candidates[0] if result.candidates else ""
+            raise ValueError("Prompt must be a non-empty string.")
+        start = time.perf_counter()
+        text = f"enhance [role={role}]: {self.to_model(prompt)}"
+        n_tokens = self.count_t5_tokens(text)
+        if n_tokens > self.max_input_len:
+            return GenerationResult([], n_tokens, 0, True, (time.perf_counter() - start) * 1000,
+                                    [f"The prompt exceeds the enhance model limit of {self.max_input_len} T5 tokens."])
+        with self._lock:
+            raw = self._generate_raw(text)
+        candidates = list(dict.fromkeys(c for c in (self.from_model(r) for r in raw) if c))
+        return GenerationResult(candidates, n_tokens, 1, False, (time.perf_counter() - start) * 1000)
 
 
-# ---------------------------------------------------------------------- Model B
-# Model B (train 2) was trained on this exact template around the context text.
-MODEL_B_PREFIX = (
-    "Compress this agent working-memory context.\n\nTarget tokens: 400\n"
-    "Protected fact ledger: copy these exact spans if they are relevant and not private.\n- none\n\n"
-    "Return only compressed memory. Use compact labels: task, constraints, latest, decisions, evidence, "
-    "errors, next, refs, warnings.\nIf protected facts cannot fit, include: warnings: "
-    "required_facts_exceed_budget target_tokens=400\n\nInput context:\n"
-)
-
-
-def load_model_b(model_dir: str | Path, device: str = "cpu", num_beams: int = 4,
-                 num_candidates: int = 4) -> PromptCompressor:
-    """Load Model B with the input format and generation settings it was trained and checked with."""
-    model_b = PromptCompressor(model_dir, device, num_beams, num_candidates, repetition_penalty=1.0)
-    model_b.prefix = MODEL_B_PREFIX          # its folder has no training_config.json to override this
-    return model_b.load()
-
-
-# ---------------------------------------------------------------------- module-level singleton
-_compressor: PromptCompressor | None = None
-_singleton_lock = threading.Lock()
-
-
-def get_compressor() -> PromptCompressor:
-    """The shared, lazily loaded compressor configured from app settings."""
-    global _compressor
-    with _singleton_lock:
-        if _compressor is None:
-            from app.core.config import get_settings
-
-            s = get_settings()
-            _compressor = PromptCompressor(s.model_dir, s.device, s.num_beams, s.num_candidates,
-                                           s.repetition_penalty, s.no_repeat_ngram_size).load()
-        return _compressor
-
-
-def compress_prompt(prompt: str) -> str:
-    """compress_prompt(prompt) -> str using the shared model (loaded on first call)."""
-    return get_compressor().compress_prompt(prompt)
+def body_of(enhanced: str) -> str:
+    """The rewritten prompt without the appended "Guidelines:" block (used for the similarity check)."""
+    return re.split(r"\n\s*Guidelines:", enhanced)[0].strip()

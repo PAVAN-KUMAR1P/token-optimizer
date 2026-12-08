@@ -1,0 +1,16 @@
+type,rows,accuracy
+knowledge_recall,351,0.348
+creative,320,0.55
+explanation,305,0.184
+problem_solving,123,0.179
+lists,123,0.537
+rewriting,115,0.374
+coding,93,0.817
+analysis,86,0.279
+messaging,84,0.524
+planning_design,68,0.221
+translation,52,0.115
+summarization,51,0.471
+roleplay,44,0.432
+decision_making,37,0.297
+evaluation,28,0.214

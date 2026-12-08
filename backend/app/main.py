@@ -3,14 +3,15 @@
 Run from the backend folder:
     uvicorn app.main:app --host 127.0.0.1 --port 8000
 
-Model A, Model B and the semantic model are loaded once at startup (lifespan) and shared
-by all requests. If one of A or B fails to load, the other is used. If neither loads, or
-the semantic model fails, /api/health reports it and /api/optimize returns 503.
+At startup the compress model, the semantic model and the role classifier are loaded once and
+shared by all requests. The enhance model (Performance mode) is loaded on its first request.
+Load failures are reported by /api/health; modes whose model is missing return 503.
 """
 
 from __future__ import annotations
 
 import logging
+import threading
 import time
 from contextlib import asynccontextmanager
 
@@ -25,34 +26,61 @@ logger = logging.getLogger("tepo")
 
 
 def _load_models(app: FastAPI) -> None:
-    from app.models.generator import ModelLoadError, PromptCompressor, load_model_b
+    from app.models.generator import ModelLoadError, PromptCompressor
+    from app.models.role_classifier import RoleClassifier, RoleClassifierError
     from app.models.semantic_evaluator import SemanticEvaluator, SemanticModelError
 
     s: Settings = app.state.settings
     if app.state.compressor is None:
         try:
-            app.state.compressor = PromptCompressor(s.model_dir, s.device, s.num_beams, s.num_candidates,
-                                                    s.repetition_penalty, s.no_repeat_ngram_size).load()
+            app.state.compressor = PromptCompressor(s.compress_dir, s.device, s.num_beams, s.num_candidates).load()
         except ModelLoadError as exc:
-            logger.error("Model A not loaded: %s", exc)
-            app.state.load_errors.append(str(exc))
-    if app.state.compressor_b is None and s.model_b_dir:
-        try:
-            app.state.compressor_b = load_model_b(s.model_b_dir, s.device, s.num_beams, s.num_candidates)
-        except ModelLoadError as exc:
-            logger.error("Model B not loaded: %s", exc)
-            app.state.load_errors.append(f"Model B: {exc}")
+            logger.error("Compress model not loaded: %s", exc)
+            app.state.load_errors.append(f"Compress model: {exc}")
     if app.state.evaluator is None:
         try:
             app.state.evaluator = SemanticEvaluator(s.semantic_model, s.device).load()
         except SemanticModelError as exc:
             logger.error("Semantic model not loaded: %s", exc)
             app.state.load_errors.append(str(exc))
+    if app.state.classifier is None:
+        try:
+            app.state.classifier = RoleClassifier(s.classifier_path, app.state.evaluator).load()
+        except RoleClassifierError as exc:
+            logger.error("Role classifier not loaded: %s", exc)
+            app.state.load_errors.append(f"Role classifier: {exc}")
+
+
+def _enhancer_getter(app: FastAPI):
+    """Returns a function that loads the enhance model on first use (once) and then reuses it."""
+    lock = threading.Lock()
+
+    def get():
+        if app.state.enhancer is not None and app.state.enhancer.is_loaded:
+            return app.state.enhancer
+        if not app.state.settings.load_models_on_startup and app.state.enhancer is None:
+            return None                      # tests: no real model loading
+        with lock:
+            if app.state.enhancer is None or not app.state.enhancer.is_loaded:
+                from app.models.generator import ModelLoadError, PromptEnhancer
+
+                s: Settings = app.state.settings
+                try:
+                    app.state.enhancer = PromptEnhancer(s.enhance_dir, s.device, s.num_beams, s.num_candidates).load()
+                except ModelLoadError as exc:
+                    logger.error("Enhance model not loaded: %s", exc)
+                    msg = f"Enhance model: {exc}"
+                    if msg not in app.state.load_errors:
+                        app.state.load_errors.append(msg)
+                    return None
+        return app.state.enhancer
+
+    return get
 
 
 def create_app(settings: Settings | None = None, compressor=None, evaluator=None,
-               compressor_b=None) -> FastAPI:
-    """Build the app. Tests pass fake compressor/evaluator objects instead of real models."""
+               enhancer=None, classifier=None) -> FastAPI:
+    """Build the app. Tests pass fake models instead of real ones."""
     settings = settings or get_settings()
     logging.basicConfig(level=settings.log_level, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
@@ -62,12 +90,14 @@ def create_app(settings: Settings | None = None, compressor=None, evaluator=None
             _load_models(app)
         yield
 
-    app = FastAPI(title="Token-Efficient Prompt Optimizer", version="1.0.0", lifespan=lifespan)
+    app = FastAPI(title="Token-Efficient Prompt Optimizer", version="2.0.0", lifespan=lifespan)
     app.state.settings = settings
     app.state.compressor = compressor
-    app.state.compressor_b = compressor_b
     app.state.evaluator = evaluator
+    app.state.enhancer = enhancer
+    app.state.classifier = classifier
     app.state.load_errors = []
+    app.state.get_enhancer = _enhancer_getter(app)
 
     app.add_middleware(
         CORSMiddleware,

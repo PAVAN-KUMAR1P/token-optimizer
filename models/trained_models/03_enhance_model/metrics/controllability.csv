@@ -1,0 +1,135 @@
+prompt,role_tag,output,roles_detected
+What are the differences between Linux and OpenBSD?,developer,"What are the key differences between Linux and OpenBSD?
+
+Guidelines:
+- Include a few test cases.
+- Handle edge cases and invalid input.
+- Include error handling.",developer
+What are the differences between Linux and OpenBSD?,student,"What are the key differences between Linux and OpenBSD?
+
+Guidelines:
+- Assume a beginner audience.
+- Close with a brief summary.
+- Give a short worked example.",student
+What are the differences between Linux and OpenBSD?,writer,"What are the key differences between Linux and OpenBSD?
+
+Guidelines:
+- Organise it with a clear structure.
+- Keep the length appropriate for the format.
+- Keep the target reader in mind.",writer
+What are the differences between Linux and OpenBSD?,researcher,"What are the key differences between Linux and OpenBSD?
+
+Guidelines:
+- Note where the evidence is limited.
+- Keep to facts that can be checked.
+- Cite sources where possible.",researcher
+What are the differences between Linux and OpenBSD?,business,"What are the key differences between Linux and OpenBSD?
+
+Guidelines:
+- List clear action points.
+- Point out key figures and timelines.
+- Open with a brief summary.",business
+What are the differences between Linux and OpenBSD?,general,"What are the key differences between Linux and OpenBSD?
+
+Guidelines:
+- If anything is unclear, state your assumptions.
+- Organise the answer with short headings or bullet points where they help.
+- Stay focused on what was asked.",general
+Describe the history of the universe in iambic pentameter.,developer,Describe the history of the universe in iambic pentameter.,
+Describe the history of the universe in iambic pentameter.,student,"Describe the history of the universe in iambic pentameter, including its formation, evolution, and evolution over time.
+
+Guidelines:
+- Close with a brief summary.
+- Add a clear example.
+- Pitch the explanation at a beginner level.",student
+Describe the history of the universe in iambic pentameter.,writer,"Describe the history of the universe in iambic pentameter.
+
+Guidelines:
+- Keep the target reader in mind.
+- Keep the length appropriate for the format.
+- Use a clear structure and a strong opening.",writer
+Describe the history of the universe in iambic pentameter.,researcher,"Describe the history of the universe in iambic pentameter, including its origins, evolution, and evolution over time.
+
+Guidelines:
+- Note where the evidence is limited.
+- Keep to facts that can be checked.
+- Cite sources where possible.",researcher
+Describe the history of the universe in iambic pentameter.,business,"Describe the history of the universe in iambic pentameter.
+
+Guidelines:
+- List clear action points.
+- Point out key figures and timelines.
+- Open with a brief summary.",business
+Describe the history of the universe in iambic pentameter.,general,"Describe the history of the universe in iambic pentameter.
+
+Guidelines:
+- Mention your assumptions if the request is ambiguous.
+- Organise the answer with short headings or bullet points where they help.
+- Stay focused on what was asked.",general
+"Predict the housing prices of the following cities.
+Buffalo, NY
+Raleigh, NC
+Oakland, CA",developer,"Predict the housing prices of the following cities.
+Buffalo, NY
+Raleigh, NC
+Oakland, CA",
+"Predict the housing prices of the following cities.
+Buffalo, NY
+Raleigh, NC
+Oakland, CA",student,"Predict the housing prices of the following cities.
+Buffalo, NY
+Raleigh, NC
+Oakland, CA
+
+Guidelines:
+- Close with a brief summary.
+- Add a clear example.
+- Pitch the explanation at a beginner level.",student
+"Predict the housing prices of the following cities.
+Buffalo, NY
+Raleigh, NC
+Oakland, CA",writer,"Predict the housing prices of the following cities.
+Buffalo, NY
+Raleigh, NC
+Oakland, CA
+
+Guidelines:
+- Match the length to the format.
+- Keep the target reader in mind.
+- Organise it with a clear structure.",writer
+"Predict the housing prices of the following cities.
+Buffalo, NY
+Raleigh, NC
+Oakland, CA",researcher,"Predict the housing prices of the following cities.
+Buffalo, NY
+Raleigh, NC
+Oakland, CA
+
+Guidelines:
+- Note where the evidence is limited.
+- Keep to facts that can be checked.
+- Cite sources where possible.",researcher
+"Predict the housing prices of the following cities.
+Buffalo, NY
+Raleigh, NC
+Oakland, CA",business,"Predict the housing prices of the following cities.
+Buffalo, NY
+Raleigh, NC
+Oakland, CA
+
+Guidelines:
+- Highlight key figures and deadlines where relevant.
+- List clear action points.
+- Open with a brief summary.",business
+"Predict the housing prices of the following cities.
+Buffalo, NY
+Raleigh, NC
+Oakland, CA",general,"Predict the housing prices of the following cities.
+Buffalo, NY
+Raleigh, NC
+Oakland, CA
+
+Guidelines:
+- If anything is unclear, state your assumptions.
+- Organise the answer with short headings or bullet points where they help.
+- Stay focused on what was asked.",general

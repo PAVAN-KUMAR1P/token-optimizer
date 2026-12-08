@@ -1,0 +1,2 @@
+seconds,steps,epochs,sec_per_step,peak_gpu_gb,train_rows,val_rows,params_m,smoke_test,gpu
+7719.8,2265,3,3.408,,12074,203,247.6,False,Intel(R) Arc(TM) Graphics

@@ -1,0 +1,13 @@
+step,rows,change,note
+BPO loaded (train + val + test),14395,0,
+drop empty,14395,0,
+drop unchanged pairs,13402,-993,
+English / ASCII ≥ 95%,13320,-82,
+drop added safety wording,12787,-533,
+prompt fits 256 T5 tokens,12690,-97,
+drop duplicate prompts,12671,-19,
+improved prompt keeps every instruction (validator),9964,-2707,15s
++ cross-role copies + constraint augmentation,12426,2462,"1500 cross-role, 962 augmented"
+final targets pass the validator,12422,-4,
+target fits 384 T5 tokens,12417,-5,
+cap 3000 training rows per role,12417,0,

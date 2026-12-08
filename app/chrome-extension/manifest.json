@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Token-Efficient Prompt Optimizer",
+  "version": "2.0.0",
+  "description": "Shortens or enhances prompts with your local TEPO models (3 modes, role-aware). Live panel on ChatGPT.",
+  "action": {
+    "default_title": "Optimize prompt",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://*.chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://*.openai.com/*"
+      ],
+      "js": ["chatgpt.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["panel.css"],
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://*.chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://*.openai.com/*"
+      ]
+    }
+  ],
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["http://127.0.0.1:8000/*", "http://localhost:8000/*"]
+}

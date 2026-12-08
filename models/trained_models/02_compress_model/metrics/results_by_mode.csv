@@ -1,0 +1,3 @@
+,rows,accepted_rate,mean_reduction_accepted,mean_reduction_all,top1_pass_rate,top1_rougeL,top1_in_level_band
+Balanced,278.0,0.8849,0.1577,0.1395,0.9712,0.836,0.9173
+Token-efficient,586.0,0.8652,0.3184,0.2755,0.8601,0.8102,0.8908

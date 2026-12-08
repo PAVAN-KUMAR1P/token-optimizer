@@ -1,0 +1,11 @@
+label,source,text
+researcher,dolly,Give me a bulleted list of all artists that performers on the Trolls World Tour Soundtrack.
+developer,bpo_code,"Rewrite this channeling from the perspective of an over-the-top stereotypical New York mobster: ""What is it? Because I'm busy debugging something I'm trying to add."""
+student,dolly,Write a review of Roger Zalazny's Lord of Light
+general,dolly,"Identify which instrument is string or percussion: Ghatam, Monochord"
+general,dolly,"Which characters belong to DC or Marvel Universe? Reptil, Beast Boy"
+researcher,dolly,Extract the types of communication methods that domestic cats use.
+researcher,dolly,"What is the meaning of ""Nnedi"" in Nnedi Okarafor's name?"
+developer,bpo_code,How can I extract a python dict from an escaped text stringß
+general,dolly,Give me six story ideas for writing a children's book.
+researcher,dolly,When did Virgin Australia start operating?

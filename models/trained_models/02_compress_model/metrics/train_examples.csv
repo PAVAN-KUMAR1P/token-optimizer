@@ -1,0 +1,11 @@
+input,target
+compress [level=strong] [role=student]: What is the CGRO that detects photons?,Which CGRO detects photons?
+compress [level=light] [role=student]: Queen Elizabeth II coffin rested on a raised platform called a catafalque at,Queen Elizabeth II coffin rested on a raised platform called a catafalque at
+"compress [level=strong] [role=general]: Identify which animal species is alive or extinct: Hovasaurus, Green Turtle","Alive or extinct: Hovasaurus, Green Turtle"
+compress [level=medium] [role=student]: What is a recession?,Definition of recession?
+compress [level=light] [role=writer]: What is Foreverly?,What is Foreverly?
+compress [level=light] [role=developer]: Give me a bulleted list of some programming languages,Bulleted list of some programming languages.
+compress [level=strong] [role=student]: Which city will host the 2024 Summer Olympics?,2024 Summer Olympics host city?
+"compress [level=light] [role=general]: Identify which instrument is string or percussion: Metallophone, Doshpuluur","Classify as string or percussion: Metallophone, Doshpuluur"
+compress [level=strong] [role=student]: On what date was the country of Belize granted independence?,Belize independence date?
+compress [level=medium] [role=writer]: What are important elements to consider when putting together a team to execute your operating model for AI?,Key elements to consider when assembling a team to execute your AI operating model?

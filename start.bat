@@ -23,13 +23,13 @@ if errorlevel 1 (
     pause
     exit /b 1
 )
-if not exist "trained_prompt_optimizer\config.json" (
-    echo [WARNING] trained_prompt_optimizer\ not found: the backend will start but cannot optimize.
+if not exist "models\trained_models\02_compress_model\model\config.json" (
+    echo [WARNING] models\trained_models\02_compress_model\model\ not found: the backend will start but cannot optimize.
 )
 
-if not exist "frontend\node_modules" (
+if not exist "app\frontend\node_modules" (
     echo Installing frontend packages ^(first run only^)...
-    pushd frontend
+    pushd app\frontend
     call npm install
     popd
 )
@@ -49,11 +49,11 @@ if not errorlevel 1 (
     echo Dashboard is already running on port 5173.
 ) else (
     echo Starting dashboard on http://localhost:5173 ...
-    start "TEPO Frontend" /D "%~dp0frontend" cmd /k "npm run dev"
+    start "TEPO Frontend" /D "%~dp0app\frontend" cmd /k "npm run dev"
 )
 
 rem ---- wait for the models to load (up to about 2 minutes)
-rem The backend only binds port 8000 after both models are loaded. A cold start
+rem The backend only binds port 8000 after its models are loaded. A cold start
 rem (first run, or after a reboot clears the disk cache) can take several minutes.
 echo Waiting for the models to load. The first start takes a few minutes...
 set /a TRIES=0

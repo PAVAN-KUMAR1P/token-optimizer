@@ -14,7 +14,11 @@ alpaca_to_label.csv
 
 # frontend build output and packages
 node_modules/
-frontend/dist/
+app/frontend/dist/
 
 # raw dataset copy (131 MB, above GitHub file limit); recreate with data/export_training_data.py
 data/raw/
+
+# Plan 2 trained model weights (~1 GB each); figures, metrics and reports stay tracked
+models/trained_models/*/model/
+models/trained_models/*_previous_*/

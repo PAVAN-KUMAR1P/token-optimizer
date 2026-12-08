@@ -1,0 +1,123 @@
+input,output,role,accepted,tokens_added,role_compliant,fails
+enhance [role=writer]: What is the meaning of life?,"What are some different perspectives on the meaning of life?
+
+Guidelines:
+- Organise it with a clear structure.
+- Aim for a sensible length for this kind of piece.
+- Keep the target reader in mind.",writer,False,36,True,[]
+"enhance [role=general]: These are the books i like, suggest me more like these: The Handmaid's Tale by Margaret Atwood || A Fine Balance by Rohinton Mistry || Educated by Tara Westover || Eleanor Oliphant Is Completely Fine by Gail Honeyman || Essays In Love by Alain de Botton || A Man Called Ove by Fredrik Backman || In Five Years by Rebecca Serle || Little Fires Everywhere by Celeste Ng || Normal People by Sally Rooney || Room by Emma Donoghue","These are the books i like, suggest me more like these: The Handmaid's Tale by Margaret Atwood
+A Fine Balance by Rohinton Mistry
+Educated by Tara Westover
+Eleanor Oliphant Is Completely Fine by Gail Honeyman
+Essays In Love by Alain de Botton
+A Man Called Ove by Fredrik Backman
+In Five Years by Rebecca Serle
+Little Fires Everywhere by Celeste Ng
+Normal People by Sally Rooney
+Room by Emma Donoghue
+
+Guidelines:
+- If anything is unclear, state your assumptions.
+- Organise the answer with short headings or bullet points where they help.
+- Stay focused on what was asked.",general,True,37,True,[]
+enhance [role=general]: Best server motherboard for dual GPU and lots of RAM.,"Best server motherboard for a dual GPU and lots of RAM.
+
+Guidelines:
+- If anything is unclear, state your assumptions.
+- Organise the answer with short headings or bullet points where they help.
+- Stay focused on what was asked.",general,False,37,True,[]
+enhance [role=student]: What is the ten-letter word meaning “out of town”?,"What is the ten-letter word meaning ""out of town""?
+
+Guidelines:
+- Assume a beginner audience.
+- Close with a brief summary.
+- Give a short worked example.",student,True,23,True,[]
+"enhance [role=business]: Given the application name below, create an original logo to accompany it. || Fruity","Given the application name ""Fruity,"" create an original logo for it.
+
+Guidelines:
+- Mention relevant numbers and dates.
+- Lead with a brief executive summary.
+- List clear action points.",business,True,23,True,[]
+enhance [role=writer]: Write an alternative sentence using the same words. || She rode her bicycle to school.,"Write an alternative sentence using the same words.
+She rode her bicycle to school.
+
+Guidelines:
+- Keep the target reader in mind.
+- Organise it with a clear structure.
+- Keep the length appropriate for the format.",writer,True,29,True,[]
+enhance [role=developer]: How would I implement a simultaneous localization and mapping(SLAM) algorithm in Python?,"How would I implement a simultaneous localization and mapping(SLAM) algorithm in Python?
+
+Guidelines:
+- Add short tests that show the code works.
+- Handle edge cases and invalid input.
+- Include error handling.",developer,True,26,True,[]
+enhance [role=writer]: John went to the movies. He bought some popcorn. He sat down in his seat. || Re-arrange this story in chronological order.,"John went to the movies. He bought some popcorn. He sat down in his seat.
+Rearrange this story in chronological order.
+
+Guidelines:
+- Use a clear structure and a strong opening.
+- Aim for a sensible length for this kind of piece.
+- Make the intended audience clear.",writer,True,31,True,[]
+enhance [role=developer]: Generate 3 potential domains for a travel website,Generate 3 potential domains for a travel website.,developer,True,1,True,[]
+enhance [role=student]: Why do mynas act aggressively when interacting with other bird species?,"Why do mynas act aggressively when interacting with other bird species?
+
+Guidelines:
+- Assume a beginner audience.
+- Close with a brief summary.
+- Add a clear example.",student,True,22,True,[]
+"enhance [role=developer]: A dataset containing a list of orders (order number, product, quantity, and price) in the past month. Calculate the average order value for the past month.","A dataset containing a list of orders (order number, product number, quantity, and price) in the past month. Calculate the average order value for the past month.",developer,True,1,True,[]
+"enhance [role=business]: Given a customer complaint, explain how you would resolve the issue. || Customer: The product is not working as expected.","Given a customer complaint about the product not working as expected, explain how you would resolve the issue.
+Customer: The product is not working as expected.
+
+Guidelines:
+- Highlight key figures and deadlines where relevant.
+- Include actionable next steps.
+- Lead with a brief executive summary.",business,True,33,True,[]
+enhance [role=student]: is it possible to make ice cream without an ice cream maker?,"Is it possible to make ice cream without an ice cream maker?
+
+Guidelines:
+- Assume a beginner audience.
+- Close with a brief summary.
+- Add a clear example.",student,True,22,True,[]
+"enhance [role=writer]: help me tune the grammar: the LLM serving area is facinating. This is what the infrastructure teams should actually pay attention for, instead of just cutting off machines to save cost.","Help me tune the grammar: the LLM serving area is facinating. This is what the infrastructure teams should actually pay attention for, instead of cutting off machines to save cost.
+
+Guidelines:
+- Use a tone that fits the purpose and keep it consistent.
+- Keep the target reader in mind.
+- Organise it with a clear structure.",writer,True,32,True,[]
+enhance [role=developer]: What are the differences between Linux and OpenBSD?,"What are the key differences between Linux and OpenBSD?
+
+Guidelines:
+- Include a few test cases.
+- Handle edge cases and invalid input.
+- Include error handling.",developer,False,24,True,[]
+enhance [role=general]: What are some nice dark beers that are affordable?,"What are some nice dark beers that are affordable?
+
+Guidelines:
+- If anything is unclear, state your assumptions.
+- Organise the answer with short headings or bullet points where they help.
+- Stay focused on what was asked.",general,False,36,True,[]
+enhance [role=researcher]: Summarize the novel 'Pride and Prejudice' in three sentences.,"Summarize the novel 'Pride and Prejudice' in three sentences, providing a clear and coherent summary.
+
+Guidelines:
+- Note where the evidence is limited.
+- Keep to facts that can be checked.
+- Cite sources where possible.",researcher,True,34,True,[]
+"enhance [role=writer]: 5 very specific, creative and crazy challenges focused on nightlife to try on a solo japan trip to work on social anxiety:","Please provide a list of specific, creative, and unique challenges focused on nightlife in Japan that can help individuals work on social anxiety.
+
+Guidelines:
+- Organise it with a clear structure.
+- Keep the length appropriate for the format.
+- Keep the target reader in mind.",writer,False,31,True,['number_preservation']
+"enhance [role=writer]: You come to a room in the maze with two doors. One leads to treasure, the other to certain death. Each door is guarded by an armored knight. One of the knights always tells the truth and the other always lies, but you do not know which is which. What single question would you ask a guard, in order to determine which door has the treasure behind it?","You come to a room in the maze with two doors. One leads to treasure, the other to certain death. Each door is guarded by an armored knight. One of the knights always tells the truth and the other always lies, but you do not know which is which. What single question would you ask a guard, in order to determine which door has the treasure behind it?
+
+Guidelines:
+- Use a clear structure and a strong opening.
+- Aim for a sensible length for this kind of piece.
+- Keep the target reader in mind.",writer,True,33,True,[]
+"enhance [role=general]: What are the best cosmetic supplies for beauty care, hygiene, and staying healthy?","What are the best cosmetic supplies for beauty care, hygiene, and staying healthy?
+
+Guidelines:
+- If anything is unclear, state your assumptions.
+- Organise the answer with short headings or bullet points where they help.
+- Stay focused on what was asked.",general,False,36,True,[]

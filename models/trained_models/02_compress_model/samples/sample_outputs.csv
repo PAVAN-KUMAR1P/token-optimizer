@@ -1,0 +1,33 @@
+input,target,final,accepted,final_reduction,top1_ok,top1_fails
+compress [level=medium] [role=researcher]: Provide bulleted list of the years mentioned and what happened in that year in the format {Year}--{What happened},"Bulleted list: for each year mentioned, {Year}--{What happened}.","Bulleted list of years mentioned and what happened in that year, format Year--What happened",True,0.24,True,[]
+compress [level=strong] [role=student]: What is the difference between a piano and a harpsichord?,Difference between piano and harpsichord?,Piano vs harpsichord difference?,True,0.3571428571428571,True,[]
+compress [level=medium] [role=general]: What are five creative ways to use paper?,Five creative ways to use paper.,Five creative uses for paper?,True,0.33333333333333337,True,[]
+compress [level=light] [role=writer]: Imagine you're seeing colors for the first time. Explain what you see and how you feel.,Imagine seeing colors for the first time. Describe what you see and how you feel.,Imagine you're seeing colors for the first time. Explain what you see and how you feel.,False,0.0,True,[]
+"compress [level=medium] [role=researcher]: From the passage, note down the components of Mortgage.","From the passage, list mortgage components.","From passage, list mortgage components.",True,0.36363636363636365,True,[]
+"compress [level=medium] [role=researcher]: Given this paragraph, what are the two Kingdoms that used Bangkok as their capital city.","From this paragraph, name the two kingdoms with Bangkok as capital.","From this paragraph, which two Kingdoms used Bangkok as capital?",True,0.2777777777777778,True,[]
+"compress [level=medium] [role=general]: are the following musical instruments or not?
+typewriter
+computer
+guitar
+violin
+flute
+bedsheets
+bat
+ball
+piano
+harmonium
+tabla
+blinds","Are these musical instruments: typewriter, computer, guitar, violin, flute, bedsheets, bat, ball, piano, harmonium, tabla, blinds?",are these musical instruments: typewriter computer guitar violin flute bedsheets bat ball piano harmonium tabla blinds,True,0.5,True,[]
+compress [level=medium] [role=researcher]: What is Armin van Buuren known for?,Armin van Buuren known for?,Armin van Buuren famous for?,True,0.19999999999999996,True,[]
+"compress [level=strong] [role=writer]: What are your views on the ""First Principles"" by ""Thomas E. Ricks""",Your views on First Principles by Thomas E. Ricks.,Your views on the First Principles by Thomas E. Ricks,True,0.33333333333333337,True,[]
+compress [level=medium] [role=researcher]: Please provide a brief history of coffee,Brief history of coffee.,Brief history of coffee,True,0.4285714285714286,True,[]
+compress [level=medium] [role=researcher]: Give me a comma separated list of nicknames given to Dan Campbell and who gave him the nickname,Comma-separated list of Dan Campbell nicknames and who gave them.,Comma-separated Dan Campbell nicknames and his nickname.,True,0.42105263157894735,True,[]
+compress [level=medium] [role=researcher]: What does W stand for in the name W. Rex Black?,What does W stand for in W. Rex Black?,W stands for W. Rex Black's name?,True,0.23076923076923073,True,[]
+compress [level=medium] [role=researcher]: For what is known as Transphonologization?,What is transphonologization?,Transphonologization?,True,0.5,True,[]
+compress [level=light] [role=writer]: How can I thicken my soup recipe?,How to thicken my soup recipe?,How to thicken soup recipe?,True,0.2222222222222222,True,[]
+compress [level=medium] [role=general]: Name the seven Alpine countries from West to East.,List seven Alpine countries west to east.,Name seven Alpine countries West to East.,True,0.19999999999999996,True,[]
+compress [level=strong] [role=student]: What does the term March Madness refer to in college basketball?,What is March Madness in college basketball?,Define March Madness in college basketball.,True,0.41666666666666663,True,[]
+"compress [level=medium] [role=business]: Given a reference text about Sourcefire, what company acquired it and how much was it acquired for?",From a Sourcefire reference text: which company acquired it and for how much?,"From Sourcefire reference text, which company acquired it and how much was it acquired?",True,0.15000000000000002,True,[]
+compress [level=light] [role=student]: What are the different kind of hits in baseball?,What are the types of hits in baseball?,What are different baseball hits?,True,0.4,True,[]
+compress [level=medium] [role=student]: Do dogs have a third eye?,Dogs third eye?,Do dogs have a third eye?,False,0.0,True,[]
+compress [level=light] [role=researcher]: When did Porsche stop producing air-cooled engines in the 911?,When did Porsche stop producing air-cooled 911 engines?,When did Porsche stop producing air-cooled 911 engines?,True,0.1428571428571429,True,[]

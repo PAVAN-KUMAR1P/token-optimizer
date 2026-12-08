@@ -1,0 +1,13 @@
+,,prompts,accepted_rate,mean_token_change_accepted,mean_reduction_accepted,mean_reduction_all,top1_pass_rate,ms_per_prompt_gpu
+Balanced,bpo_test,151.0,0.8344,-2.7619,0.1599,0.1335,0.9272,1286.0549
+Balanced,phase11_40,40.0,0.875,-5.4,0.1133,0.0991,0.9,1286.0549
+Balanced,wildchat2k,200.0,0.785,-3.6624,0.1351,0.106,0.88,1286.0549
+Model A (current),bpo_test,151.0,0.5364,-4.7531,0.2776,0.1489,0.9073,542.7537
+Model A (current),phase11_40,40.0,0.25,-9.2,0.2305,0.0576,0.7,542.7537
+Model A (current),wildchat2k,200.0,0.49,-7.4388,0.2545,0.1247,0.85,542.7537
+Performance,bpo_test,151.0,0.4636,21.6143,-0.946,-0.4385,0.9536,1890.882
+Performance,phase11_40,40.0,0.95,20.8421,-0.51,-0.4845,0.95,1890.882
+Performance,wildchat2k,200.0,0.675,24.163,-0.8983,-0.6064,0.915,1890.882
+Token-efficient,bpo_test,151.0,0.7417,-5.375,0.3283,0.2435,0.8411,738.2979
+Token-efficient,phase11_40,40.0,0.575,-13.5217,0.2663,0.1531,0.875,738.2979
+Token-efficient,wildchat2k,200.0,0.6,-7.3,0.3143,0.1886,0.815,738.2979

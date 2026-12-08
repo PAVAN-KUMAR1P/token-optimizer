@@ -1,0 +1,10 @@
+,precision,recall,f1-score,support
+developer,0.302,0.481,0.371,27.0
+student,0.429,0.209,0.281,43.0
+writer,0.526,0.476,0.5,63.0
+researcher,0.065,0.143,0.089,14.0
+business,0.3,0.429,0.353,14.0
+general,0.393,0.282,0.328,39.0
+accuracy,0.355,0.355,0.355,0.355
+macro avg,0.336,0.337,0.32,200.0
+weighted avg,0.401,0.355,0.363,200.0

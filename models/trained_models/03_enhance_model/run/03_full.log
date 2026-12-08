@@ -1,0 +1,303 @@
+C:\Users\Pavan Kumar P\.venvs\aiml\Lib\site-packages\nbformat\validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+C:\Users\Pavan Kumar P\.venvs\aiml\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[18:52:59] cell 3: # Packages not always present on Kaggle. torch and transformers are al
+   Note: you may need to restart the kernel to use updated packages.
+   
+[18:53:03] cell 4: NOTEBOOK = "03_enhance_model"
+   Repo:     C:\Users\Pavan Kumar P\OneDrive\Desktop\aiml
+   GPU mem:  8.5 GB | precision bf16 | micro-batch 4 x accum 4
+   Notebook: 03_enhance_model
+   Output:   C:\Users\Pavan Kumar P\tepo_work\03_enhance_model
+   Device:   xpu (Intel(R) Arc(TM) Graphics)
+   Inputs:   ['C:\\Users\\Pavan Kumar P\\OneDrive\\Desktop\\aiml\\backend\\app\\services', 'C:\\Users\\Pavan Kumar P\\OneDrive\\Desktop\\aiml\\backend\\eval', 'C:\\Users\\Pavan Kumar P\\OneDrive\\Desktop\\aiml\\data\\processed', 'C:\\Users\\Pavan Kumar P\\OneDrive\\Desktop\\aiml\\trained_prompt_optimizer', 'C:\\Users\\Pavan Kumar P\\tepo_work']
+   
+[18:53:57] cell 5: # ---------- finding inputs ----------
+   Token counter: tiktoken cl100k_base
+   
+[18:53:57] cell 6: # Your own 9-check validator, from the private 'tepo-assets' Kaggle da
+   Validator ready: (True, [])
+   
+[18:53:57] cell 7: # ---------- roles ----------
+[18:53:57] cell 8: # Role tags come from the persona classifier trained in notebook 01
+   Role source: classifier
+   
+[18:53:57] cell 10: SMOKE_TEST = False          # True = quick 500-row check (~5 min)
+   line-break marker: '||'
+   
+[18:53:59] cell 11: # Role guidelines: each slot has 3 wordings (so the model learns the i
+   {'developer': 15, 'student': 12, 'writer': 12, 'researcher': 12, 'business': 12, 'general': 9}
+   
+[18:53:59] cell 13: SAFETY_RE = re.compile(r"\b(ethical|unethical|harmful|harm|illegal|res
+   Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+   
+   [downloaded] THUDM/BPO/train.json
+   
+   val.json:   0%|          | 0.00/527k [00:00<?, ?B/s]
+   [downloaded] THUDM/BPO/val.json
+   
+   test.json:   0%|          | 0.00/286k [00:00<?, ?B/s]
+   [downloaded] THUDM/BPO/test.json
+   BPO loaded (train + val + test)                14,395 rows  (+0)
+   drop empty                                     14,395 rows  (+0)
+   drop unchanged pairs                           13,402 rows  (-993)
+   English / ASCII ≥ 95%                          13,320 rows  (-82)
+   
+   drop added safety wording                      12,787 rows  (-533)
+   
+   [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (653 > 512). Running this sequence through the model will result in indexing errors
+   
+   prompt fits 256 T5 tokens                      12,690 rows  (-97)
+   drop duplicate prompts                         12,671 rows  (-19)
+   
+   improved prompt keeps every instruction (validator)   9,964 rows  (-2,707)
+   {'train': 9621, 'validation': 203, 'test': 140}
+   
+[18:54:20] cell 15: labels, confs = assign_roles(bpo.prompt.tolist())
+   Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+   Batches:   0%|          | 0/39 [00:00<?, ?it/s]
+   + cross-role copies + constraint augmentation  12,426 rows  (+2,462)
+   
+   final targets pass the validator               12,422 rows  (-4)
+   
+   target fits 384 T5 tokens                      12,417 rows  (-5)
+   cap 3000 training rows per role                12,417 rows  (+0)
+   
+[18:55:03] cell 17: md("## Data report")
+   <IPython.core.display.Markdown object>
+   <IPython.core.display.Markdown object>
+    target fits 384 T5 tokens  12417      -5   
+   11                      cap 3000 training rows per role  12417       0   
+   
+                                 note  
+   0                                   
+   1                                   
+   2                                   
+   3                                   
+   4                                   
+   5                                   
+   6                                   
+   7                              15s  
+   8   1500 cross-role, 962 augmented  
+   9                                   
+   10                                  
+   11                                  
+   <IPython.core.display.Markdown object>
+                                  check  pairs dropped
+   0           requirement_preservation           1183
+   1                number_preservation            716
+   2                intent_preservation            695
+   3        technical_term_preservation            646
+   4  negative_instruction_preservation            443
+   5            constraint_preservation            420
+   6         output_format_preservation            114
+   7        tone_and_style_preservation            111
+   <IPython.core.display.Markdown object>
+   split           test  train  validation    All
+   source                                        
+   bpo              140   9618         203   9961
+   bpo_xrole          0   1499           0   1499
+   constraint_aug     0    957           0    957
+   All              140  12074         203  12417
+   <IPython.core.display.Markdown object>
+            role  training rows
+   0   developer           2443
+   1     student           2129
+   2      writer           2842
+   3  researcher           1623
+   4    business           1030
+   5     general           2007
+   <Figure size 1430x880 with 4 Axes>
+   <IPython.core.display.Markdown object>
+                  Finish with a brief recap.   
+   22                                               Give a short worked example.   
+   23                                                   Explain it step by step.   
+   24          Use headings or bullet points where they make the answer clearer.   
+   
+       count  
+   0     785  
+   1     765  
+   2     762  
+   3     762  
+   4     760  
+   5     752  
+   6     740  
+   7     734  
+   8     721  
+   9     689  
+   10    669  
+   11    666  
+   12    661  
+   13    652  
+   14    633  
+   15    572  
+   16    564  
+   17    558  
+   18    557  
+   19    552  
+   20    550  
+   21    548  
+   22    545  
+   23    544  
+   24    541  
+   <IPython.core.display.Markdown object>
+    Answer in 3 short paragraphs. || || Guidelines: || - Match the length to the format. ||...  
+   8294   Where does the tradition of wedding rings originate from? Provide detailed information about this. || || Guidelines: || - Close with a brief summary. || - A...  
+   1747   Please provide your name, email address, phone number, and message on the form at <website URL>. || Name: Tom || Email: Tom@example.com || Phone: 12345678 |...  
+   4685   Please provide examples of words that are five letters in length and do not use the same letter twice. || || Guidelines: || - State any assumptions you make...  
+[18:55:09] cell 19: from transformers import (AutoTokenizer, AutoModelForSeq2SeqLM, DataCo
+   Map:   0%|          | 0/12074 [00:00<?, ? examples/s]
+   Map:   0%|          | 0/203 [00:00<?, ? examples/s]
+   train 12,074 rows · validation 203 rows · epochs 3
+   
+   Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]
+   [transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+   
+   google/flan-t5-base: 247.6M parameters
+   Not supported by this transformers version (skipped): ['group_by_length']
+   
+   [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+   
+   <IPython.core.display.HTML object>
+   Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+   Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+   Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+   {'seconds': 7719.8, 'steps': 2265, 'epochs': 3, 'sec_per_step': 3.408, 'peak_gpu_gb': nan, 'train_rows': 12074, 'val_rows': 203, 'params_m': 247.6, 'smoke_test': False, 'gpu': 'Intel(R) Arc(TM) Graphics'}
+   
+[21:03:57] cell 20: hist = pd.DataFrame(trainer.state.log_history)
+   <IPython.core.display.Markdown object>
+   <Figure size 1320x440 with 2 Axes>
+   <IPython.core.display.Markdown object>
+      epoch  step  eval_loss
+   0    1.0   755   0.709108
+   1    2.0  1510   0.717483
+   2    3.0  2265   0.738041
+   <IPython.core.display.Markdown object>
+      seconds  steps  epochs  sec_per_step  peak_gpu_gb  train_rows  val_rows  \
+   0   7719.8   2265       3         3.408          NaN       12074       203   
+   
+      params_m  smoke_test                        gpu  
+   0     247.6       False  Intel(R) Arc(TM) Graphics  
+[21:03:57] cell 22: from rouge_score import rouge_scorer
+[21:03:58] cell 23: from sentence_transformers import SentenceTransformer
+   Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+   Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]
+   [transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+   
+   {'epoch': 1, 'checkpoint': 'checkpoint-755', 'pass_rate': np.float64(0.94), 'role_compliance': np.float64(0.99), 'rougeL': np.float64(0.517626939315298), 'mean_tokens_added': np.float64(27.11), 'score': np.float64(0.8891440408972946)}
+   
+   Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]
+   [transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+   
+   {'epoch': 2, 'checkpoint': 'checkpoint-1510', 'pass_rate': np.float64(0.965), 'role_compliance': np.float64(1.0), 'rougeL': np.float64(0.525034986401412), 'mean_tokens_added': np.float64(26.285), 'score': np.float64(0.9077552479602118)}
+   
+   Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]
+   [transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+   
+   {'epoch': 3, 'checkpoint': 'checkpoint-2265', 'pass_rate': np.float64(0.935), 'role_compliance': np.float64(1.0), 'rougeL': np.float64(0.5133853202378448), 'mean_tokens_added': np.float64(27.67), 'score': np.float64(0.8880077980356768)}
+   
+   <IPython.core.display.Markdown object>
+      epoch       checkpoint  pass_rate  role_compliance  rougeL  \
+   0      1   checkpoint-755      0.940             0.99  0.5176   
+   1      2  checkpoint-1510      0.965             1.00  0.5250   
+   2      3  checkpoint-2265      0.935             1.00  0.5134   
+   
+      mean_tokens_added   score  
+   0             27.110  0.8891  
+   1             26.285  0.9078  
+   2             27.670  0.8880  
+   <Figure size 880x440 with 2 Axes>
+   Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]
+   [transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+   
+   Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+[21:11:04] cell 25: md("## Evaluation report")
+   <IPython.core.display.Markdown object>
+   <IPython.core.display.Markdown object>
+   <IPython.core.display.Markdown object>
+   nt     16.0         0.4375          0.9375              1.0   
+   writer      36.0         0.4167          0.9722              1.0   
+   
+               mean_tokens_added  median_growth  rougeL  similarity  
+   business              27.8000         2.4211  0.5465      0.9637  
+   developer              7.8148         1.0294  0.5979      0.9864  
+   general               37.2273         3.7088  0.5119      0.9609  
+   researcher            28.7083         2.5667  0.5012      0.9606  
+   student               22.8750         3.0583  0.5116      0.9690  
+   writer                31.6389         3.3205  0.5378      0.9685  
+   <IPython.core.display.Markdown object>
+         rows  accepted_rate  validator_pass  role_compliance  mean_tokens_added  \
+   bpo  140.0         0.5429          0.9714              1.0            26.0071   
+   
+        median_growth  rougeL  similarity  
+   bpo         2.6923   0.537      0.9689  
+   <Figure size 1870x495 with 4 Axes>
+[21:12:34] cell 27: demo = res.sort_values("tokens_in").iloc[[len(res) // 4, len(res) // 2
+   <IPython.core.display.Markdown object>
+   ighlight key figures and deadlines where relev...   
+   17  Predict the housing prices of the following cities.\nBuffalo, NY\nRaleigh, NC\nOakland, CA\n\nGuidelines:\n- If anything is unclear, state your assumptions....   
+   
+      roles_detected  
+   0       developer  
+   1         student  
+   2          writer  
+   3      researcher  
+   4        business  
+   5         general  
+   6                  
+   7         student  
+   8          writer  
+   9      researcher  
+   10       business  
+   11        general  
+   12                 
+   13        student  
+   14         writer  
+   15     researcher  
+   16       business  
+   17        general  
+[21:12:42] cell 29: show = ["input", "output", "role", "accepted", "tokens_added", "role_c
+   <IPython.core.display.Markdown object>
+   
+   108     False            36  
+   67       True            37  
+   31      False            37  
+   119      True            23  
+   42       True            23  
+   12       True            29  
+   81       True            26  
+   69       True            31  
+   104      True             1  
+   109      True            22  
+   113      True             1  
+   56       True            33  
+   66       True            22  
+   19       True            32  
+   132     False            24  
+   78      False            36  
+   11       True            34  
+   27      False            31  
+   127      True            33  
+   110     False            36  
+   <IPython.core.display.Markdown object>
+                                                 []  
+   110                                               []  
+   71                                                []  
+   0                                                 []  
+   18                                                []  
+   2                                                 []  
+   53                                                []  
+   17                                                []  
+   7                                                 []  
+   128                                               []  
+   132                                               []  
+   <IPython.core.display.Markdown object>
+[21:12:42] cell 31: tepo_config = {"task": "enhance", "input_format": "enhance [role=<role
+   Wrote C:\Users\Pavan Kumar P\tepo_work\03_enhance_model\report.md
+   
+   Wrote C:\Users\Pavan Kumar P\tepo_work\03_enhance_model.zip (920.2 MB). Download it from the Output tab.
+   
+   'C:\\Users\\Pavan Kumar P\\tepo_work\\03_enhance_model.zip'
+DONE in 140.3 min -> C:\Users\Pavan Kumar P\tepo_work\runs\03_enhance_model_laptop.executed.ipynb

@@ -1,0 +1,9 @@
+check,pairs dropped
+requirement_preservation,1183
+number_preservation,716
+intent_preservation,695
+technical_term_preservation,646
+negative_instruction_preservation,443
+constraint_preservation,420
+output_format_preservation,114
+tone_and_style_preservation,111

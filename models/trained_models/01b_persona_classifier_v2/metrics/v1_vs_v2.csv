@@ -1,0 +1,3 @@
+model,accuracy,macro_f1
+v1 (mapped labels),0.355,0.32
+v2 (hand labels),0.54,0.488

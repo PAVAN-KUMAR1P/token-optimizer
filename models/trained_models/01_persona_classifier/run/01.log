@@ -1,0 +1,229 @@
+C:\Users\Pavan Kumar P\.venvs\aiml\Lib\site-packages\nbformat\validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+C:\Users\Pavan Kumar P\.venvs\aiml\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[16:26:08] cell 3: # Packages not always present on Kaggle. torch and transformers are al
+   Note: you may need to restart the kernel to use updated packages.
+   
+[16:26:24] cell 4: NOTEBOOK = "01_persona_classifier"
+   Repo:     C:\Users\Pavan Kumar P\OneDrive\Desktop\aiml
+   GPU mem:  8.5 GB | precision bf16 | micro-batch 4 x accum 4
+   Notebook: 01_persona_classifier
+   Output:   C:\Users\Pavan Kumar P\tepo_work\01_persona_classifier
+   Device:   xpu (Intel(R) Arc(TM) Graphics)
+   Inputs:   ['C:\\Users\\Pavan Kumar P\\OneDrive\\Desktop\\aiml\\backend\\app\\services', 'C:\\Users\\Pavan Kumar P\\OneDrive\\Desktop\\aiml\\backend\\eval', 'C:\\Users\\Pavan Kumar P\\OneDrive\\Desktop\\aiml\\data\\processed', 'C:\\Users\\Pavan Kumar P\\OneDrive\\Desktop\\aiml\\trained_prompt_optimizer', 'C:\\Users\\Pavan Kumar P\\tepo_work']
+   
+[16:26:34] cell 5: # ---------- finding inputs ----------
+   Token counter: tiktoken cl100k_base
+   
+[16:26:34] cell 6: # ---------- roles ----------
+[16:26:34] cell 8: EMBED_MODEL = os.environ.get("TEPO_EMBED_MODEL", "sentence-transformer
+[16:26:35] cell 10: DOLLY_MAP = {
+   Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+   
+   databricks-dolly-15k.jsonl: reconstructing file:   0%|          |  0.00B / 13.1MB            
+   databricks-dolly-15k.jsonl: downloading bytes:           |  0.00B            
+   [downloaded] databricks/databricks-dolly-15k/databricks-dolly-15k.jsonl
+   
+   Dolly-15k loaded                               15,011 rows  (+0)
+   drop empty instructions                        15,011 rows  (+0)
+   drop duplicate instructions                    14,779 rows  (-232)
+   
+   <IPython.core.display.Markdown object>
+      43        0           0     2017   
+   information_extraction        11         23        0        1438        0   
+   open_qa                       52         62        0           0     3575   
+   summarization                 22         10        0        1148        0   
+   
+   label                   writer  
+   category                        
+   brainstorming                0  
+   classification               0  
+   closed_qa                    0  
+   creative_writing           650  
+   general_qa                   0  
+   information_extraction       0  
+   open_qa                      0  
+   summarization                0  
+[16:26:54] cell 12: bpo = pd.read_json(hf_file("THUDM/BPO", "train.json", hint="bpo"))
+   train.json: reconstructing file:   0%|          |  0.00B / 23.6MB            
+   train.json: downloading bytes:           |  0.00B            
+   [downloaded] THUDM/BPO/train.json
+   
+   + BPO code prompts                             16,074 rows  (+1,295)
+   cap 3000 per role                              11,420 rows  (-4,654)
+   
+[16:27:14] cell 14: STEM_TOPICS = {"math", "science_other", "biology", "physics", "chemist
+   wildchat1880.jsonl:   0%|          | 0.00/531k [00:00<?, ?B/s]
+   [downloaded] dpaleka/WildChat-2k-TypeTopic/wildchat1880.jsonl
+   
+   <IPython.core.display.Markdown object>
+                     0          3      114           0        0       6
+   messaging                0          1        0           0        0      83
+   planning_design         66          2        0           0        0       0
+   problem_solving          0         14       32           0       77       0
+   rewriting                0          0        0           0        0     115
+   roleplay                 0          4        0           0        0      40
+   summarization            0          0        0          46        0       5
+   translation              0          0       52           0        0       0
+[16:27:16] cell 16: md("## Data report")
+   <IPython.core.display.Markdown object>
+   <IPython.core.display.Markdown object>
+                             step   rows  change                    note
+   0             Dolly-15k loaded  15011       0                        
+   1      drop empty instructions  15011       0                        
+   2  drop duplicate instructions  14779    -232                        
+   3           + BPO code prompts  16074    1295  1295 developer prompts
+   4            cap 3000 per role  11420   -4654                        
+   <IPython.core.display.Markdown object>
+   split       test_in_domain  test_wildchat  train  validation
+   label                                                       
+   developer              151            194   1210         151
+   student                300            667   2400         300
+   writer                  65            569    520          65
+   researcher             300            151   2400         300
+   business                26            101    206          26
+   general                300            198   2400         300
+   <Figure size 1430x440 with 2 Axes>
+   <IPython.core.display.Markdown object>
+                                      What is the meaning of "Nnedi" in Nnedi Okarafor's name?  
+   15146                                                                                                     How can I extract a python dict from an escaped text stringﬂ  
+   5845                                                                                                            Give me six story ideas for writing a children's book.  
+   0                                                                                                                           When did Virgin Australia start operating?  
+[16:27:18] cell 18: from sentence_transformers import SentenceTransformer
+   Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+   Batches:   0%|          | 0/36 [00:00<?, ?it/s]
+   Batches:   0%|          | 0/5 [00:00<?, ?it/s]
+   Batches:   0%|          | 0/5 [00:00<?, ?it/s]
+   Batches:   0%|          | 0/8 [00:00<?, ?it/s]
+   embedded 13,300 prompts in 19.1s
+   
+[16:27:42] cell 20: from sklearn.linear_model import LogisticRegression
+   <IPython.core.display.Markdown object>
+   <IPython.core.display.Markdown object>
+         C  val_accuracy  val_macro_f1
+   0  0.25      0.694396      0.656166
+   1  0.50      0.697898      0.658851
+   2  1.00      0.701401      0.664402
+   3  2.00      0.704028      0.665352
+   4  4.00      0.697023      0.661476
+   5  8.00      0.706655      0.671073
+   <Figure size 660x385 with 1 Axes>
+[16:32:37] cell 22: def predict(X, threshold):
+   <IPython.core.display.Markdown object>
+   pt
+   0        0.20  0.671073  0.706655    1.000000
+   1        0.25  0.671073  0.706655    1.000000
+   2        0.30  0.671001  0.706655    0.996497
+   3        0.35  0.673105  0.706655    0.988616
+   4        0.40  0.672097  0.699650    0.952715
+   5        0.45  0.673033  0.693520    0.909807
+   6        0.50  0.660023  0.668126    0.841506
+   7        0.55  0.639171  0.638354    0.760070
+   8        0.60  0.627724  0.619089    0.688266
+   9        0.65  0.611378  0.592820    0.618214
+   10       0.70  0.581676  0.562172    0.554291
+   11       0.75  0.551534  0.533275    0.486865
+   12       0.80  0.534894  0.512259    0.422942
+   <Figure size 660x385 with 1 Axes>
+   {'best_C': 8.0, 'threshold': 0.35, 'train_seconds': 291.32, 'embed_seconds': 19.1}
+   
+[16:32:38] cell 24: md("## Evaluation report")
+   <IPython.core.display.Markdown object>
+   <IPython.core.display.Markdown object>
+   <IPython.core.display.Markdown object>
+                 precision  recall  f1-score   support
+   developer         0.853   0.848     0.850   151.000
+   student           0.632   0.613     0.623   300.000
+   writer            0.411   0.600     0.488    65.000
+   researcher        0.755   0.667     0.708   300.000
+   business          0.467   0.808     0.592    26.000
+   general           0.780   0.770     0.775   300.000
+   accuracy          0.703   0.703     0.703     0.703
+   macro avg         0.650   0.718     0.673  1142.000
+   weighted avg      0.716   0.703     0.707  1142.000
+   <Figure size 682x550 with 2 Axes>
+   <IPython.core.display.Markdown object>
+   <IPython.core.display.Markdown object>
+                 precision  recall  f1-score   support
+   developer         0.313   0.639     0.420   194.000
+   student           0.694   0.231     0.346   667.000
+   writer            0.576   0.501     0.536   569.000
+   researcher        0.150   0.291     0.198   151.000
+   business          0.140   0.238     0.176   101.000
+   general           0.262   0.399     0.317   198.000
+   accuracy          0.378   0.378     0.378     0.378
+   macro avg         0.356   0.383     0.332  1880.000
+   weighted avg      0.500   0.378     0.387  1880.000
+   <Figure size 682x550 with 2 Axes>
+   <Figure size 770x385 with 1 Axes>
+   <IPython.core.display.Markdown object>
+                     rows  accuracy
+   type                            
+   knowledge_recall   351     0.348
+   creative           320     0.550
+   explanation        305     0.184
+   problem_solving    123     0.179
+   lists              123     0.537
+   rewriting          115     0.374
+   coding              93     0.817
+   analysis            86     0.279
+   messaging           84     0.524
+   planning_design     68     0.221
+   translation         52     0.115
+   summarization       51     0.471
+   roleplay            44     0.432
+   decision_making     37     0.297
+   evaluation          28     0.214
+   <IPython.core.display.Markdown object>
+        0.998  
+   1289     student   business       0.998  
+   1468     student   business       0.998  
+   1515      writer   business       0.997  
+   323   researcher   business       0.997  
+   1209     student     writer       0.997  
+   606      student   business       0.997  
+   1416     student  developer       0.997  
+   1166     student     writer       0.997  
+   207       writer   business       0.995  
+   85       student  developer       0.994  
+   473   researcher     writer       0.993  
+   4        student  developer       0.993  
+   94       general   business       0.991  
+   166      student  developer       0.991  
+   <IPython.core.display.Markdown object>
+[16:32:43] cell 26: import joblib, sklearn
+   Wrote C:\Users\Pavan Kumar P\tepo_work\01_persona_classifier\report.md
+   
+   n": 1142,
+       "test_in_domain": 1142,
+       "test_wildchat": 1880,
+       "per_role_train": {
+         "student": 2400,
+         "researcher": 2400,
+         "general": 2400,
+         "developer": 1210,
+         "writer": 520,
+         "business": 206
+       }
+     },
+     "training": {
+       "best_C": 8.0,
+       "threshold": 0.35,
+       "train_seconds": 291.32,
+       "embed_seconds": 19.1
+     },
+     "eval_test_in_domain": {
+       "accuracy": 0.7031523642732049,
+       "macro_f1": 0.6725589094176777,
+       "rows": 1142
+     },
+     "eval_test_wildchat": {
+       "accuracy": 0.3776595744680851,
+       "macro_f1": 0.3321200355040875,
+       "rows": 1880
+     }
+   }
+   
+DONE in 6.7 min -> C:\Users\Pavan Kumar P\tepo_work\runs\01_persona_classifier_laptop.executed.ipynb

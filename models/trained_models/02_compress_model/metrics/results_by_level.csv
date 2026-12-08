@@ -1,0 +1,4 @@
+,rows,accepted_rate,mean_reduction_accepted,mean_reduction_all,top1_pass_rate,top1_rougeL,top1_in_level_band
+light,278.0,0.8849,0.1577,0.1395,0.9712,0.836,0.9173
+medium,360.0,0.9278,0.2761,0.2561,0.9361,0.8211,0.8667
+strong,226.0,0.7655,0.4002,0.3063,0.7389,0.7928,0.9292

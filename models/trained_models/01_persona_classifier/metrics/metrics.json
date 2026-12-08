@@ -1,0 +1,45 @@
+{
+  "settings": {
+    "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "max_per_role": 3000,
+    "extra_code_prompts": 1500,
+    "c_grid": [
+      0.25,
+      0.5,
+      1,
+      2,
+      4,
+      8
+    ]
+  },
+  "data": {
+    "train": 9136,
+    "validation": 1142,
+    "test_in_domain": 1142,
+    "test_wildchat": 1880,
+    "per_role_train": {
+      "student": 2400,
+      "researcher": 2400,
+      "general": 2400,
+      "developer": 1210,
+      "writer": 520,
+      "business": 206
+    }
+  },
+  "training": {
+    "best_C": 8.0,
+    "threshold": 0.35,
+    "train_seconds": 291.32,
+    "embed_seconds": 19.1
+  },
+  "eval_test_in_domain": {
+    "accuracy": 0.7031523642732049,
+    "macro_f1": 0.6725589094176777,
+    "rows": 1142
+  },
+  "eval_test_wildchat": {
+    "accuracy": 0.3776595744680851,
+    "macro_f1": 0.3321200355040875,
+    "rows": 1880
+  }
+}

@@ -1,0 +1,307 @@
+metric,value
+auto_role_accuracy_wildchat,0.4
+targets_met,3
+targets_total,6
+settings.n_bpo,200
+settings.n_wildchat,200
+settings.mode_rules.Token-efficient.min_reduction,0.15
+settings.mode_rules.Token-efficient.sem,0.85
+settings.mode_rules.Balanced.min_saved_tokens,1
+settings.mode_rules.Balanced.sem,0.9
+settings.mode_rules.Performance.max_growth,3.0
+settings.mode_rules.Performance.sem,0.7
+settings.judge,False
+by_mode.Balanced.prompts,391.0
+by_mode.Balanced.accepted_rate,0.8031
+by_mode.Balanced.mean_token_change_accepted,-3.5191
+by_mode.Balanced.mean_reduction_accepted,0.1437
+by_mode.Balanced.mean_reduction_all,0.1154
+by_mode.Balanced.top1_pass_rate,0.8977
+by_mode.Balanced.ms_per_prompt_gpu,643.4395
+by_mode.Model A (current).prompts,391.0
+by_mode.Model A (current).accepted_rate,0.4834
+by_mode.Model A (current).mean_token_change_accepted,-6.381
+by_mode.Model A (current).mean_reduction_accepted,0.2632
+by_mode.Model A (current).mean_reduction_all,0.1272
+by_mode.Model A (current).top1_pass_rate,0.8568
+by_mode.Model A (current).ms_per_prompt_gpu,285.2724
+by_mode.Performance.prompts,391.0
+by_mode.Performance.accepted_rate,0.6317
+by_mode.Performance.mean_token_change_accepted,21.9838
+by_mode.Performance.mean_reduction_accepted,-0.8346
+by_mode.Performance.mean_reduction_all,-0.5272
+by_mode.Performance.top1_pass_rate,0.9361
+by_mode.Performance.ms_per_prompt_gpu,942.7796
+by_mode.Token-efficient.prompts,391.0
+by_mode.Token-efficient.accepted_rate,0.6573
+by_mode.Token-efficient.mean_token_change_accepted,-6.9844
+by_mode.Token-efficient.mean_reduction_accepted,0.3142
+by_mode.Token-efficient.mean_reduction_all,0.2065
+by_mode.Token-efficient.top1_pass_rate,0.8286
+by_mode.Token-efficient.ms_per_prompt_gpu,624.2606
+by_mode_set.Balanced | bpo_test.prompts,151.0
+by_mode_set.Balanced | bpo_test.accepted_rate,0.8212
+by_mode_set.Balanced | bpo_test.mean_token_change_accepted,-2.7903
+by_mode_set.Balanced | bpo_test.mean_reduction_accepted,0.1628
+by_mode_set.Balanced | bpo_test.mean_reduction_all,0.1337
+by_mode_set.Balanced | bpo_test.top1_pass_rate,0.9205
+by_mode_set.Balanced | bpo_test.ms_per_prompt_gpu,643.4395
+by_mode_set.Balanced | phase11_40.prompts,40.0
+by_mode_set.Balanced | phase11_40.accepted_rate,0.875
+by_mode_set.Balanced | phase11_40.mean_token_change_accepted,-5.4
+by_mode_set.Balanced | phase11_40.mean_reduction_accepted,0.1129
+by_mode_set.Balanced | phase11_40.mean_reduction_all,0.0988
+by_mode_set.Balanced | phase11_40.top1_pass_rate,0.9
+by_mode_set.Balanced | phase11_40.ms_per_prompt_gpu,643.4395
+by_mode_set.Balanced | wildchat2k.prompts,200.0
+by_mode_set.Balanced | wildchat2k.accepted_rate,0.775
+by_mode_set.Balanced | wildchat2k.mean_token_change_accepted,-3.6774
+by_mode_set.Balanced | wildchat2k.mean_reduction_accepted,0.1354
+by_mode_set.Balanced | wildchat2k.mean_reduction_all,0.1049
+by_mode_set.Balanced | wildchat2k.top1_pass_rate,0.88
+by_mode_set.Balanced | wildchat2k.ms_per_prompt_gpu,643.4395
+by_mode_set.Model A (current) | bpo_test.prompts,151.0
+by_mode_set.Model A (current) | bpo_test.accepted_rate,0.5364
+by_mode_set.Model A (current) | bpo_test.mean_token_change_accepted,-4.7531
+by_mode_set.Model A (current) | bpo_test.mean_reduction_accepted,0.2776
+by_mode_set.Model A (current) | bpo_test.mean_reduction_all,0.1489
+by_mode_set.Model A (current) | bpo_test.top1_pass_rate,0.9073
+by_mode_set.Model A (current) | bpo_test.ms_per_prompt_gpu,285.2724
+by_mode_set.Model A (current) | phase11_40.prompts,40.0
+by_mode_set.Model A (current) | phase11_40.accepted_rate,0.25
+by_mode_set.Model A (current) | phase11_40.mean_token_change_accepted,-9.2
+by_mode_set.Model A (current) | phase11_40.mean_reduction_accepted,0.2305
+by_mode_set.Model A (current) | phase11_40.mean_reduction_all,0.0576
+by_mode_set.Model A (current) | phase11_40.top1_pass_rate,0.7
+by_mode_set.Model A (current) | phase11_40.ms_per_prompt_gpu,285.2724
+by_mode_set.Model A (current) | wildchat2k.prompts,200.0
+by_mode_set.Model A (current) | wildchat2k.accepted_rate,0.49
+by_mode_set.Model A (current) | wildchat2k.mean_token_change_accepted,-7.4388
+by_mode_set.Model A (current) | wildchat2k.mean_reduction_accepted,0.2545
+by_mode_set.Model A (current) | wildchat2k.mean_reduction_all,0.1247
+by_mode_set.Model A (current) | wildchat2k.top1_pass_rate,0.85
+by_mode_set.Model A (current) | wildchat2k.ms_per_prompt_gpu,285.2724
+by_mode_set.Performance | bpo_test.prompts,151.0
+by_mode_set.Performance | bpo_test.accepted_rate,0.5099
+by_mode_set.Performance | bpo_test.mean_token_change_accepted,19.3377
+by_mode_set.Performance | bpo_test.mean_reduction_accepted,-0.8768
+by_mode_set.Performance | bpo_test.mean_reduction_all,-0.4471
+by_mode_set.Performance | bpo_test.top1_pass_rate,0.947
+by_mode_set.Performance | bpo_test.ms_per_prompt_gpu,942.7796
+by_mode_set.Performance | phase11_40.prompts,40.0
+by_mode_set.Performance | phase11_40.accepted_rate,0.95
+by_mode_set.Performance | phase11_40.mean_token_change_accepted,20.1579
+by_mode_set.Performance | phase11_40.mean_reduction_accepted,-0.4851
+by_mode_set.Performance | phase11_40.mean_reduction_all,-0.4608
+by_mode_set.Performance | phase11_40.top1_pass_rate,0.95
+by_mode_set.Performance | phase11_40.ms_per_prompt_gpu,942.7796
+by_mode_set.Performance | wildchat2k.prompts,200.0
+by_mode_set.Performance | wildchat2k.accepted_rate,0.66
+by_mode_set.Performance | wildchat2k.mean_token_change_accepted,24.053
+by_mode_set.Performance | wildchat2k.mean_reduction_accepted,-0.9106
+by_mode_set.Performance | wildchat2k.mean_reduction_all,-0.601
+by_mode_set.Performance | wildchat2k.top1_pass_rate,0.925
+by_mode_set.Performance | wildchat2k.ms_per_prompt_gpu,942.7796
+by_mode_set.Token-efficient | bpo_test.prompts,151.0
+by_mode_set.Token-efficient | bpo_test.accepted_rate,0.7351
+by_mode_set.Token-efficient | bpo_test.mean_token_change_accepted,-5.3964
+by_mode_set.Token-efficient | bpo_test.mean_reduction_accepted,0.3282
+by_mode_set.Token-efficient | bpo_test.mean_reduction_all,0.2413
+by_mode_set.Token-efficient | bpo_test.top1_pass_rate,0.8411
+by_mode_set.Token-efficient | bpo_test.ms_per_prompt_gpu,624.2606
+by_mode_set.Token-efficient | phase11_40.prompts,40.0
+by_mode_set.Token-efficient | phase11_40.accepted_rate,0.6
+by_mode_set.Token-efficient | phase11_40.mean_token_change_accepted,-13.2917
+by_mode_set.Token-efficient | phase11_40.mean_reduction_accepted,0.2631
+by_mode_set.Token-efficient | phase11_40.mean_reduction_all,0.1579
+by_mode_set.Token-efficient | phase11_40.top1_pass_rate,0.875
+by_mode_set.Token-efficient | phase11_40.ms_per_prompt_gpu,624.2606
+by_mode_set.Token-efficient | wildchat2k.prompts,200.0
+by_mode_set.Token-efficient | wildchat2k.accepted_rate,0.61
+by_mode_set.Token-efficient | wildchat2k.mean_token_change_accepted,-7.1885
+by_mode_set.Token-efficient | wildchat2k.mean_reduction_accepted,0.3114
+by_mode_set.Token-efficient | wildchat2k.mean_reduction_all,0.19
+by_mode_set.Token-efficient | wildchat2k.top1_pass_rate,0.81
+by_mode_set.Token-efficient | wildchat2k.ms_per_prompt_gpu,624.2606
+by_mode_role.Balanced | business.prompts,33.0
+by_mode_role.Balanced | business.accepted_rate,0.9091
+by_mode_role.Balanced | business.mean_token_change_accepted,-5.0333
+by_mode_role.Balanced | business.mean_reduction_accepted,0.1286
+by_mode_role.Balanced | business.mean_reduction_all,0.1169
+by_mode_role.Balanced | business.top1_pass_rate,0.8788
+by_mode_role.Balanced | business.ms_per_prompt_gpu,643.4395
+by_mode_role.Balanced | developer.prompts,89.0
+by_mode_role.Balanced | developer.accepted_rate,0.7865
+by_mode_role.Balanced | developer.mean_token_change_accepted,-3.7143
+by_mode_role.Balanced | developer.mean_reduction_accepted,0.1481
+by_mode_role.Balanced | developer.mean_reduction_all,0.1165
+by_mode_role.Balanced | developer.top1_pass_rate,0.8539
+by_mode_role.Balanced | developer.ms_per_prompt_gpu,643.4395
+by_mode_role.Balanced | general.prompts,63.0
+by_mode_role.Balanced | general.accepted_rate,0.6825
+by_mode_role.Balanced | general.mean_token_change_accepted,-2.9302
+by_mode_role.Balanced | general.mean_reduction_accepted,0.1487
+by_mode_role.Balanced | general.mean_reduction_all,0.1015
+by_mode_role.Balanced | general.top1_pass_rate,0.8889
+by_mode_role.Balanced | general.ms_per_prompt_gpu,643.4395
+by_mode_role.Balanced | researcher.prompts,50.0
+by_mode_role.Balanced | researcher.accepted_rate,0.94
+by_mode_role.Balanced | researcher.mean_token_change_accepted,-3.1489
+by_mode_role.Balanced | researcher.mean_reduction_accepted,0.1526
+by_mode_role.Balanced | researcher.mean_reduction_all,0.1435
+by_mode_role.Balanced | researcher.top1_pass_rate,0.96
+by_mode_role.Balanced | researcher.ms_per_prompt_gpu,643.4395
+by_mode_role.Balanced | student.prompts,49.0
+by_mode_role.Balanced | student.accepted_rate,0.7551
+by_mode_role.Balanced | student.mean_token_change_accepted,-2.4054
+by_mode_role.Balanced | student.mean_reduction_accepted,0.156
+by_mode_role.Balanced | student.mean_reduction_all,0.1178
+by_mode_role.Balanced | student.top1_pass_rate,0.8776
+by_mode_role.Balanced | student.ms_per_prompt_gpu,643.4395
+by_mode_role.Balanced | writer.prompts,107.0
+by_mode_role.Balanced | writer.accepted_rate,0.8131
+by_mode_role.Balanced | writer.mean_token_change_accepted,-3.8046
+by_mode_role.Balanced | writer.mean_reduction_accepted,0.1329
+by_mode_role.Balanced | writer.mean_reduction_all,0.108
+by_mode_role.Balanced | writer.top1_pass_rate,0.9252
+by_mode_role.Balanced | writer.ms_per_prompt_gpu,643.4395
+by_mode_role.Model A (current) | business.prompts,33.0
+by_mode_role.Model A (current) | business.accepted_rate,0.5152
+by_mode_role.Model A (current) | business.mean_token_change_accepted,-11.8235
+by_mode_role.Model A (current) | business.mean_reduction_accepted,0.2888
+by_mode_role.Model A (current) | business.mean_reduction_all,0.1488
+by_mode_role.Model A (current) | business.top1_pass_rate,0.7879
+by_mode_role.Model A (current) | business.ms_per_prompt_gpu,285.2724
+by_mode_role.Model A (current) | developer.prompts,89.0
+by_mode_role.Model A (current) | developer.accepted_rate,0.4607
+by_mode_role.Model A (current) | developer.mean_token_change_accepted,-7.3659
+by_mode_role.Model A (current) | developer.mean_reduction_accepted,0.262
+by_mode_role.Model A (current) | developer.mean_reduction_all,0.1207
+by_mode_role.Model A (current) | developer.top1_pass_rate,0.7753
+by_mode_role.Model A (current) | developer.ms_per_prompt_gpu,285.2724
+by_mode_role.Model A (current) | general.prompts,63.0
+by_mode_role.Model A (current) | general.accepted_rate,0.5079
+by_mode_role.Model A (current) | general.mean_token_change_accepted,-5.0312
+by_mode_role.Model A (current) | general.mean_reduction_accepted,0.2449
+by_mode_role.Model A (current) | general.mean_reduction_all,0.1244
+by_mode_role.Model A (current) | general.top1_pass_rate,0.9365
+by_mode_role.Model A (current) | general.ms_per_prompt_gpu,285.2724
+by_mode_role.Model A (current) | researcher.prompts,50.0
+by_mode_role.Model A (current) | researcher.accepted_rate,0.4
+by_mode_role.Model A (current) | researcher.mean_token_change_accepted,-4.05
+by_mode_role.Model A (current) | researcher.mean_reduction_accepted,0.3026
+by_mode_role.Model A (current) | researcher.mean_reduction_all,0.1211
+by_mode_role.Model A (current) | researcher.top1_pass_rate,0.84
+by_mode_role.Model A (current) | researcher.ms_per_prompt_gpu,285.2724
+by_mode_role.Model A (current) | student.prompts,49.0
+by_mode_role.Model A (current) | student.accepted_rate,0.5714
+by_mode_role.Model A (current) | student.mean_token_change_accepted,-4.8929
+by_mode_role.Model A (current) | student.mean_reduction_accepted,0.2617
+by_mode_role.Model A (current) | student.mean_reduction_all,0.1495
+by_mode_role.Model A (current) | student.top1_pass_rate,0.8776
+by_mode_role.Model A (current) | student.ms_per_prompt_gpu,285.2724
+by_mode_role.Model A (current) | writer.prompts,107.0
+by_mode_role.Model A (current) | writer.accepted_rate,0.4766
+by_mode_role.Model A (current) | writer.mean_token_change_accepted,-6.3529
+by_mode_role.Model A (current) | writer.mean_reduction_accepted,0.2524
+by_mode_role.Model A (current) | writer.mean_reduction_all,0.1203
+by_mode_role.Model A (current) | writer.top1_pass_rate,0.8972
+by_mode_role.Model A (current) | writer.ms_per_prompt_gpu,285.2724
+by_mode_role.Performance | business.prompts,33.0
+by_mode_role.Performance | business.accepted_rate,0.7879
+by_mode_role.Performance | business.mean_token_change_accepted,24.2692
+by_mode_role.Performance | business.mean_reduction_accepted,-0.7507
+by_mode_role.Performance | business.mean_reduction_all,-0.5914
+by_mode_role.Performance | business.top1_pass_rate,0.9697
+by_mode_role.Performance | business.ms_per_prompt_gpu,942.7796
+by_mode_role.Performance | developer.prompts,89.0
+by_mode_role.Performance | developer.accepted_rate,0.8652
+by_mode_role.Performance | developer.mean_token_change_accepted,8.4416
+by_mode_role.Performance | developer.mean_reduction_accepted,-0.3834
+by_mode_role.Performance | developer.mean_reduction_all,-0.3317
+by_mode_role.Performance | developer.top1_pass_rate,0.8989
+by_mode_role.Performance | developer.ms_per_prompt_gpu,942.7796
+by_mode_role.Performance | general.prompts,63.0
+by_mode_role.Performance | general.accepted_rate,0.4921
+by_mode_role.Performance | general.mean_token_change_accepted,33.2258
+by_mode_role.Performance | general.mean_reduction_accepted,-1.177
+by_mode_role.Performance | general.mean_reduction_all,-0.5791
+by_mode_role.Performance | general.top1_pass_rate,0.9841
+by_mode_role.Performance | general.ms_per_prompt_gpu,942.7796
+by_mode_role.Performance | researcher.prompts,50.0
+by_mode_role.Performance | researcher.accepted_rate,0.56
+by_mode_role.Performance | researcher.mean_token_change_accepted,26.1786
+by_mode_role.Performance | researcher.mean_reduction_accepted,-1.146
+by_mode_role.Performance | researcher.mean_reduction_all,-0.6417
+by_mode_role.Performance | researcher.top1_pass_rate,0.92
+by_mode_role.Performance | researcher.ms_per_prompt_gpu,942.7796
+by_mode_role.Performance | student.prompts,49.0
+by_mode_role.Performance | student.accepted_rate,0.449
+by_mode_role.Performance | student.mean_token_change_accepted,22.5455
+by_mode_role.Performance | student.mean_reduction_accepted,-1.3299
+by_mode_role.Performance | student.mean_reduction_all,-0.5971
+by_mode_role.Performance | student.top1_pass_rate,0.9592
+by_mode_role.Performance | student.ms_per_prompt_gpu,942.7796
+by_mode_role.Performance | writer.prompts,107.0
+by_mode_role.Performance | writer.accepted_rate,0.5888
+by_mode_role.Performance | writer.mean_token_change_accepted,30.0
+by_mode_role.Performance | writer.mean_reduction_accepted,-0.941
+by_mode_role.Performance | writer.mean_reduction_all,-0.554
+by_mode_role.Performance | writer.top1_pass_rate,0.9252
+by_mode_role.Performance | writer.ms_per_prompt_gpu,942.7796
+by_mode_role.Token-efficient | business.prompts,33.0
+by_mode_role.Token-efficient | business.accepted_rate,0.6364
+by_mode_role.Token-efficient | business.mean_token_change_accepted,-9.8095
+by_mode_role.Token-efficient | business.mean_reduction_accepted,0.322
+by_mode_role.Token-efficient | business.mean_reduction_all,0.2049
+by_mode_role.Token-efficient | business.top1_pass_rate,0.8485
+by_mode_role.Token-efficient | business.ms_per_prompt_gpu,624.2606
+by_mode_role.Token-efficient | developer.prompts,89.0
+by_mode_role.Token-efficient | developer.accepted_rate,0.573
+by_mode_role.Token-efficient | developer.mean_token_change_accepted,-8.6078
+by_mode_role.Token-efficient | developer.mean_reduction_accepted,0.3059
+by_mode_role.Token-efficient | developer.mean_reduction_all,0.1753
+by_mode_role.Token-efficient | developer.top1_pass_rate,0.7191
+by_mode_role.Token-efficient | developer.ms_per_prompt_gpu,624.2606
+by_mode_role.Token-efficient | general.prompts,63.0
+by_mode_role.Token-efficient | general.accepted_rate,0.6032
+by_mode_role.Token-efficient | general.mean_token_change_accepted,-5.3158
+by_mode_role.Token-efficient | general.mean_reduction_accepted,0.3072
+by_mode_role.Token-efficient | general.mean_reduction_all,0.1853
+by_mode_role.Token-efficient | general.top1_pass_rate,0.873
+by_mode_role.Token-efficient | general.ms_per_prompt_gpu,624.2606
+by_mode_role.Token-efficient | researcher.prompts,50.0
+by_mode_role.Token-efficient | researcher.accepted_rate,0.72
+by_mode_role.Token-efficient | researcher.mean_token_change_accepted,-5.6111
+by_mode_role.Token-efficient | researcher.mean_reduction_accepted,0.324
+by_mode_role.Token-efficient | researcher.mean_reduction_all,0.2333
+by_mode_role.Token-efficient | researcher.top1_pass_rate,0.88
+by_mode_role.Token-efficient | researcher.ms_per_prompt_gpu,624.2606
+by_mode_role.Token-efficient | student.prompts,49.0
+by_mode_role.Token-efficient | student.accepted_rate,0.8163
+by_mode_role.Token-efficient | student.mean_token_change_accepted,-4.95
+by_mode_role.Token-efficient | student.mean_reduction_accepted,0.3387
+by_mode_role.Token-efficient | student.mean_reduction_all,0.2765
+by_mode_role.Token-efficient | student.top1_pass_rate,0.8776
+by_mode_role.Token-efficient | student.ms_per_prompt_gpu,624.2606
+by_mode_role.Token-efficient | writer.prompts,107.0
+by_mode_role.Token-efficient | writer.accepted_rate,0.6636
+by_mode_role.Token-efficient | writer.mean_token_change_accepted,-7.7183
+by_mode_role.Token-efficient | writer.mean_reduction_accepted,0.3027
+by_mode_role.Token-efficient | writer.mean_reduction_all,0.2009
+by_mode_role.Token-efficient | writer.top1_pass_rate,0.8411
+by_mode_role.Token-efficient | writer.ms_per_prompt_gpu,624.2606
+vs_model_a.Token-efficient.accepted_rate,0.6573
+vs_model_a.Token-efficient.mean_reduction_accepted,0.3142
+vs_model_a.Token-efficient.mean_reduction_all,0.2065
+vs_model_a.Token-efficient.top1_pass_rate,0.8286
+vs_model_a.Model A (current).accepted_rate,0.4834
+vs_model_a.Model A (current).mean_reduction_accepted,0.2632
+vs_model_a.Model A (current).mean_reduction_all,0.1272
+vs_model_a.Model A (current).top1_pass_rate,0.8568
+cpu_latency_ms.Token-efficient.median_ms,505.0
+cpu_latency_ms.Token-efficient.p90_ms,1546.0
+cpu_latency_ms.Balanced.median_ms,619.0
+cpu_latency_ms.Balanced.p90_ms,1748.0
+cpu_latency_ms.Performance.median_ms,2213.0
+cpu_latency_ms.Performance.p90_ms,4138.0

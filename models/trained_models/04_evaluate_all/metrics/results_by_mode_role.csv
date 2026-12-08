@@ -1,0 +1,25 @@
+,,prompts,accepted_rate,mean_token_change_accepted,mean_reduction_accepted,mean_reduction_all,top1_pass_rate,ms_per_prompt_gpu
+Balanced,business,27.0,0.7407,-5.5,0.1527,0.1131,0.8148,1286.0549
+Balanced,developer,69.0,0.8406,-3.5862,0.1629,0.1369,0.9275,1286.0549
+Balanced,general,95.0,0.7789,-2.3514,0.1608,0.1253,0.9158,1286.0549
+Balanced,researcher,31.0,0.7742,-2.9583,0.1396,0.1081,0.8065,1286.0549
+Balanced,student,71.0,0.8732,-3.7742,0.1242,0.1084,0.9437,1286.0549
+Balanced,writer,98.0,0.8163,-3.9375,0.1234,0.1008,0.8878,1286.0549
+Model A (current),business,27.0,0.4444,-7.8333,0.2867,0.1274,0.8148,542.7537
+Model A (current),developer,69.0,0.5362,-5.8649,0.2606,0.1397,0.8696,542.7537
+Model A (current),general,95.0,0.5263,-3.62,0.2706,0.1424,0.8737,542.7537
+Model A (current),researcher,31.0,0.4839,-7.6,0.2497,0.1208,0.7419,542.7537
+Model A (current),student,71.0,0.4225,-8.3333,0.2629,0.1111,0.9014,542.7537
+Model A (current),writer,98.0,0.4592,-7.7778,0.2555,0.1173,0.8469,542.7537
+Performance,business,27.0,0.7407,23.75,-0.7605,-0.5634,0.9259,1890.882
+Performance,developer,69.0,0.8841,9.6066,-0.438,-0.3872,0.942,1890.882
+Performance,general,95.0,0.2947,33.5357,-1.337,-0.3941,0.9579,1890.882
+Performance,researcher,31.0,0.5484,26.4118,-0.9454,-0.5185,0.871,1890.882
+Performance,student,71.0,0.7465,22.8868,-0.9535,-0.7117,0.9296,1890.882
+Performance,writer,98.0,0.6531,29.7656,-0.9515,-0.6214,0.9286,1890.882
+Token-efficient,business,27.0,0.5185,-10.6429,0.3548,0.184,0.8148,738.2979
+Token-efficient,developer,69.0,0.7246,-6.26,0.3299,0.2391,0.8406,738.2979
+Token-efficient,general,95.0,0.7053,-4.7164,0.3353,0.2365,0.8737,738.2979
+Token-efficient,researcher,31.0,0.5806,-4.8889,0.3073,0.1784,0.6774,738.2979
+Token-efficient,student,71.0,0.7042,-9.12,0.2904,0.2045,0.9296,738.2979
+Token-efficient,writer,98.0,0.5714,-8.3393,0.297,0.1697,0.7653,738.2979

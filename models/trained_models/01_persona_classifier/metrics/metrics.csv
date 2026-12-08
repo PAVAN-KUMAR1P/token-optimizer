@@ -1,0 +1,25 @@
+metric,value
+settings.embed_model,sentence-transformers/all-MiniLM-L6-v2
+settings.max_per_role,3000
+settings.extra_code_prompts,1500
+settings.c_grid,"[0.25, 0.5, 1, 2, 4, 8]"
+data.train,9136
+data.validation,1142
+data.test_in_domain,1142
+data.test_wildchat,1880
+data.per_role_train.student,2400
+data.per_role_train.researcher,2400
+data.per_role_train.general,2400
+data.per_role_train.developer,1210
+data.per_role_train.writer,520
+data.per_role_train.business,206
+training.best_C,8.0
+training.threshold,0.35
+training.train_seconds,291.32
+training.embed_seconds,19.1
+eval_test_in_domain.accuracy,0.7031523642732049
+eval_test_in_domain.macro_f1,0.6725589094176777
+eval_test_in_domain.rows,1142
+eval_test_wildchat.accuracy,0.3776595744680851
+eval_test_wildchat.macro_f1,0.3321200355040875
+eval_test_wildchat.rows,1880

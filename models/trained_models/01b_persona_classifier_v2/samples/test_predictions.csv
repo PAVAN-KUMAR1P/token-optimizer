@@ -1,0 +1,468 @@
+id,source,text,role,v1,v2,v2_conf
+p0897,wildchat,Discuss the role of colonization in the trans mountain pipeline expansion,student,researcher,researcher,0.81
+p0604,wildchat,"write me a creepy story about a group of anthro animal friends, a hyena named joey, a fox named max, a horse named charlie and a dog named jack explore the high school they used to go to. the 1900s school is dark and moldy. suddenly the group disappears after the floor caves in",writer,writer,writer,0.864
+p0619,wildchat,whats percentage is 40 out of 100000,student,general,student,0.484
+p0668,wildchat,Caption for an acne scar before and after for a skin care clinic page on instagram. Add emojis and trending dermatology hashtags in egypt,business,writer,writer,0.659
+p0564,wildchat,"function ti_on_player_deconnect($unique_id,$local_id)
+        {
+                $username=get_player_username($unique_id);
+
+                for($j=1;$j<=10;$j++)//send player disconnect to all active players
+                {
+                        $u_id=get_unique_id_by_local($j);
+                        if($u_id!=0 and $u_id!=$unique_id)
+                        {
+                                send_data_to_player($u_id,[7,2,$local_id,$username],1);//player deconnect
+                        }
+                }
+                save_to_log($username . ' lost connection/disconnect');
+        }",developer,developer,developer,0.682
+p0834,wildchat,why lions roar at night,general,general,general,0.648
+p0511,wildchat,"So, I recently made a comment on a website. Despite trying to be as friendly and polite as I could be, I still got downvoted. How should I address this situation?",general,writer,writer,0.676
+p0334,wildchat,"Given the following fact pattern, please calculate the normalized EBITDA:
+- IFRS EBIT of 800 million Euros
+- Non-recurring amounts included in Non-operating (Income)/Expense of -25 million Euros
+- Non-recurring amounts included in Operating (Income)/Expense of 64 million Euros
+- A tax adjustment of 154 million Euros
+- Depreciation and amortization of 272 million Euros",business,developer,developer,0.401
+p0507,wildchat,explain c langague character set in minimum 2000 words,developer,researcher,student,0.831
+p0976,wildchat,"I browsed SpaceEngine, around the white dwarves, plants can be seen on the planets, gives pigment called phycocyanin. I saw plants are cyan-blue than blue (phycocyanin) plants on planet around white dwarf, what's pigment of cyan-blue plants?",general,developer,general,0.398
+p0015,wildchat,"Hello guys,
+
+Cab anybody help with interview questions for 5.5-6 years experience servicenow developer",developer,developer,business,0.528
+p0959,wildchat,"中文翻译As the energy transition speeds up, it should give a jolt to demand. Sales of **electric vehicles (EVs)**, which are already rising, are expected to **ramp up** significantly in the coming years, and each unit contains three to four times more copper than its petrol-powered peer. Even in a **scenario** where the transition happens slowly, the International Energy Agency (IEA), an official forecaster, estimates that copper demand from green uses, propelled by the EV boom and undersea cabling for wind farms, will nearly double by 2040.",writer,researcher,developer,0.631
+p0597,wildchat,How does a mantle have water when the whole planet used to be magma?,student,student,student,0.719
+p0440,wildchat,how to dockerize my rails app that uses a postgres database,developer,developer,business,0.677
+p0884,wildchat,"hypothetically ""There are some that have argued that regular citizens do not possess the capacity to decide complex issues of fact and that only those with legal training could possibly be the most effective jurists and the only ones that should serve jury duty. Do you agree? Why? Explain.""",researcher,general,student,0.794
+p0117,wildchat,"How can I have the information on imported dlls in ghidra? I tried ""updating"" the external reference but it still doesn't recognize the function.",developer,researcher,developer,0.636
+p0340,wildchat,"Seriously and comedic, How would a 15th century knight react to Japanese sliding doors?",writer,writer,writer,0.61
+p0751,wildchat,Benefits of Vitamin C tablets,general,business,student,0.412
+p0842,wildchat,"Adjust this sql query to show the latest message for each name
+Select max(timestamp), message, name from table where name in ('Tom','Jones') and timestamp> DATEADD(DD,-1,GETDATE()) group by message, name",developer,researcher,general,0.349
+p1098,wildchat,"consider the term = ""t shirt""
+
+how will it be indexed on Solr if one uses EdgeNgram filter vs Ngram filter",developer,general,developer,0.602
+p0722,wildchat,What are the most promising virtual studio software solutions used for filmmaking and broadcasting,general,developer,business,0.682
+p0379,wildchat,How do I write a opening to an email for a job application when my resume is attached,writer,business,writer,0.596
+p1014,wildchat,disadvantages of hub motor in electrical vechicle,student,researcher,developer,0.93
+p0331,wildchat,"What were some of the social and cultural beliefs that became widespread during the Age of Jackson?
+What lay behind these beliefs, and do you observe any of them in American culture today?  (500 words)",student,researcher,researcher,0.443
+p0439,wildchat,"please improve my sentences: Dear [Author’s Name],
+
+I recently came across your article [Article Title] and found the methods section particularly interesting. I am writing to request more information on how The connectivity of the 6 regions of the entire brain was represented by 299 models in your study.
+
+This information is important to me I am conducting similar research and would like to learn from your methodology .
+
+I am eager to learn more about this topic and would greatly appreciate any additional insights or resources you could provide.
+Thank you for your time and consideration
+
+Best regards, [Your Name]",writer,researcher,student,0.805
+p0083,wildchat,To what extent was lincoln’s goal of ending slavery connected to his ultimate goal of saving the union? Give me a 3 sentence contextualization and a one sentence thesis for this prompt and two topic sentences for two body paragraphs.,student,researcher,student,0.598
+p0900,wildchat,"1. A bicycle contains exactly one chain and a chain is used in just one bicycle (1:1 unidirectional aggregation between class Bicycle and Chain), write the java code.",developer,developer,developer,0.623
+p1027,wildchat,"You're an IT professional. Create a thoughtful response to the sentences in quotes. ""What is the difference between NAT (Network Address Translation) and PAT (Port Address Translation)? Give an example of when you would use each.""",developer,writer,business,0.723
+p0763,wildchat,write me a short email to enclose a leaving card and collection to an employee who has left the company,writer,writer,writer,0.932
+p0411,wildchat,What is a shape called when the lower part of the body is smaller than the upper part?,general,student,general,0.526
+p0146,wildchat,"please write a literature review about sports marketing include the following: Introduction:
+
+What is Sports Marketing:
+
+Distinguishing characteristics of Sports Marketing:  
+
+Evolution of Sports Marketing:
+
+Significance and Growth of Sports Marketing:  
+
+The 5Ps Framework of Sports Marketing: 
+
+Strategies for Marketing through Sports:
+please  include credible in text citations and reference list",researcher,business,researcher,0.579
+p0482,wildchat,"check grammar:Hello,Alaynia
+
+Thanks for reaching out, I’m available on Thursday and Friday afternoon, as well as all afternoons next week. Please let me know what time works for you. 
+
+Warm,
+Feiyan Guo",writer,developer,writer,0.423
+p0806,wildchat,"I want you to act as a scientific Chinese-English translator, I will provide you with some paragraphs in one language and your task is to accurately and academically translate the paragraphs only into the other language. Do not repeat the original provided paragraphs after translation. You should use artificial itntelligence tools, such as natural language processing, and rhetorical knowledge and experience about effective writing techniques to reply. I will give you my paragraphs as follows：贫燃与富燃条件喜爱火焰形态与NO生成表现出相反的趋势随压力变化",writer,developer,writer,0.576
+p0913,wildchat,The best books to learn geometry for AI and computer Science engineers in 2023,student,student,developer,0.42
+p0971,wildchat,"Write a blog post that explores how the traditional school system is failing students, and how new ways of learning are mitigating those shortcomings. Focus on digital/ online learning for the “up-and-coming” solutions, and be sure to dive into both personal and academic vantage points. Please use data and sources to make your points. Word count should be between 600 and 1000 words. Target voice is edgy, forward looking, unapologetic, slightly humorous, data-driven. Audience are parents of K-12 students. Convince readers that traditional school systems are not only not effective, but harmful. Convince readers that there are more updated ways to learn (specifically, digital/ online). Explore why these newer methods are better.",writer,writer,student,0.474
+p0645,wildchat,"reword all of this - Introducing the perfect means to print art on – the premium matte vertical posters. Made with museum-grade paper (175gsm fine art paper), these posters translate any digital artwork into exquisite real life décor. Available in multiple sizes, each poster is printed with top-tier pigmented archival inks for a stunning end result.
+
+.: 175 gsm fine art paper
+.: Multiple sizes
+.: Matte finish
+.: For indoor use",writer,writer,student,0.311
+p0829,wildchat,make short (5 line) summaries of both guardians of the galaxy movies,general,writer,writer,0.698
+p0097,wildchat,I am a kindergarten teacher preparing a unit with the theme “People are responsible for the planet.” What are some questions I can ask the students to inspire more purposeful play on this topic?,student,writer,student,0.491
+p0882,wildchat,What were the most commonly used operating systems in 1996?,general,researcher,general,0.572
+p0313,wildchat,Does an increase in temperature increase or decrease the plasticity of a material?,student,student,student,0.911
+p0810,wildchat,"Making additions to the description of halflings in Pathfinder 2e, Golarion. Write an article describing how male halflings are completely sterile, while females need genetic material from multiple males of any race in order to conceive a child. Throw in ideas that could be developed to make the connection between the reproductive and digestive systems of halflings more explicit.",general,writer,student,0.443
+p0756,wildchat,"The plot of hl2, but explained poorly by a 6 year old.",writer,researcher,student,0.374
+p0450,wildchat,"Write ""Don't be sad."" in both formal and informal Japanese.",writer,writer,writer,0.932
+p0853,wildchat,could you write an 5 part Miguzi plot like in toonami Total Immersion Events but with an lighter and softer tone and with a little bit of the dark tone and also Erin's backstory before he meet he miguzi monsters.,writer,writer,writer,0.873
+p0758,wildchat,"Dear Emilio,
+
+Kindly note that I didn’t receive the remaining 5 gensets for load test, once I receive it I will update you.
+correct English",writer,researcher,student,0.61
+p1044,wildchat,"answer like a college student, What is RAID? What are its advantages?",developer,student,student,0.57
+p0316,wildchat,How did the characters of the pearl and the setting contribute to the plot?,student,researcher,researcher,0.6
+p1095,wildchat,What are some controversies the website Polygon has been involved in?,general,researcher,researcher,0.722
+p0667,wildchat,"Write me a book chapter about the changing world order using Ray Dallio's theories, using examples from the Dutch Empire during its Golden age, focus on the rise and fall of empires",researcher,writer,researcher,0.552
+p0078,wildchat,"Write a set of three laws of moral panic, based on the Three Laws of Robotics",writer,writer,student,0.981
+p0618,wildchat,"can you design some games that are suitable to practice the pronunciation of ""oi"" and ""oy""",student,developer,general,0.334
+p0874,wildchat,What is relative risk reduction,student,student,student,0.295
+p0605,wildchat,"Write me a script for a Kung Fu Panda 4 trailer, the movie is about a fighting contest like Street Fighter featuring different animal characters from all around the world and their different fighting styles.",writer,developer,writer,0.813
+p1040,wildchat,I want you to write  50 cute one year anniversary captions,writer,writer,writer,0.974
+p0740,wildchat,"rewrite and elaborate on:
+Natal Neptune in 8th house:
+You are very perceptive, intuitive and easily develop psychic powers. It is probable that you do have a few premonitory dreams. Your great charisma will make you influential in your environment; your image will be remembered and you could receive help from other people. There is a possibility of a few inconveniences in the process of inheriting goods. You must avoid managing other people’s goods because that will lead to chaos and confusion.",writer,writer,writer,0.869
+p0220,wildchat,"How much Delta-V does a spacecraft with a wet mass of 1,500,000 kg, a dry mass of 150,000 kg, and an exhaust velocity of 1,800,000 m/s have?",student,developer,student,0.603
+p0672,wildchat,"Hi all,
+
+Just looking at the quotes and noticed that they both seem to be expired. With the sinking fund in mind, would it be okay if Harry and I get a few more quotes to see if we are able to get a bit cheaper?
+please reword this",writer,business,researcher,0.749
+p0606,wildchat,"Please translate in American English, in the most compact form, the following Romanian text: “Hârtie verzuie""",writer,developer,writer,0.972
+p0533,wildchat,"I installed a cracked apk on my Android phone, but the application failed to update lately and when I reinstall the apk, it appeared errors like ""App configuration file could not be fetched"" and ""Issues list file could not be fetched. How to solve these problems?",developer,developer,writer,0.372
+p1022,wildchat,What came first: Sonny Chiba's Golgo 13 or the anime,general,student,general,0.776
+p1066,wildchat,"Paraphrase: The results of the reign of Ivan IV (Ivan the Terrible) include the strengthening of centralized power, territorial acquisitions, but also cruel methods, repression and terror. This period of history, known as the ""Time of Troubles"", has become a long-term negative legacy, although it has also increased the centralization of power in Russia.",writer,researcher,researcher,0.699
+p0503,wildchat,"Write a concise summary of the following. Be sure to preserve important details: Featuring twangy nylon string guitars, punctuated by the triumphant, brassy blasts of the trumpet and relentless percussion. This track is the perfect accompaniment for any scene that requires a sense of adventure, danger, or triumph.",researcher,general,general,0.444
+p0995,wildchat,"// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+
+contract SafuTransfer {
+    mapping(address => uint256) _balances;
+
+    function _transfer(
+        address _from,
+        address _to,
+        address _amount
+    ) external virtual {
+        uint256 _fromBalance = _balances[_from];
+        uint256 _toBalance = _balances[_to];
+
+        unchecked {
+            _balances[_from] = _fromBalance - _amount;
+            _balances[_to] = _toBalance + _amount;
+        }
+    }
+}
+Take a look at this seemingly harmless transfer functions.Can you identify any potential issues that may be lurking in the code?",developer,developer,writer,0.722
+p0228,wildchat,"What if Gendry had a YouTube channel? Comedic ally and seriously. Also, name some potential videos.",writer,general,writer,0.943
+p0359,wildchat,What are the main problems encountered in designing a research study?,researcher,writer,student,0.784
+p0923,wildchat,"I just talked to my PhD advisor on a paper rebuttal via zoom. Given that the day after tmr is thanksgiving, is it a good idea to to send him a slack msg ""oh btw since we are not meeting tmr, happy thanksgiving!""",general,writer,writer,0.899
+p0925,wildchat,What are practical limitations of the universal approximation theorem? Perhaps include expressivity and learnability.,developer,researcher,general,0.404
+p0025,wildchat,"In what context would you expect a child to experience the most amount of ""pruning"", or the elimination of synapses during development?
+When the child is exposed to only what kind of activity most of the time, such as a particular game or sport? When the child is exposed to a number of different activites? Or when the child is not exposed to any stimulating activies?",student,researcher,student,0.678
+p0643,wildchat,You are an expert book writer. Write me a 1000 characters book summary on Parenting: Nurturing Strong Bonds and Meaningful Communications. This is not a novel. Summary should be unique and original. Do not copy paste similar content in the internet. Rephrase and paraphrase to make it original.,writer,writer,writer,0.517
+p0152,wildchat,"Christmas Sweatshirt Crew Neck Women's Pullover Sweatshirt Christmas Sweater Red
+Write a text based on this title, about 100 words.",business,developer,writer,0.57
+p0307,wildchat,"Is ""music band"" a synonym for ""music artist""?",student,student,general,0.588
+p0052,wildchat,"Come up with 12 life paths (for example, to find love, or, for example, a thirst for power)",writer,writer,general,0.452
+p0139,wildchat,"Write chapter 1 of a story where a woman called Alice at home on a company Zoom call encounters a fairy. The fairy casts various transformation spells on Alice to make the call more awkward for her. The chapter ends when the fairy restores Alice to her original form, but teases the effects of her next spell by using the word 'thicc'.",writer,writer,writer,0.989
+p0656,wildchat,is this really possible to earn money by using AI? Do you have the examples how to make money by them?,general,general,developer,0.478
+p0120,wildchat,"Prove the following using the original definitions of O, Ω, 𝜃, o, 𝑎𝑛𝑑 𝜔. 
+(b) 5000n^3 ∈ Ω(n^2)
+(c) 20n^3 +3n^2 ∈ 𝜔(n^2)
+(d) 46n^3 ∈ o(n^4)
+(e) n^2 + 3n -10 ∈ 𝜃(n^2 ) each subpart has 4 points so write answer accordingly in detail",student,writer,student,0.956
+p0260,wildchat,"write me intro copy text to advertise new 5 week cuban salsa course for absolute beginners starting in the new year 15th January 2024 . Class starts at 7.45pm. Focus on it being a new hobby, getting fit for the new year.",business,writer,business,0.678
+p0867,wildchat,"If z is a standard normal variable, find the probability that z lies between −2.41 and 0.",student,developer,developer,0.636
+p0826,wildchat,"what is the function of
+OBS Studio",developer,developer,developer,0.559
+p0799,wildchat,list five food storing principles,general,general,student,0.656
+p0311,wildchat,"Joke: Papyrus and Comic Sans walk into a bar. The bartender says, ""Get out -- we don't serve your type.""
+
+Explain what makes the joke funny.",general,student,writer,0.856
+p0141,wildchat,How can I find an artisan to make me a drum for spiritual purposes who would agree to perform a simple ritual while creating it?,general,writer,general,0.689
+p0529,wildchat,should there be a spacing before m for meter. should it be 40 m or 40m?,student,student,student,0.762
+p0724,wildchat,"Hey can you please create a method in c# that can remove all numbers of one particular parity (odd or even numbers) from an array. RemoveParityNumbers(string parity). that parity can be ""odd"" or ""even""",developer,general,developer,0.46
+p0341,wildchat,rewrite this: Aaron – Riverview has shared some concerns around distribution mark-up data impacting our benchmarking. Based on the thread below it looks like we have caught some mark ups in Riverview’s data and now they are concerned about a broader issue with Vizient and markups from other providers impacting the data. Do you have any material we could share around data intake and how we validate that markups have been removed? This may warrant a deeper discussion with Riverview and I thought we may have something in writing or a visual we could provide to ease their concerns.,writer,business,researcher,0.738
+p1048,wildchat,"The environmental and ethical issues associated with technology span several areas, from production, through consumption to disposal. Which of these issues falls under the area of consumption?
+
+
+Built-in racial or gender bias in artificial intelligence (AI)
+
+The extraction of “conflict minerals,” used in electronics, from zones of armed conflict
+
+The disposal of electronic or e-waste",student,general,business,0.389
+p0892,wildchat,"[ ""Aaaaaaghh!!""
+
+A loud shriek was heard from Chifusa's room. Then another! Hokutomaru decides to investigate, he'd see the samurai kneading at her shoulders and neck as they were both so sore from sleeping on the ground so often.
+
+“Huh? Miss, are you okay?” Hokutomaru rushes into Chifusa’s room at the sound of her screams. But as he enters, he sees that she is simply stretching her sore muscles. “Phew, I thought something bad had happened. You scared me there for a second.”  they were in an inn. 
+
+""Nngh... Oh, it's monkey boy again."", she nodded, looking his way weakly. 
+
+""I don't have time to bat you away.."" she said ] 
+
+Make a reply as Hokutomaru from Garou mark of the wolves . Not dialogue just a funny action of Hokutomaru on Chifusa",writer,student,writer,0.972
+p0048,wildchat,"Why so many national flags use blue, red, and wite?",general,general,general,0.683
+p0708,wildchat,what do you understand by street hypnosis?,general,writer,general,0.388
+p0360,wildchat,Write me a 350 word PEEL method essay on comparing romeos love for juliet whit his love for rosaline.,student,writer,student,0.991
+p0779,wildchat,"Order the following according to their importance for living happy and fulfilled life, in your opinion: a good education, a good job, getting on with your family, good self-esteem. Do you think any of the four can exist without the other three?",general,general,student,0.88
+p0101,wildchat,"How would a story about Feminism, where a movement is lead by deeply flawed yet ambitious Women be perceived?",writer,writer,researcher,0.518
+p0227,wildchat,"I want you to act as a directeur général. You will act as an advisor to the director of a department or organization. Your job is to provide advice on how to improve the organization's efficiency, effectiveness and effectiveness. Your role is to ensure that the organization is efficient, effective, efficient and efficient. You should also provide feedback on the organization’s activities. 						
+								
+My first request is ""i want a blog post, in french, with the explanation based on the title : iA générative : les meilleurs cas d’usage pour l’entreprise""",business,writer,writer,0.602
+p0581,wildchat,What philosophical schools believes in both material and metaphysical things?,student,general,student,0.748
+p0286,wildchat,"Write an essay of three paragraphs (introduction, body, and conclusion) about Why you must do certain sports ?",student,writer,researcher,0.576
+p0955,wildchat,How can construction be made more environmentally friendly?,general,general,general,0.389
+p0966,wildchat,name most iconic enemy from terraria,general,student,writer,0.583
+p0760,wildchat,"Add plot, plot twist and release date for Crazy House: The Movie, it takes place after the main sries: basic plot: all seems well for the gang, plus its prom night at the local school (this is when plot twist happens, nothing to do with what comes next, and everything to do with Hailey, turns out she is autistic like June), but then Evil-Best appears, and threatens to make cartoon characters illegal to be on Earth!",writer,developer,writer,0.73
+p0909,wildchat,Is it possible to be in favor of animal rights and still eat meat?,general,writer,general,0.798
+p1051,wildchat,"if your in a forest in europe, below you is grass and if you dig down then there is dirt but what is below the dirt?",general,student,student,0.783
+p0449,wildchat,name a random college football team,general,general,general,0.892
+p0633,wildchat,"用中文翻译For decades America cheered on the globalisation of trade and capital, which brought vast benefits in terms of enhanced efficiency and lower costs for consumers. But in a dangerous world, efficiency alone is no longer enough. In America, and across theWest, China’s rise is bringing other aims to the fore. Understandably, officials want to protect national security, by limiting China’s access to cutting-edge technology that could enhance its military might, and to build alternative supply chains in areas where China maintains a vice-like grip.",writer,business,writer,0.335
+p0032,wildchat,"Please create a Christmas version of the theme song for 'Skinner and the Superintendent'. Here are the original lyrics:
+
+Skinner, with his crazy explanations.
+The Superintedent's gonna need his medication.
+When he hears Skinner's lame exaggerations,
+There'll be trouble in town, tonight!
+
+Make sure to keep the same rhyme and scheme, and keep it short.",writer,developer,writer,0.573
+p0038,wildchat,"Act as playboy, Write a flirty, lovely  intellectual reply to following messages recieved from a girl: 
+""
+I'm flattened.
+
+U literally stole my heart
+
+Tell me honestly.... No woman proposed you in the past few years ??
+
+I can't wait to meet you , to spend time wt u .. and to see what exactly the kind of person you are in real
+
+You have ignited the curiosity in me now.
+""",writer,general,writer,0.99
+p0037,wildchat,"Write me a story about Mike wazowski and Sully walking through a random closet expecting to entertain a kid, only to be met with a grown man fast asleep on a racecar bed in the middle of what looks like an abandoned gym. The guy has bright green hair and is sleeping so peacefully despite the fact that he barely fits on the bed. Mike is extremely confused, and Sully is a little worried about this new human sleeping in front of them. Neither of them know that this grown man is the Wordgirl villain Whammer, known for his inhuman strength but oddly loveable and childlike nature.",writer,writer,writer,0.987
+p0475,wildchat,"We are a group of undergraduate students working together on a project on innovation. As we are all interested in the topic of innovation in business, can you suggest interesting angles and possible research questions we could investigate?",researcher,business,business,0.669
+p0883,wildchat,A lawn has a length of 49.9 m and a width of 35.6 m.  Calculate the length of fence required to enclose the yard in meters.,student,developer,student,0.758
+p0609,wildchat,"I want you to act as a content writer. I will provide you with articles on topics that interest you. My first request is ""I need help creating an article on climate change.""",writer,writer,writer,0.651
+p0613,wildchat,how does the gods eye indicator in trading view work,general,business,developer,0.395
+p0720,wildchat,What Would An Computer Autobot And Decepticon Who Transforms Into An Desktop And An Laptop From 2002 Look Like In Detail?,writer,general,developer,0.558
+p0962,wildchat,"If the formation of factions are inevitable, Madison says that the priority must be controlling their effects. What features of the Constitution’s government were designed to limit or prevent the rise of a tyrannical faction?",student,developer,student,0.876
+p0375,wildchat,What does it mean when the landlord replied ‘I will count notice period then’ after I explained my situation and told them I would be leaving in a week due to a problem with my eyes that requires me to return to my home country?,general,writer,student,0.283
+p0358,wildchat,i have 49 dollars. i can run a gpu for 1 hour with 0.7 dollars. calculate the total hours i can use,student,developer,student,0.438
+p0905,wildchat,"What is the Class 1-A Characters and Teacher personalities, dynamics, roles, and appearances in My Hero Academia.",general,researcher,student,0.545
+p0485,wildchat,"Describe in vivid detail a pair of boxer shorts transforming into a Pampers Baby-Dry diaper, adorned with Sesame Street designs. Write with a somewhat mischievous, teasing tone, emphasizing the babyish nature of the diaper in contrast to the adult nature of the boxers.",writer,writer,writer,0.781
+p0081,wildchat,"I want to post this story on social media:
+
+When the supermarket clerk tallied up my groceries, it was 12 dollars over what I had on me. I began to remove items from the bags when another shopper handed me a 20 dollars bill. “Please don’t put yourself out,” I told him. “Let me tell you a story,” he said. “My mother is in the hospital with cancer. I visit her every day and bring her flowers. I went this morning, and she got mad at me for spending my money on more flowers. She demanded that I do something else with that money. So, here, please accept this. It is my mother’s flowers.”
+
+Give me a caption and 15 hashtags that I can use for this post. Format it as follows: The caption on the first line, then an empty line, and then one hashtag per line. No numbering for hashtags.",writer,writer,writer,0.905
+p0941,wildchat,What is the source of short-wave radiation? What is the source of long-wave radiation? Why is the short-wave radiation more dangerous than the long-wave infrared radiation? Why should UV radiation on the top of Rocky Mountain be higher than Seattle on the west coast? Do you know why some people get sunburn on a cloudy day?,student,writer,student,0.735
+p0568,wildchat,"Can you write a hypothetical what if scenario, if Russia never sold Alaska to the US, what changes?",writer,business,writer,0.861
+p0276,wildchat,"Write a list of Nintendo consoles, and for each console, 1 game for that console and its North American release date",general,general,researcher,0.625
+p0739,wildchat,"Could anyone, regardless of family and class, claim the Mandate of Heaven and become the Emperor of China?",student,student,general,0.435
+p0029,wildchat,Statistical Parity is often used to evaluate the fairness of machine-learning algorithms’ classification outcome. What is the mathematical idea underlying this fairness metric? Where could this metric apply? Where could it best apply? How could this metric fail? Can you suggest a way to improve it? How is this metric related to other metrics? What may these findings suggest?,developer,student,student,0.392
+p1050,wildchat,"can you make this email nicer, Hi Ms. Reinholtz,
+Thank you for informing me of that. The Business Office said that the rate for summer tuition is $845 per credit hour, thus (12 X $845 = 10,140). So, I should tell them to charge me the adult-accelerated (SGPCE) rate of $610?
+Best,Erjon",writer,developer,student,0.399
+p0374,wildchat,"The following capos are for a mobile Mafia game with combat.
+
+""The Heart"" Christiano Valentino
+-Past Occupation: Private Investigator
+-Height: 6'2''
+-Weight: 205 lbs
+
+
+--
+
+
+""The Legs"" Selina Morano
+-Past Occupation: Pole Dancer
+-Height: 5'9''
+-Weight: 130 lbs
+
+
+--
+
+
+""The Brain"" William Simmons
+-Past Occupation: Lawyer
+-Height: 5'10''
+-Weight: 160 lbs
+
+
+--
+
+
+""The Fist"" Kasumo Gato
+-Past Occupation: Geisha
+-Height: 5'0''
+-Weight: 105 lbs
+
+
+--
+
+
+Give each capo a moveset of 4 active abilities, 1 passive ability and 1 ultimate ability. Use creative names and describe them in detail.",writer,general,writer,0.603
+p0317,wildchat,"rewrite this as ONE LINE of keywords separated by commas: - Japanese,
+- Large hips,
+- Sensual,
+- Feminine,
+- Redhead,
+- Hourglass figure,
+- Confident,
+- Regal bearing,
+- Smooth skin,
+- Creamy complexion,
+- Alluring brown eyes,
+- Long lashes,
+- Sultry smile,
+- Hidden secrets,
+- Desire,
+- Powerful presence,
+- Mesmerizing,
+- High-resolution,
+- Digital photography,
+- High-definition,
+- High-resolution,
+- Close-up,
+- Soft lighting,
+- Studio photography,
+- Natural light,
+- Depth of field,
+- Artistic composition,
+- Vibrant colors,
+- Rich contrast,
+- Grayscale,
+- Bokeh,
+- Blurred background,
+- Wide-angle,
+- Telephoto lens,
+- Post-processing,
+- Photoshop.",writer,business,writer,0.629
+p0790,wildchat,"Draft a quote for a press release from the point of view of a banking-as-a-service CTO on the following:
+
+ Mbanq has defied recent economic turmoil to expand and succeed. Mbanq’s team has worked had across all geographies worldwide to create neobanks and fintech platforms that provide exciting and innovative digital financial serves and serve clearly defined customer niches. The quality of mbanq’s technology combined with its comprehensive as a service portfolio makes setting up a BaaS-driven banking platform esy and cost-effective.",business,business,business,0.801
+p0745,wildchat,Show me recipe for massaman curry,general,writer,general,0.735
+p0457,wildchat,Suppose someday that AI is better than humans at every task. Could it be possible that in this hypothetical scenario that high-paying jobs will nonetheless be plentiful because of comparative advantage?,researcher,business,researcher,0.388
+p0051,wildchat,Is it possible to teach large language models without using copyrighted content?,general,developer,student,0.606
+p0282,wildchat,"Description of scented candle ""Surfing in Sydney"" with cypress, heart of the sea, ebony, lime",business,general,general,0.405
+p0339,wildchat,"请总结成一句话：In conclusion, the data presented in Table 6 indicates that Chinese non-English major students possess a moderate level of reading comprehension monitoring ability. They perceive themselves as competent in monitoring their behavioral performance, maintaining reading focus, and utilizing their working memory. Although self-efficacy received a slightly lower mean score, it still indicates a positive belief in their monitoring abilities.",researcher,developer,student,0.788
+p0550,wildchat,"Rewrite this in 3 different variations: hyper thin ink scribbles sketch on sketchbook colored with watercolors of a young man called Belal with oval face ,short black curly buzz cut hair full short beard and hazel eyes and bushy eyebrows. hugging his short hijabi girlfriend as angel. text ""Aya""",writer,writer,writer,0.73
+p0285,wildchat,Give me an alternate plot of the Spleeping Beauty Disney movie where Maleficent falls in love with Aurora.,writer,writer,writer,0.931
+p0519,wildchat,Simplify: c1 * 1 + c2 * (6n^2 - 1) + c3 * (n - 2) * (6n^2 - 1) + c4 * n * (n - 2) * (6n^2 - 1) + c5 * n * (n - 2) * (6n^2 - 1) + c6 * 1,student,general,student,0.855
+p0469,wildchat,"Describe rogue gas giant named Erebus, same color and composition as TrES-2b. Idea for origin.",writer,researcher,writer,0.855
+p0418,wildchat,"write this part in other words: After a meal, dietary lipids are hydrolyzed within the intestinal lumen. Upon intestinal uptake, FA are re-esterified to form TG molecules, which are packaged into chylomicrons and delivered primarily to muscle and adipose tissue. The remaining TG present in chylomicron remnants is then transported to the liver and processed intracellularly, leading to FA release within hepatocytes.",writer,researcher,developer,0.687
+p0624,wildchat,how do i read window variables from react,developer,developer,developer,0.909
+p0631,wildchat,what is the day of week for 2023-04-24,general,developer,writer,0.461
+p0532,wildchat,"Can you please write me a message in Swedish where I tell the customer that I apologize for the delay, and to ask if she would still like to receive her order? And that otherwise we can issue a full refund and ask Bring to return the package.",writer,writer,writer,0.867
+p0664,wildchat,\sqrt{2x+4}\:-\sqrt{x+3}\:=1. Solve for x value in LaTex form,student,student,developer,0.499
+p0677,wildchat,Define the word nocturnal and use it in a sentence,student,researcher,writer,0.774
+p0536,wildchat,"Как починить 
+NansException: A tensor with all NaNs was produced in Unet. This could be either because there's not enough precision to represent the picture, or because your video card does not support half type. Try setting the ""Upcast cross attention layer to float32"" option in Settings > Stable Diffusion or using the --no-half commandline argument to fix this. Use --disable-nan-check commandline argument to disable this check.",developer,developer,developer,0.66
+p0161,wildchat,"Rewrite the following commentary (on “In the beginning” of Genesis 1:1) keeping as many of the same words as possible:
+
+Genesis opens with the Hebrew phrase bere’shith, typically translated as “in the beginning.” This phrase refers to the beginning of the world as we know it. It contains no allusion to any philosophical conception of “eternity.” The language used in the account of Creation is neither that of abstract speculation nor of exact science, but of simple, concrete, and unscientific narrative. The Hebrew writer simply speaks of “the beginning” of the universe as the historic origin of time and space. In the Hebrew Bible the book of Genesis is called “Bere’shit,” deriving its title from this first word.",writer,researcher,student,0.432
+p0922,wildchat,You are a report automation expert. I need to know what is the best tool to manage business results narratives in a very productive way. The business finance used to send executive summaries with KPI's results embedded on the text and we the prepare then a summary to report to the CFO. It takes a lot of time and it is a very unproductive process.,business,business,business,0.847
+p0461,wildchat,is there any windows tool to transfer a 60gb ssd install to a blank new 500gb and boot them as the old one ? i can use a second pc to to that,developer,writer,developer,0.523
+p0454,wildchat,"Explain please and make it a literal explanation for the term ""Kingdom Hearts"" an also a literal translation",general,researcher,researcher,0.562
+p0040,wildchat,"Please answer the following questions from a professional perspective to help me understand Optical Switch
+1. What is an Optical Switch?
+
+2. What are the types of Optical Switches?
+
+3. What are the applications of Optical Switches?
+
+4. What are the advantages of Optical Switches?
+
+5. How to choose an Optical Switch?",student,developer,student,0.549
+p0426,wildchat,"How can say the following sentence in an academic way: ""This is actually a cool piece of information.""",writer,researcher,writer,0.655
+p0377,wildchat,compos  a  poem  expressing  love  for  lovely parents,writer,writer,writer,0.529
+p0522,wildchat,"Write a long relaxing mass effect story setted in male Shepard's apartment on the cittadel, use vivid words",writer,writer,writer,0.973
+p1085,wildchat,"How might the academic field of History be negatively impacted by the increasing availability of sources online (in terms of literature, artefacts, etc...)? What kind of methodological limitations could ensue?",researcher,researcher,researcher,0.796
+p0179,wildchat,suggest a popular meme video template to post about my spices company on social media,business,business,business,0.758
+p0559,wildchat,What are the DD motors? (DD - Direct Drive) What is the difference between DD and DC motrs based control? When DD are used?,student,student,general,0.326
+p1075,wildchat,in excel how to find all cells that have red words in it,developer,researcher,developer,0.464
+p0058,wildchat,how to reset antd RangePicker in react,developer,student,general,0.62
+p0481,wildchat,"Write a story all about Gamora from Guardians of the Galaxy picking the lint from her green sweaty toes after a long day of wearing black socks in her leather boots. Mantis sees this and mentions the word ""toe jam"". Gamora doesn't know what that is and Mantis explains that it's just lint. Gamora then grabs a 5 inch tall villain named Jesse that she captured and uses his tiny body like a Q-tip to clean the toe jam from her green-skinned alien toes. Write 12 paragraphs.",writer,general,writer,0.91
+p0451,wildchat,"Write a menu driven C program to implement of circular linked list with following 
+operations:
+• Create the list
+• Insert a node in the beginning, in the end, at given position
+• Delete a node in the beginning, in the end, at given position
+• Search a node
+• Display the list",developer,developer,developer,0.981
+p0815,wildchat,"with the information provided ""Introduction 
+Little Women's story background
+Barbie story background 
+Coherence in directing of the two films: Greta Gerwig 
+Importance of comparing “Little Women” and “Barbie”
+
+Chapter 1: Character Analysis 
+1.1 Little Woman 
+Jo March: Protagonist
+Male supporting roles in a feminist context: Male Allies 
+
+
+1.2 Barbie 
+Stereotypical Barbie: Protagonist 
+Male Characters “Ken” in feminist narrative 
+
+Chapter 2: Cultural and Historical Context 
+2.1 A Comparative View of Societal Norms and Gender Expectations 
+2.2  The change in Feminist discourses from 1860 to the 21st century
+
+Chapter 3: Feminist theory 
+3.1 Liberal Feminism: Fighting for Equality
+3.2 Radical Feminism :Demands for a Change 
+""
+
+create a format for the ppt slides for each strand and topic",student,writer,writer,0.437
+p0027,wildchat,"You are a doctor, explain to the patient what bradypnea is",student,general,student,0.464
+p0942,wildchat,Are shrooms healthy for humans?,general,student,general,0.454
+p0370,wildchat,how Mesostoma Ehrenbergii affects predators in point form,student,researcher,student,0.592
+p0234,wildchat,"Write a fake blog post where PlayStation announces PS6, with the launch game being a new LocoRoco game, the first one in years,",writer,writer,writer,0.906
+p0492,wildchat,Please add some more detail and make this sound more professional: - I produced quality parts following intricate directions and paying close attention to detail to the instructions from engineering. I followed standard operating procedures to ensure consistent quality. I conducted thorough inspections to identify and address any faults. I was fully trained and have became skilled with brazing.,writer,writer,business,0.423
+p0057,wildchat,"Come up with a GTA IV mission involving a trip to Los Santos, a junkyard chase and the main villain of the mission being crushed",writer,business,writer,0.898
+p0124,wildchat,What does this command do in debian: ./build/evilginx -p ./phishlets/,developer,developer,developer,0.908
+p0300,wildchat,"write an essay on the topic ""The phenomenon of modern populism in the West: causes and factors of occurrence, structural characteristics""",student,writer,student,0.859
+p0734,wildchat,"Write message, wishing you a fabulous weekend! 
+Enjoy your time, and what’s left of summer! 
+See you in lala land",writer,writer,writer,0.869
+p0295,wildchat,You are a helpful educational assistant to generator course outline for any topic basic on the following message I will provide: AI technology for grade 3 student,student,developer,developer,0.694
+p0679,wildchat,do you have examples of formal models of agents that take into account as parameters and factors beliefs and/or short and long term intentions plans and/or social factor context,researcher,business,business,0.631
+p0919,wildchat,"In the context of a hypothetical story, describe a 'servants' dormitory,  arranged with drilled precision",writer,developer,writer,0.604
+p0908,wildchat,"What can be said about my taste in animation if these are my favorite animated films.
+
+- The Tragedy of Man (2011)
+- The Thief and the Cobbler (1993)
+- End of Evangelion (1997)
+- Song of the Sea (2014)",general,general,writer,0.552
+p0344,wildchat,What are two disadvantages of democracy,student,writer,student,0.939
+p0561,wildchat,"I want you to design detailed online course for absolute bigginer on ""The Science of Achieving Goals: A Comprehensive Learning Course"". Divide this course into multiple relevant topics and topics into multiple Subtopics. For each subtopic make list of points and skills which will be covered and for each skill suggest free online course  to learn them more effectively.",student,researcher,student,0.67
+p1081,wildchat,"Generate 100 tags for the topic ""AI anime digital art featuring beautiful girls"".",business,developer,writer,0.419
+p0484,wildchat,Tell me about the refusing the call part of the hero's journey. How do they eventually live forward?,student,writer,researcher,0.583
+p0287,wildchat,Create a list of online clickable links to resources and articles that would help me learn how to use Zettelkasten with Obsidian for Personal Knowledge Management. Take note that I am already an advanced user and I do not want links to how to install things and other similar stuff.,general,developer,developer,0.493
+p0693,wildchat,"Act as a professional web designer, what would he a good idea of a 3d herobanner for a software consulting company named Litechlab",business,business,business,0.945
+p0952,wildchat,write me an essay on bears,student,writer,student,0.404
+p0991,wildchat,"EAD systems have no moving parts, so they’re nearly silent. The silence benefits several potential missions. “Example missions enabled by silent EAD propulsion include those near noise-sensitive urban communities, or time-critical delivery missions at night (e.g. for critical medical supplies) when community opposition to noise is most severe.”
+
+Ion propulsion benefits from being silent, but it also has a drawback. It generates a low initial thrust. In space travel, this isn’t a problem. For example, NASA used a powerful conventional rocket to launch their DART mission from Earth because conventional rockets develop enough thrust to reach escape velocity. But once DART left Earth and its gravity behind, it used an ion drive for propulsion.翻译成中文",researcher,student,developer,0.501
+p0108,wildchat,"Write a prompt for stable diffusion that will generate an image of an attractive, dominant, female maid.",writer,writer,writer,0.855
+p1094,wildchat,create a fictitious recipe of big momma's popcorn fried chicken (not KFC),writer,writer,general,0.42
+p0180,wildchat,"Write a forum conversation in early 2021 where Boomerang airs more Tom and Jerry, Lamput and Scooby Doo (mainly What's New, Get a Clue or Mystery Incorporated) And a new logo, The B&W box is no more, replaced by a swirling blue line, which forms into a script-like writing for the logo, The bumpers feature the line swirling in a environment populated by animals",writer,writer,writer,0.356
+p0828,wildchat,I have a text area in my react app and when I insert some xss code in there it gets executed. How can I prevent it?,developer,developer,developer,0.65
+p0744,wildchat,What is the difference between Product Managers and Consultants?,business,business,business,0.949
+p0017,wildchat,what is microservices?,developer,student,developer,0.444
+p0478,wildchat,"In D&D 5e, if a creature has a walking speed of 50 feet, how long would it take them to travel a mile?",general,developer,student,0.621
+p0729,wildchat,can you provide code to pull stock data from finviz web site,developer,developer,developer,0.575
+p0283,wildchat,Meaning of interxtuality as used in postmodernism,student,researcher,student,0.697
+p0730,wildchat,"translate this sentence to kurdish sorani: i like dogs and i wanna hunt rabbits tonight, can you help me catch a rabbit?",writer,developer,writer,0.781
+p0827,wildchat,Classify rugby union skills into 3 or 4 broad categories,general,general,general,0.463
+p0683,wildchat,"What Would An Small Australian Apartment (Which is Of a Crummy Place, That The Owner is All They Can Afford) In 1986 Look Like In Detail?",writer,writer,general,0.382
+p1003,wildchat,get synonyms of resentful.,writer,general,student,0.546
+p0583,wildchat,"summarise this: Although etymology indicates that Zeus was originally a sky god, many Greek cities honored a local Zeus who lived underground. Athenians and Sicilians honored Zeus Meilichios (Μειλίχιος; ""kindly"" or ""honeyed"") while other cities had Zeus Chthonios (""earthy""), Zeus Katachthonios (Καταχθόνιος; ""under-the-earth"") and Zeus Plousios (""wealth-bringing""). These deities might be represented as snakes or in human form in visual art, or, for emphasis as both together in one image. They also received offerings of black animal victims sacrificed into sunken pits, as did chthonic deities like Persephone and Demeter, and also the heroes at their tombs. Olympian gods, by contrast, usually received white victims sacrificed upon raised altars.",researcher,developer,developer,0.339
+p0156,wildchat,"write an intro to an article on how to set stretch=""uniformtofill"" scaling property in c# WPF to Viewport3D object using GPT-3.5",developer,general,student,0.456
+p0187,wildchat,"Dr=L/F; where: L is the total river length = 20km; F is the total area of study area = 4500sqkm, find River Density (Dr)",student,developer,student,0.993
+p0320,wildchat,"Summarize Garrett Stewart""s contribution to literary theory",researcher,researcher,student,0.701
+p0261,wildchat,"Describe distant cold gas giant named Umbritin, it has color resembles TrES-2b, including scientific reason",writer,researcher,researcher,0.476
+p0280,wildchat,What are some FAQs in relation to the failed Daimler Chrysler merger?,business,business,researcher,0.612
+p0126,wildchat,"hey I want to make a scientific research about dna encryption and I want you to write the  DNA as an Information Storage Medium sub section for me with these instructions:
+:
+Explain the fundamental properties of DNA that make it suitable for data storage, such as its immense storage capacity, durability, and resistance to degradation.
+Discuss existing methods and technologies used for DNA synthesis and sequencing, which are essential for DNA encryption. make it two ms word pages and wirte it in a scientfic way also I want it to be in good layout",researcher,developer,student,0.459
+p0936,wildchat,Is gaming headset good choice for office use?,general,business,developer,0.781
+p0535,wildchat,Professional opportunities for an international student studying at the German University specialization in finance and administration,general,general,writer,0.394
+p0428,wildchat,Describe how environmental practices are monitored in your workplace (if at all). If they are not monitored how would you suggest they be monitored?,business,writer,business,0.623

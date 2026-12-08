@@ -13,6 +13,7 @@ from pathlib import Path
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
 PROJECT_ROOT = BACKEND_DIR.parent
+MODELS_DIR = PROJECT_ROOT / "models" / "trained_models"
 
 
 def _load_dotenv(path: Path) -> None:
@@ -37,16 +38,14 @@ def _env_bool(name: str, default: bool) -> bool:
 
 @dataclass(frozen=True)
 class Settings:
-    # FLAN-T5 compression model
-    model_dir: Path = PROJECT_ROOT / "trained_prompt_optimizer"
+    # Plan 2 models (notebooks 01-03, archived in models/trained_models/)
+    compress_dir: Path = MODELS_DIR / "02_compress_model" / "model"     # Token-efficient + Balanced
+    enhance_dir: Path = MODELS_DIR / "03_enhance_model" / "model"       # Performance (loaded on first use)
+    classifier_path: Path = MODELS_DIR / "01_persona_classifier" / "model" / "persona_classifier.joblib"
     device: str = "cpu"                 # cpu | auto | cuda | xpu
     num_beams: int = 4
     num_candidates: int = 4             # beams returned and checked by the validator
-    repetition_penalty: float = 1.2     # chosen in Phase 3 from a 15-prompt comparison
-    no_repeat_ngram_size: int = 0       # 0 disables
     max_input_chars: int = 20_000       # request size limit, before tokenization
-    # Second model. None = single-model mode. from_env() points it at the train 2 checkpoint.
-    model_b_dir: Path | None = None
 
     # Token counting (tiktoken). cl100k_base = GPT-4 / GPT-3.5; o200k_base = GPT-4o.
     token_encoding: str = "cl100k_base"
@@ -55,7 +54,14 @@ class Settings:
     semantic_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     # Calibrated in Phase 11 (eval/results/threshold_sweep.csv): 0.85 rejected no faithful
     # compression and caught more corruptions than 0.80. Re-calibrate on your own data.
-    semantic_threshold: float = 0.85
+    semantic_threshold: float = 0.85    # used by the offline eval scripts
+
+    # Per-mode acceptance rules (plan2 §5, the rules notebook 04 was evaluated with)
+    sem_token_efficient: float = 0.85
+    min_reduction_token_efficient: float = 0.15   # Token-efficient must save at least 15 %
+    sem_balanced: float = 0.90
+    sem_performance: float = 0.70
+    max_growth_performance: float = 3.0           # Performance output at most 3x the input tokens
 
     # Rule validation and acceptance
     requirement_min_coverage: float = 0.5
@@ -71,27 +77,27 @@ class Settings:
     def from_env(cls) -> "Settings":
         _load_dotenv(BACKEND_DIR / ".env")
         d = cls()
-        model_dir = Path(_env("MODEL_DIR", str(d.model_dir)))
-        if not model_dir.is_absolute():
-            model_dir = (PROJECT_ROOT / model_dir).resolve()
-        default_b = Path.home() / "train2_work" / "train2_outputs" / "final_model"
-        raw_b = _env("MODEL_B_DIR", str(default_b)).strip()      # set to empty to disable Model B
-        model_b_dir = Path(raw_b) if raw_b else None
-        if model_b_dir and not model_b_dir.is_absolute():
-            model_b_dir = (PROJECT_ROOT / model_b_dir).resolve()
+        def path(name: str, default: Path) -> Path:
+            p = Path(_env(name, str(default)))
+            return p if p.is_absolute() else (PROJECT_ROOT / p).resolve()
+
         origins = tuple(o.strip() for o in _env("CORS_ORIGINS", ",".join(d.cors_origins)).split(",") if o.strip())
         return cls(
-            model_dir=model_dir,
-            model_b_dir=model_b_dir,
+            compress_dir=path("COMPRESS_DIR", d.compress_dir),
+            enhance_dir=path("ENHANCE_DIR", d.enhance_dir),
+            classifier_path=path("CLASSIFIER_PATH", d.classifier_path),
             device=_env("DEVICE", d.device).lower(),
             num_beams=int(_env("NUM_BEAMS", str(d.num_beams))),
             num_candidates=int(_env("NUM_CANDIDATES", str(d.num_candidates))),
-            repetition_penalty=float(_env("REPETITION_PENALTY", str(d.repetition_penalty))),
-            no_repeat_ngram_size=int(_env("NO_REPEAT_NGRAM_SIZE", str(d.no_repeat_ngram_size))),
             max_input_chars=int(_env("MAX_INPUT_CHARS", str(d.max_input_chars))),
             token_encoding=_env("TOKEN_ENCODING", d.token_encoding),
             semantic_model=_env("SEMANTIC_MODEL", d.semantic_model),
             semantic_threshold=float(_env("SEMANTIC_THRESHOLD", str(d.semantic_threshold))),
+            sem_token_efficient=float(_env("SEM_TOKEN_EFFICIENT", str(d.sem_token_efficient))),
+            min_reduction_token_efficient=float(_env("MIN_REDUCTION_TOKEN_EFFICIENT", str(d.min_reduction_token_efficient))),
+            sem_balanced=float(_env("SEM_BALANCED", str(d.sem_balanced))),
+            sem_performance=float(_env("SEM_PERFORMANCE", str(d.sem_performance))),
+            max_growth_performance=float(_env("MAX_GROWTH_PERFORMANCE", str(d.max_growth_performance))),
             requirement_min_coverage=float(_env("REQUIREMENT_MIN_COVERAGE", str(d.requirement_min_coverage))),
             strict_negation=_env_bool("STRICT_NEGATION", d.strict_negation),
             min_tokens_saved=int(_env("MIN_TOKENS_SAVED", str(d.min_tokens_saved))),

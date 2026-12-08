@@ -1,0 +1,50 @@
+{
+  "settings": {
+    "c_grid": [
+      0.5,
+      1,
+      2,
+      4,
+      8
+    ],
+    "pool_weights": [
+      0.0,
+      0.1,
+      0.2,
+      0.5,
+      1.0
+    ],
+    "thresholds": [
+      0.0,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5
+    ],
+    "test_share": 0.25
+  },
+  "data": {
+    "train_gold": 904,
+    "test": 200,
+    "pool": 11188
+  },
+  "training": {
+    "C": 8.0,
+    "pool_weight": 0.0,
+    "threshold": 0.0,
+    "cv_accuracy": 0.6148842626433242,
+    "cv_macro_f1": 0.5660009339023353
+  },
+  "test_v1": {
+    "accuracy": 0.355,
+    "macro_f1": 0.32047780762387873,
+    "rows": 200
+  },
+  "test_v2": {
+    "accuracy": 0.54,
+    "macro_f1": 0.48762086393871584,
+    "rows": 200
+  }
+}
