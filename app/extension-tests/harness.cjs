@@ -1,12 +1,12 @@
 // Shared test harness: a simulated ChatGPT page (jsdom) running the real
-// chrome-extension/chatgpt.js, with a fake chrome API and backend.
+// chrome-extension/panel.js, with a fake chrome API and backend.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { JSDOM } = require("jsdom");
 
-const SRC = fs.readFileSync(path.join(__dirname, "..", "chrome-extension", "chatgpt.js"), "utf8");
+const SRC = fs.readFileSync(path.join(__dirname, "..", "chrome-extension", "panel.js"), "utf8");
 const DEBOUNCE = 60;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

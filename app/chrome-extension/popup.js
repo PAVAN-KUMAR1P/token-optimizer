@@ -63,16 +63,19 @@ async function grabFromPage({ silent } = { silent: false }) {
   }
 }
 
-// Reports whether the ChatGPT panel is live in this tab. This is the quickest way to tell
+// Reports whether the floating panel is live in this tab. This is the quickest way to tell
 // a stale extension (no answer) from a panel that is running but not where you expect.
 async function checkPanel() {
   const el = $("panelState");
   const version = chrome.runtime.getManifest().version;
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   const url = (tab && tab.url) || "";
-  if (!/^https:\/\/(chatgpt\.com|chat\.openai\.com|[^/]*\.chatgpt\.com)\//.test(url)) {
+  // Same site list as the manifest's content script.
+  const patterns = chrome.runtime.getManifest().content_scripts[0].matches.map((p) =>
+    new RegExp("^" + p.split("*").map((s) => s.replace(/[.+?^${}()|[\]\\/]/g, "\\$&")).join(".*") + "$"));
+  if (!patterns.some((re) => re.test(url))) {
     el.className = "panel-state";
-    el.textContent = `Extension v${version}. Open chatgpt.com to use the floating panel.`;
+    el.textContent = `Extension v${version}. Open an AI chat site (ChatGPT, Claude, Gemini, …) to use the floating panel.`;
     return;
   }
   let res = null;

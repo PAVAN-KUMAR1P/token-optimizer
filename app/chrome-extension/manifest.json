@@ -1,11 +1,17 @@
 {
   "manifest_version": 3,
   "name": "Token-Efficient Prompt Optimizer",
-  "version": "2.0.0",
-  "description": "Shortens or enhances prompts with your local TEPO models (3 modes, role-aware). Live panel on ChatGPT.",
+  "version": "2.1.0",
+  "description": "Shortens or enhances prompts with your local TEPO models. Floating, resizable panel on ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek, Grok and more.",
   "action": {
     "default_title": "Optimize prompt",
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
   },
   "background": {
     "service_worker": "background.js"
@@ -16,24 +22,63 @@
         "https://chatgpt.com/*",
         "https://*.chatgpt.com/*",
         "https://chat.openai.com/*",
-        "https://*.openai.com/*"
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://aistudio.google.com/*",
+        "https://copilot.microsoft.com/*",
+        "https://www.perplexity.ai/*",
+        "https://perplexity.ai/*",
+        "https://chat.deepseek.com/*",
+        "https://grok.com/*",
+        "https://chat.mistral.ai/*",
+        "https://poe.com/*",
+        "https://huggingface.co/chat/*",
+        "https://www.meta.ai/*"
       ],
-      "js": ["chatgpt.js"],
+      "js": [
+        "panel.js"
+      ],
       "run_at": "document_idle",
       "all_frames": false
     }
   ],
   "web_accessible_resources": [
     {
-      "resources": ["panel.css"],
+      "resources": [
+        "panel.css"
+      ],
       "matches": [
         "https://chatgpt.com/*",
         "https://*.chatgpt.com/*",
         "https://chat.openai.com/*",
-        "https://*.openai.com/*"
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://aistudio.google.com/*",
+        "https://copilot.microsoft.com/*",
+        "https://www.perplexity.ai/*",
+        "https://perplexity.ai/*",
+        "https://chat.deepseek.com/*",
+        "https://grok.com/*",
+        "https://chat.mistral.ai/*",
+        "https://poe.com/*",
+        "https://huggingface.co/chat/*",
+        "https://www.meta.ai/*"
       ]
     }
   ],
-  "permissions": ["activeTab", "scripting", "storage"],
-  "host_permissions": ["http://127.0.0.1:8000/*", "http://localhost:8000/*"]
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
 }

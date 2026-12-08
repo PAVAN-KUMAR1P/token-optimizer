@@ -1,4 +1,4 @@
-// Tests for chrome-extension/chatgpt.js: panel, modes, debounce and stale-response guards.
+// Tests for chrome-extension/panel.js: panel, modes, debounce and stale-response guards.
 // Run: npm test   (in extension-tests/)
 const { test } = require("node:test");
 const assert = require("node:assert/strict");

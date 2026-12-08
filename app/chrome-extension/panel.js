@@ -1,4 +1,7 @@
-// Floating optimizer panel for ChatGPT (content script on chatgpt.com / chat.openai.com).
+// Floating optimizer panel for AI chat sites (ChatGPT, Claude, Gemini, Copilot, Perplexity,
+// DeepSeek, Grok, Le Chat, Poe, AI Studio, HuggingChat, Meta AI). Content script; the site
+// list is in manifest.json. Minimized, it reopens when you click into the
+// site's prompt box; drag the header to move it and the corner grip to resize it.
 //
 // Lifecycle (Issue 1): the panel is a direct child of <body>, outside ChatGPT's React tree,
 // and three independent signals re-attach it and re-find the composer, so single-page
@@ -31,9 +34,35 @@
   // panel must be able to report, so neither is skipped.
   const TYPING_HINT_MS = Math.min(400, Math.max(10, Math.round(DEBOUNCE_MS / 3)));
   const MIN_CHARS = 20;              // Auto mode ignores shorter prompts
-  const PANEL_WIDTH = 360;
+  const PANEL_WIDTH = 360;            // default width; the corner grip resizes the panel
+  const MIN_W = 300, MAX_W = 720, MIN_H = 260;
+
+  // Site name shown in the panel ("Replace in Claude"). Unknown hosts get a generic name.
+  const SITE_NAMES = [
+    [/(^|\.)chatgpt\.com$|(^|\.)openai\.com$/, "ChatGPT"],
+    [/(^|\.)claude\.ai$/, "Claude"],
+    [/^gemini\.google\.com$/, "Gemini"],
+    [/^aistudio\.google\.com$/, "AI Studio"],
+    [/(^|\.)copilot\.microsoft\.com$/, "Copilot"],
+    [/(^|\.)perplexity\.ai$/, "Perplexity"],
+    [/(^|\.)deepseek\.com$/, "DeepSeek"],
+    [/(^|\.)grok\.com$/, "Grok"],
+    [/^chat\.mistral\.ai$/, "Le Chat"],
+    [/(^|\.)poe\.com$/, "Poe"],
+    [/(^|\.)huggingface\.co$/, "HuggingChat"],
+    [/(^|\.)meta\.ai$/, "Meta AI"],
+  ];
+  const SITE = (SITE_NAMES.find(([re]) => re.test(location.hostname)) || [null, "the chat"])[1];
   const MARGIN = 24;
   const STORAGE_KEY = "tepoPanel";
+  // Optimization goal and role, shared with the toolbar popup (same storage keys).
+  const GOALS = {
+    token_efficient: { icon: "⚡", label: "Shortest", verb: "Optimize", hint: "Token-efficient: saves at least 15%" },
+    balanced: { icon: "⚖️", label: "Balanced", verb: "Optimize", hint: "Balanced: light trim, wording kept close" },
+    performance: { icon: "🚀", label: "Enhance", verb: "Enhance", hint: "Performance: rewrites and adds role guidance (longer)" },
+  };
+  const ROLES = ["auto", "developer", "student", "writer", "researcher", "business", "general"];
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
   // Ordered: the first usable match wins. ChatGPT renames classes often, so this goes from
   // the most specific id to the most general textarea.
@@ -42,6 +71,11 @@
     "#prompt-textarea",
     "[data-testid='composer'] [contenteditable='true']",
     "[data-type='unified-composer'] [contenteditable='true']",
+    "rich-textarea .ql-editor[contenteditable='true']",          // Gemini
+    "div.ql-editor[contenteditable='true']",
+    "[data-testid='chat-input'] [contenteditable='true']",
+    "[data-testid*='chat-input'] textarea",
+    "textarea#userInput", "textarea#chat-input", "textarea[name='query']",
     "form div.ProseMirror[contenteditable='true']",
     "div.ProseMirror[contenteditable='true']",
     "form [contenteditable='true']",
@@ -76,9 +110,13 @@
   const idPrefix = Math.random().toString(36).slice(2, 10);
 
   const state = {
-    mode: "auto",
+    mode: "auto",         // when to run: "auto" (after a typing pause) or "manual"
+    goal: "balanced",     // token_efficient | balanced | performance
+    role: "auto",         // auto or a fixed role
     minimized: false,
     pos: null,            // {x, y}, or null for the default position
+    size: null,           // {w, h} set with the corner grip, or null for the default
+    userMinimized: false, // minimized by the user on this page: do not reopen on focus
     composer: null,       // the live composer element, re-found on every sync
     lastText: "",         // last composer text seen (raw)
     timer: null,          // debounce timer
@@ -253,36 +291,66 @@
         <button class="icon" id="toggle" title="Minimize" aria-label="Minimize">&#8211;</button>
       </header>
       <div class="body" id="body">
-        <div class="modes" role="group" aria-label="Optimization mode">
-          <button class="seg" id="modeAuto">Auto</button>
-          <button class="seg" id="modeManual">Manual</button>
-          <span class="hint" id="modeHint"></span>
+        <div class="goals" role="radiogroup" aria-label="Optimization goal">
+          <button class="goal" id="goal_token_efficient" data-goal="token_efficient" role="radio"></button>
+          <button class="goal" id="goal_balanced" data-goal="balanced" role="radio"></button>
+          <button class="goal" id="goal_performance" data-goal="performance" role="radio"></button>
         </div>
+        <div class="settings">
+          <label class="role-label" for="role">Role</label>
+          <select id="role" aria-label="Role"></select>
+          <div class="modes" role="group" aria-label="When to run">
+            <button class="seg" id="modeAuto" title="Runs 2 s after you stop typing">Auto</button>
+            <button class="seg" id="modeManual" title="Runs only when you click the button">Manual</button>
+          </div>
+        </div>
+        <div class="hint" id="modeHint"></div>
         <div class="status" id="status" role="status"></div>
-        <div class="label">Original <span class="meta" id="origMeta"></span></div>
-        <div class="text" id="original"></div>
-        <div class="label">Optimized</div>
-        <div class="text optimized" id="optimized"></div>
+        <div class="result">
+          <div class="result-head">
+            <span class="label">Result</span>
+            <span class="tag" id="roleInfo"></span>
+            <span class="tag delta" id="delta"></span>
+          </div>
+          <div class="text optimized" id="optimized"></div>
+        </div>
         <div class="stats">
-          <div><b id="sOrig">–</b><small>original</small></div>
-          <div><b id="sOpt">–</b><small>optimized</small></div>
-          <div><b id="sSaved">–</b><small>saved</small></div>
+          <div><b id="sOrig">–</b><small>before</small></div>
+          <div><b id="sOpt">–</b><small>after</small></div>
+          <div><b id="sSaved">–</b><small id="sSavedLabel">saved</small></div>
           <div><b id="sSim">–</b><small>similarity</small></div>
         </div>
         <ul class="reasons" id="reasons"></ul>
-        <details class="checks-box" id="checksBox">
+        <details class="fold" id="origBox">
+          <summary>Your prompt <span class="meta" id="origMeta"></span></summary>
+          <div class="text" id="original"></div>
+        </details>
+        <details class="fold checks-box" id="checksBox">
           <summary id="checksSummary">Validation</summary>
           <ul class="checks" id="checks"></ul>
         </details>
         <div class="actions">
-          <button id="optimize">Optimize now</button>
-          <button id="copy">Copy</button>
           <button id="undo" hidden>Undo</button>
-          <button id="replace" class="primary">Replace in ChatGPT</button>
+          <button id="copy">Copy</button>
+          <button id="optimize">Optimize now</button>
+          <button id="replace" class="primary">Replace in ${SITE}</button>
         </div>
       </div>
+      <div class="grip" id="grip" title="Drag to resize" aria-label="Resize"></div>
     </div>`;
   const $ = (id) => root.getElementById(id);
+
+  for (const [id, g] of Object.entries(GOALS)) {
+    const b = $(`goal_${id}`);
+    b.title = g.hint;
+    b.innerHTML = `<span aria-hidden="true">${g.icon}</span> ${g.label}`;
+  }
+  for (const r of ROLES) {
+    const o = document.createElement("option");
+    o.value = r;
+    o.textContent = r === "auto" ? "Auto-detect" : cap(r);
+    $("role").appendChild(o);
+  }
 
   function loadTheme() {
     if (typeof fetch !== "function") return;
@@ -315,7 +383,7 @@
   function saveSettings() {
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
-      chrome.storage.local.set({ [STORAGE_KEY]: { pos: state.pos, minimized: state.minimized, mode: state.mode } })
+      chrome.storage.local.set({ [STORAGE_KEY]: { pos: state.pos, size: state.size, minimized: state.minimized, mode: state.mode } })
         .catch(() => {});
     }, 100);
   }
@@ -348,12 +416,55 @@
     saveSettings();
   });
 
-  $("toggle").addEventListener("click", () => setMinimized(!state.minimized));
+  $("toggle").addEventListener("click", () => {
+    state.userMinimized = !state.minimized;   // remember a deliberate minimize
+    setMinimized(!state.minimized);
+  });
+
+  // ------------------------------------------------------------------ resize
+  function applySize() {
+    const s = state.size;
+    if (state.minimized) return;
+    const w = s ? Math.min(Math.max(s.w, MIN_W), Math.min(MAX_W, window.innerWidth - 16)) : PANEL_WIDTH;
+    host.style.width = `${w}px`;
+    $("panel").style.height = s && s.h ? `${Math.min(Math.max(s.h, MIN_H), window.innerHeight - 40)}px` : "";
+  }
+
+  $("grip").addEventListener("pointerdown", (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    const startX = e.clientX, startY = e.clientY;
+    const startW = host.offsetWidth || PANEL_WIDTH;
+    const startH = $("panel").offsetHeight || 400;
+    $("panel").classList.add("dragging");
+    const move = (ev) => {
+      state.size = { w: Math.round(startW + ev.clientX - startX), h: Math.round(startH + ev.clientY - startY) };
+      applySize();
+      applyPos();
+    };
+    const up = () => {
+      window.removeEventListener("pointermove", move, true);
+      window.removeEventListener("pointerup", up, true);
+      $("panel").classList.remove("dragging");
+      saveSettings();
+    };
+    window.addEventListener("pointermove", move, true);
+    window.addEventListener("pointerup", up, true);
+    e.preventDefault();
+    e.stopPropagation();
+  });
+  $("grip").addEventListener("dblclick", () => {   // double-click: back to the default size
+    state.size = null;
+    applySize();
+    applyPos();
+    saveSettings();
+  });
 
   function setMinimized(min) {
     state.minimized = min;
     $("panel").classList.toggle("minimized", min);
     host.style.width = min ? "auto" : `${PANEL_WIDTH}px`;
+    if (min) $("panel").style.height = "";
+    else applySize();
     $("toggle").innerHTML = min ? "&#9634;" : "&#8211;";
     $("toggle").title = min ? "Expand" : "Minimize";
     $("toggle").setAttribute("aria-label", $("toggle").title);
@@ -361,19 +472,64 @@
     saveSettings();
   }
 
-  window.addEventListener("resize", applyPos);
+  window.addEventListener("resize", () => { applySize(); applyPos(); });
 
   // ------------------------------------------------------------------ mode
   function setMode(mode) {
     state.mode = mode === "manual" ? "manual" : "auto";
     $("modeAuto").classList.toggle("on", state.mode === "auto");
     $("modeManual").classList.toggle("on", state.mode === "manual");
-    $("modeHint").textContent = state.mode === "auto" ? "optimizes 2 s after you stop typing" : "click Optimize now";
+    updateHint();
     if (state.mode === "manual") cancelPending();
     else scheduleAuto(state.lastText);
     saveSettings();
     render();
   }
+  function updateHint() {
+    const g = GOALS[state.goal];
+    $("modeHint").textContent = `${g.hint} · ${state.mode === "auto" ? "runs 2 s after you stop typing" : `click ${g.verb} now`}`;
+  }
+
+  // Goal and role: a change invalidates the current result and, in Auto, re-runs it.
+  function setGoal(goal, { save = true, rerun = true } = {}) {
+    state.goal = GOALS[goal] ? goal : "balanced";
+    for (const b of root.querySelectorAll(".goal")) {
+      const on = b.dataset.goal === state.goal;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-checked", String(on));
+    }
+    $("optimize").textContent = `${GOALS[state.goal].verb} now`;
+    updateHint();
+    if (save) saveChoice({ mode: state.goal });
+    if (rerun) settingsChanged();
+  }
+
+  function setRole(role, { save = true, rerun = true } = {}) {
+    state.role = ROLES.includes(role) ? role : "auto";
+    $("role").value = state.role;
+    if (save) saveChoice({ role: state.role });
+    if (rerun) settingsChanged();
+  }
+
+  function saveChoice(values) {
+    try {
+      Promise.resolve(chrome.storage.local.set(values)).catch(() => {});
+    } catch { /* storage unavailable: the choice applies to this tab only */ }
+  }
+
+  function settingsChanged() {
+    if (!state.result || state.result.applied) return render();
+    cancelPending();
+    state.result = null;
+    state.resultFor = "";
+    if (state.mode === "auto" && norm(state.lastText).length >= MIN_CHARS) scheduleAuto(state.lastText);
+    else setStatus("ready", `Settings changed. Click ${GOALS[state.goal].verb} now.`);
+    render();
+  }
+
+  for (const b of root.querySelectorAll(".goal")) b.addEventListener("click", () => setGoal(b.dataset.goal));
+  $("role").addEventListener("change", () => setRole($("role").value));
+
   $("modeAuto").addEventListener("click", () => setMode("auto"));
   $("modeManual").addEventListener("click", () => setMode("manual"));
 
@@ -425,19 +581,19 @@
     const text = readComposer(state.composer);
     const sent = norm(text);
     if (!sent) {
-      setStatus("listening", "Type a prompt in ChatGPT.");
+      setStatus("listening", `Type a prompt in ${SITE}.`);
       return;
     }
     cancelPending();
     const id = `${idPrefix}-${++state.seq}`;
     const mySeq = state.seq;
     state.inflightId = id;
-    setStatus("optimizing", "Optimizing…");
+    setStatus("optimizing", state.goal === "performance" ? "Enhancing…" : "Optimizing…");
     let res;
     try {
-      res = await send({ type: "tepo:optimize", id, prompt: text });
+      res = await send({ type: "tepo:optimize", id, prompt: text, mode: state.goal, role: state.role });
     } catch {
-      res = { ok: false, error: "Extension was reloaded. Refresh this ChatGPT tab." };
+      res = { ok: false, error: `Extension was reloaded. Refresh this ${SITE} tab.` };
     }
     if (state.inflightId === id) state.inflightId = null;
     // Stale-response guard: a newer request was started, or the prompt changed meanwhile.
@@ -460,7 +616,7 @@
     if (n !== state.suppress) state.suppress = null;
 
     if (!n) {
-      if (state.status !== "applied") setStatus("listening", "Type a prompt in ChatGPT.");
+      if (state.status !== "applied") setStatus("listening", `Type a prompt in ${SITE}.`);
       else render();
       return;
     }
@@ -478,7 +634,7 @@
     } else if (stale) {
       setStatus("stale", "Prompt changed since the last optimization.");
     } else if (!state.result) {
-      setStatus("ready", "Prompt detected. Click Optimize now when ready.");
+      setStatus("ready", `Prompt detected. Click ${GOALS[state.goal].verb} now when ready.`);
     }
     render();
   }
@@ -520,14 +676,14 @@
     const after = readComposer(state.composer);
     if (norm(after) !== norm(optimized)) {
       state.suppress = null;
-      setStatus("error", "ChatGPT did not accept the replacement. Use Copy instead.");
+      setStatus("error", `${SITE} did not accept the replacement. Use Copy instead.`);
       return;
     }
     state.undoText = before;
     state.lastText = after;
     state.resultFor = norm(after);
     state.result = { ...state.result, applied: true };
-    setStatus("applied", "Replaced in ChatGPT. Undo restores your original prompt.");
+    setStatus("applied", `Replaced in ${SITE}. Undo restores your original prompt.`);
   });
 
   $("undo").addEventListener("click", () => {
@@ -573,7 +729,16 @@
     $("optimized").classList.toggle("rejected", !!(r && !r.accepted));
     $("sOrig").textContent = r ? r.original_tokens : "–";
     $("sOpt").textContent = r ? r.optimized_tokens : "–";
-    $("sSaved").textContent = r ? `${r.tokens_saved} (${r.reduction_percentage.toFixed(1)}%)` : "–";
+    const grew = !!r && r.tokens_saved < 0;
+    $("sSaved").textContent = !r ? "–" : grew
+      ? `+${-r.tokens_saved}`
+      : `${r.tokens_saved} (${r.reduction_percentage.toFixed(1)}%)`;
+    $("sSavedLabel").textContent = grew ? "added" : "saved";
+    const roleText = r && r.role ? `${cap(r.role)}${r.role_source === "classifier"
+      ? ` · auto${typeof r.role_confidence === "number" ? ` ${Math.round(r.role_confidence * 100)}%` : ""}` : ""}` : "";
+    $("roleInfo").textContent = roleText;
+    $("delta").textContent = r && r.accepted ? (grew ? `+${-r.tokens_saved} tokens` : `−${r.tokens_saved} tokens`) : "";
+    $("delta").className = `tag delta ${grew ? "grow" : "save"}`;
     $("sSim").textContent = r && r.semantic_score !== null && r.semantic_score !== undefined ? r.semantic_score.toFixed(3) : "–";
 
     const reasons = $("reasons");
@@ -610,7 +775,7 @@
     $("optimize").disabled = state.status === "optimizing" || !norm(text);
 
     $("mini").textContent =
-      state.status === "accepted" && r ? `−${r.tokens_saved} tokens` :
+      state.status === "accepted" && r ? (r.tokens_saved < 0 ? `+${-r.tokens_saved} tokens` : `−${r.tokens_saved} tokens`) :
       state.status === "optimizing" ? "optimizing…" : "";
   }
 
@@ -642,7 +807,7 @@
       state.undoText = null;
       state.suppress = null;
       state.lastText = "\u0000";        // force onComposerText to re-render
-      if (!el) setStatus("nocomposer", "Waiting for the ChatGPT message box…");
+      if (!el) setStatus("nocomposer", `Waiting for the ${SITE} message box…`);
     }
     onComposerText(el ? readComposer(el) : "", changed);
   }
@@ -664,6 +829,12 @@
     const t = e.target;
     const relevant = isEditable(t) || (t && t.nodeType === 1 && t.closest && t.closest("form"));
     if (relevant) {
+      // Clicking or typing in the site's prompt box opens the panel, unless the user
+      // minimized it on purpose.
+      if (state.minimized && !state.userMinimized && (e.type === "focusin" || e.type === "input")) {
+        const c = findComposer();
+        if (c && (t === c || (c.contains && c.contains(t)))) setMinimized(false);
+      }
       scheduleSync(true);
       // paste, cut and beforeinput fire before the text changes, so read again next tick.
       setTimeout(() => scheduleSync(true), 0);
@@ -728,8 +899,8 @@
     state.composer = findComposer();
     state.lastText = readComposer(state.composer);
     setStatus(state.composer ? "listening" : "nocomposer",
-              state.composer ? (state.lastText ? "" : "Type a prompt in ChatGPT.")
-                             : "Waiting for the ChatGPT message box…");
+              state.composer ? (state.lastText ? "" : `Type a prompt in ${SITE}.`)
+                             : `Waiting for the ${SITE} message box…`);
     if (state.lastText) scheduleAuto(state.lastText);
     console.info("[TEPO] panel mounted on", location.href, "| composer found:", !!state.composer);
 
@@ -742,12 +913,37 @@
           state.pos = s.pos;
           applyPos();
         }
-        if (s.minimized) setMinimized(true);
+        if (s.size && Number.isFinite(s.size.w)) {
+          state.size = s.size;
+          applySize();
+          applyPos();
+        }
+        if (s.minimized) {
+          // Minimized last time: show the pill, but reopen when the prompt box is clicked.
+          setMinimized(true);
+        }
         if (s.mode === "manual") setMode("manual");
       }).catch((err) => console.warn("[TEPO] saved settings unavailable:", err));
     } catch (err) {
       console.warn("[TEPO] chrome.storage unavailable:", err);
     }
+
+    setGoal("balanced", { save: false, rerun: false });
+    setRole("auto", { save: false, rerun: false });
+    try {
+      Promise.resolve(chrome.storage.local.get(["mode", "role"])).then((s) => {
+        if (s && s.mode) setGoal(s.mode, { save: false, rerun: false });
+        if (s && s.role) setRole(s.role, { save: false, rerun: false });
+      }).catch(() => {});
+      // Keep in step with the toolbar popup and other ChatGPT tabs.
+      if (chrome.storage.onChanged && chrome.storage.onChanged.addListener) {
+        chrome.storage.onChanged.addListener((changes, area) => {
+          if (area !== "local") return;
+          if (changes.mode && changes.mode.newValue !== state.goal) setGoal(changes.mode.newValue, { save: false });
+          if (changes.role && changes.role.newValue !== state.role) setRole(changes.role.newValue, { save: false });
+        });
+      }
+    } catch { /* storage unavailable: defaults apply */ }
 
     send({ type: "tepo:health" }).then((h) => {
       if (!h || !h.ok) setStatus("error", "Optimizer backend is offline. Start it on port 8000.");
