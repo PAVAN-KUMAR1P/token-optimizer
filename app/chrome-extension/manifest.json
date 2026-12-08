@@ -61,7 +61,7 @@
         "https://grok.com/*",
         "https://chat.mistral.ai/*",
         "https://poe.com/*",
-        "https://huggingface.co/chat/*",
+        "https://huggingface.co/*",
         "https://www.meta.ai/*"
       ]
     }
