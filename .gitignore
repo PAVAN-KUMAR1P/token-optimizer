@@ -22,3 +22,5 @@ data/raw/
 # Plan 2 trained model weights (~1 GB each); figures, metrics and reports stay tracked
 models/trained_models/*/model/
 models/trained_models/*_previous_*/
+
+.claude/
